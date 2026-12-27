@@ -1,0 +1,967 @@
+# The journal: what the player has done, and what to do next. Read by src/game/journal.c when the game starts.
+#
+# The game itself keeps no such text. The journal looks at the state of the game that is running, compares it with
+# the conditions below, and shows the entries that fit. So it is right for any save, old ones too.
+#
+#   chapter TITLE             The entries below belong to this chapter.
+#   main ID                   Starts an entry of the main story. The ID is a name for testers; players never see it.
+#   side ID                   Starts an entry that can be left undone.
+#     open CONDITION          The entry shows when this holds. Several `open` lines: any of them is enough.
+#     done CONDITION          The entry shows as finished. Several lines: any of them. Beats `open`.
+#     title TEXT              Short: about 28 letters.
+#     text TEXT               What to do. One or two short sentences.
+#     after TEXT              What came of it, shown once the entry is done. Without it, `text` stays.
+#     place city X,Y          Where to go: a spot outdoors (Millennium, the underground world or the demon world), and
+#     place inside X,Y          a square of the first-person map. One line can hold several: `place city 1,2 inside 3,4`.
+#
+# `title`, `text`, `after` and `place` can have a condition: `text [31 !32] TEXT`. Of several titles, texts or afters
+# the first whose condition holds is shown, so the one without a condition comes last. Every place that holds is used.
+#
+# Squares: `inside` counts as in $0418 and $0419, on a map of 128 by 64. Outdoors has a map of its own, 256 by 256, and
+# the party is on it while bit 7 of $0304 is set: x is $070A + $0722, y is $070C - 1 + $073A.
+#
+# Entries come in the order of the story. The first open `main` entry in the file is the current goal: where two could
+# be done in any order, the one to suggest first stands first. An entry that is neither open nor done stays hidden.
+#
+# CONDITION: words with spaces between them, all of which must hold. `!` before a word means "not".
+#
+#   2F                        Story flag $2F is set. The flags are bits from $7E0E00 on; at least two hexadecimal digits.
+#   item:DC                   Somebody carries or wears this item. Numbers as in names.txt; those from 100 on are the key
+#                               items, which have a place of their own in memory: $0420 + the last two digits is not $FF.
+#   with:partner              In the party: hero, or partner for the human who goes along.
+#   side:law                  Where the hero stands: law, neutral or chaos.
+#   ally                      There is a demon in the stock that is well enough to be fused.
+#   level:74                  The hero has reached this level.
+#   demon:109                 This demon has been beaten. Numbers as in names.txt.
+#   inside:20-24,0-7          The party is on one of these squares of the first-person map, x then y.
+#   been:81,1                 The party has stood on this square of it before.
+#
+# The three ways through the end of the story: flag 5E is Law, 5F Chaos and 7A Neutral. Only one of them is ever set.
+#
+# In texts, {hero}, {heroine}, {beth}, {gimmel}, {daleth} and {zayin} stand for the names in the game.
+# Tone: see ../glossary.md. Say what the party knows and where to go. Never say who will die or what a choice leads
+# to; if an answer decides the route, say only that it matters. Side entries only for what the player has heard of.
+
+
+chapter Valhalla
+
+main training
+  open !02 !08 !09
+  done 02
+  done 08
+  done 09
+  title Okamoto's gym
+  text Okamoto won't let you out to play before you have trained. Get into the Virtual Trainer, then talk to him again.
+  after Okamoto gave you some Macca and let you go out.
+  place inside 14,6
+
+main battler
+  open 02 !03 !09
+  done 03
+  title The Virtual Battler
+  text Okamoto wants you to polish your skills on the Virtual Battler in town. It costs Macca, but it is better training than the gym.
+  after A man in a wheelchair, who calls himself STEVEN, gave you the Demon Summoning Program.
+  place city 11,37 inside 14,3
+
+main fortune
+  open 02 !04 !09
+  done 04
+  title The fortune-teller
+  text Valhalla has a fortune-teller. The first time, she tells your fortune for free.
+  after The fortune-teller found a woman's name deep in your heart: {heroine}.
+  place city 11,37 inside 13,1
+
+main bar
+  open 02 !06 !09
+  done 06
+  title The BAR
+  text Take a walk through town and listen to what people say. The BAR is a good place for that.
+  after A man in the BAR said that somebody has been looking for you. He called himself {zayin}.
+  place city 11,37 inside 14,8
+
+main voice
+  open 03 !05 !09
+  done 05
+  title A voice in virtual space
+  text You haven't seen all of the Virtual Battler yet. Go back and try its other levels.
+  after A broken message reached you in virtual space. It came from {gimmel}, in a place called Arcadia.
+  place city 11,37 inside 14,3
+
+main final
+  open 03 04 05 06 !09
+  open 08 !09
+  done 09
+  title The final
+  text [08] The Colosseum stands in the north of Valhalla. Win the final, and you are the champion.
+  text The final is close. Go back to Okamoto at the gym.
+  after You beat Red Bear in the final. You are the champion of Valhalla.
+  place [!08] inside 14,6
+  place [08] city 25,25 inside 17,9
+
+main mansion
+  open 09 !0C !0D
+  done 0C
+  done 0D
+  title Madam's invitation
+  text Madam has invited the new champion to her mansion in northeast Valhalla. {heroine}, who came from the Center to find a missing boy, thinks that a scientist called Hanada is hiding there.
+  after Madam asked you to bring back Hanada, who had run away to the slums. She lent you Cerberus, her pet.
+  place city 39,6 inside 31,1
+
+main hanada
+  open 0C !0D
+  done 0D
+  title Doctor Hanada
+  text Hanada has fled to the slums. He means to open a gate to the demon world. Find him and bring him back.
+  after Hanada did call a demon, but it would not obey him. You beat it and kept his four dolls.
+  place city 9,21 inside 0,0
+
+main madam
+  open 0D !0F
+  done 0F
+  title Back to Madam
+  text There is no Hanada to bring back. Tell Madam what happened in the slums.
+  after Madam knew who you are. In the Center, the Bishop told you that you were born to be the Messiah. {beth} came with you.
+  place city 39,6 inside 31,1
+
+side steven
+  open 0F !E5
+  open 1F E5 !E6
+  open 2E E6 !B6
+  open 55 B6 !E7
+  done E7
+  done E5 !1F
+  done E6 !2E
+  done B6 !55
+  title STEVEN's program
+  text STEVEN goes on working on the Demon Summoning Program. He will be in virtual space, behind any Virtual Battler.
+  after [E7] STEVEN has finished the Demon Summoning Program. You won't see him for a while.
+  after STEVEN has made the Demon Summoning Program better. He looks forward to your next meeting.
+  place city 76,74 inside 107,13
+
+
+chapter The Center
+
+main frost
+  open 0F !11
+  done 11
+  title The frozen town
+  text King Frost has frozen all of Holy Town. Go in by the entrance west of the Center. The passcode is 0352.
+  after You beat King Frost in the Great Cathedral. Holy Town is thawing.
+  place city 55,70 inside 18,16
+  place city 24,72 inside 44,2
+
+main poison
+  open 0F !12
+  done 12
+  title Poison gas
+  text Basilisk is spreading poison gas in Holy Town. It roams the streets. The passcode for the entrance west of the Center is 0352.
+  after You beat Basilisk. The people of Holy Town can breathe again.
+  place city 55,70 inside 18,16
+  place city 36,84 city 40,72 city 43,59 city 28,64
+
+main holy_town_report
+  open 11 12 !16
+  done 16
+  title Holy Town is saved
+  text Both demons are gone from Holy Town. Report to the Bishop on 21F of the Center.
+  after The Bishop thanked you, and already had the next bad news. Demons have turned up in Factory.
+  place city 76,74 inside 119,11
+
+side church
+  open 13 !14 !15 !2E
+  done 14
+  done 15
+  title The Messian Church
+  text A priest in the Great Cathedral wants to rebuild the Messian Church and asks for donations. One share is 1000 Macca.
+  after Your donations were enough to rebuild the church.
+  place city 24,72 inside 45,7
+
+main excavation
+  open 16 !17
+  done 17
+  title The excavation site
+  text Betelgeuse has appeared at the excavation site under Factory. Take the entrance south of the Center. The passcode is 6191.
+  after You beat Betelgeuse, and the digging goes on.
+  place city 72,86 inside 19,31
+  place city 91,23 inside 56,12
+
+main herd
+  open 16 !18
+  done 18
+  title The Deminandi herd
+  text The Deminandi raised for food in Factory are running wild. Calm them down before anybody gets hurt.
+  after You beat the wildest of the Deminandi. The rest of the herd has calmed down.
+  place city 72,86 inside 19,31
+  place city 91,19
+
+main factory_report
+  open 17 18 !19
+  done 19
+  title Factory is safe
+  text Factory is safe again. Report to the Bishop on 21F of the Center.
+  after {zayin} thanked you, and asked you to have a look at Arcadia.
+  place city 76,74 inside 119,11
+
+main arcadia
+  open 19 !1B
+  done 1B
+  title The ideal world
+  text In Arcadia they are trying out the Thousand-Year Kingdom, and {gimmel} is there. Take the passage east of the Center. The passcode is 9103.
+  after {gimmel} showed you Arcadia, where nobody ever fights. He calls it an ideal world.
+  place city 88,70 inside 26,31
+  place city 64,4 inside 46,36
+
+main arcadia_report
+  open 1B !1D
+  done 1D
+  title News for {zayin}
+  text {gimmel} wants the Center to know that Arcadia is a great success. Go and tell {zayin}.
+  after Demons had broken into the Center. The Bishop had worse news: somebody else is calling himself the Messiah.
+  place city 76,74 inside 119,11
+
+main false_messiah
+  open 1D !1E
+  done 1E
+  title The other Messiah
+  text Somebody is calling himself the Messiah. He has been seen in Holy Town and in Valhalla. Find out who he is, and what he is after.
+  after It was {daleth}. You beat him at the Colosseum, but it cost {beth} her life. A child brought you a note from Mekata.
+  place city 25,25 inside 17,9
+
+main memo
+  open 1E !1F
+  done 1F
+  title Mekata's note
+  text Mekata wants to tell you the truth. Come behind the Gaian Temple, on 1F of the slums in Valhalla.
+  after Mekata will tell you everything, but first he wants {heroine} freed. She is a prisoner in Factory.
+  place city 9,21 inside 8,11
+
+
+chapter The Underground World
+
+main passage
+  open 1F !20 !22 !23
+  done 20
+  done 22
+  done 23
+  title The way underground
+  text [been:25,20] The passcodes are 1213, 1834 and 9192, but nobody knows which one goes where. Look for a way to the prison camp in the Underground Passage.
+  text The way to {heroine} leads through the underground world. Ask the man in the westernmost street of the passage from Valhalla to the Center.
+  after The fairy Nadja showed you a way into the prison camp that no guard knows.
+  place [!been:25,20] city 34,38 inside 24,17
+  place [been:25,20] inside 25,20 inside 39,28 city 56,134
+
+main prison
+  open 20 !23
+  open 22 !23
+  done 23
+  title {heroine}'s cell
+  text [22] {zayin} has let you pass. {heroine} is in the cell behind him.
+  text Nadja knows a way through the iron bars. {heroine} is in a cell on B1 of the prison camp under Factory.
+  after {zayin} stood in your way, and then made up his mind to go his own. {heroine} is free, and Nadja's power is with her.
+  place [!22] city 56,134 inside 39,26
+  place inside 70,12
+
+main back_to_mekata
+  open 23 !25
+  done 25
+  title Back to Mekata
+  text {heroine} is free. Mekata promised to tell you the truth. Go back to Valhalla together.
+  after There is no Valhalla to go back to. The Tyrant Abaddon has swallowed it, and {zayin} says that the Center is behind it.
+  place city 72,53 inside 30,17
+
+main broadcast
+  open 25 !A6
+  done A6
+  title The news
+  text Valhalla is gone. Find out what the people of Millennium have been told. There are TVs in the streets of Holy Town, Arcadia and Factory.
+  after {zayin} broke into the news and told everybody what the Center is really after.
+  place city 10,53 city 52,22 city 118,7
+
+main great_cathedral
+  open A6 !77 !28
+  done 77
+  done 28
+  title The Great Cathedral
+  text Abaddon may be somewhere in the underground world. In the Great Cathedral in Holy Town, Stalkers are looking for treasure on 3F. See what they have found.
+  after [77] {daleth} fought you again, and lost again. There is a way from the Great Cathedral down to the underground world.
+  after You found a way down to the underground world.
+  place city 24,72 inside 44,15
+
+main shinjuku
+  open 77 !28
+  done 28
+  title Old Shinjuku
+  text Under Millennium lies what is left of Tokyo. People still live in the place once called Shinjuku. Ask there about Abaddon.
+  after Puck threw the Cheater's Dew at you and missed. {heroine} fell in love with {daleth} at first sight, and ran off after him.
+  place city 26,140
+  place city 16,148 inside 58,22
+
+main annwn
+  open 28 !29 !2A !2C
+  done 29
+  done 2A
+  done 2C
+  title The fairy Annwn
+  text {heroine} is under the spell of the Cheater's Dew. The fairy Annwn keeps a medicine shop in Old Shinjuku. She may know what to do.
+  after Only Oberon, the king of the fairies, can break the spell. Annwn promised to talk to him.
+  place city 16,148 inside 53,22
+
+main oberon
+  open 29 !2A !2C
+  done 2A
+  done 2C
+  title The king of the fairies
+  text Oberon is on B1 of Old Shinjuku. He does not listen to humans who have no fairy among their allies.
+  after Oberon will break the spell, but he needs the Cheater's Dew for it.
+  place city 16,148 inside 53,28
+
+main puck
+  open 2A !2C
+  done 2C
+  title Catch Puck
+  text [67] You have the Cheater's Dew. Take it to Oberon.
+  text Puck has the Cheater's Dew. He left Old Shinjuku by the first floor and fled east. Catch him.
+  after You brought Oberon the Cheater's Dew, and he broke the spell.
+  place [!67] city 36,144 inside 15,22
+  place [67] city 16,148 inside 53,28
+
+main heroine_back
+  open 2C !2D
+  done 2D
+  title The spell is broken
+  text Oberon has broken the spell. Now somebody should go and get {heroine}. {daleth} ran down into Old Shinjuku with her.
+  after {heroine} is back, and very angry with {daleth}. Annwn had some Cheater's Dew left for him.
+  place city 16,148 inside 61,18
+
+main hiruko
+  open 2D !2E
+  done 2E
+  title Old Roppongi
+  text Somebody in Old Roppongi is hiding from people who want him dead. Now that there are two of you again, he may talk to you.
+  after Hiruko asked you to bring back Lord Masakado, the guardian of Tokyo, who was torn into six pieces.
+  place city 31,174 inside 80,16
+
+
+chapter Lord Masakado
+
+main torso
+  open 2E !35 !item:10B
+  done item:10B
+  done 35
+  title The stone god
+  text The gods who keep the pieces of Lord Masakado are sealed in shrines all over the underground world. The one in the northeast has been turned to stone. A Dis-Stone or an ally with Petradi can help him.
+  after You freed Kotoshironushi, and he gave you Lord Masakado's torso.
+  place city 56,141
+
+main right_leg
+  open 2E !35 !C1
+  done C1
+  done 35
+  title The shrine in Old Kojimachi
+  text [32] Oyamatsumi wants to get out of the shrine in Old Kojimachi. Take him to the entrance.
+  text One of the sealed gods is in the shrine in Old Kojimachi, somewhere in the maze. Keep room for one more ally.
+  after You led Oyamatsumi out of his shrine, and he gave you Lord Masakado's right leg.
+  place city 47,155
+  place [32] inside 0,39
+
+main left_leg
+  open 2E !35 !C2
+  done C2
+  done 35
+  title The shrine in Old Otemachi
+  text [34] Sukuna-Hikona wants to get out of the shrine in Old Otemachi. Take him to the entrance.
+  text One of the sealed gods is in the shrine in Old Otemachi, and he is hard to find. Keep room for one more ally.
+  after You led Sukuna-Hikona out of his shrine, and he gave you Lord Masakado's left leg.
+  place city 57,171
+  place [34] inside 98,25
+
+main right_arm
+  open 2E !35 !item:10C
+  done item:10C
+  done 35
+  title The shrine in Old Shibuya
+  text [30] Baphomet is beaten. Talk to Onamuchi in Old Shibuya about Lord Masakado.
+  text One of the sealed gods is on 3F of Old Shibuya. A demon is with him that lets nobody near.
+  after You got Lord Masakado's right arm from Onamuchi.
+  place city 12,153 inside 106,16
+
+main left_arm
+  open 2E !35 !item:10D
+  done item:10D
+  done 35
+  title The shrine in the southwest
+  text [92] Sarutahiko has come to his senses. Talk to him about Lord Masakado.
+  text There is a shrine in the far southwest of the underground world. Its god holds on to his piece of Lord Masakado and won't give it to anyone.
+  after You brought Sarutahiko to his senses, and he gave you Lord Masakado's left arm.
+  place city 7,177
+
+main head
+  open 2E !35 !item:10A
+  done item:10A
+  done 35
+  title The strange head
+  text A Stalker on 3F of the Great Cathedral has found a cut-off head. He knows what it is worth, so bring some Macca.
+  after The Stalker let you have Lord Masakado's head.
+  place city 24,72 inside 46,13
+
+main body
+  open 2E !35 item:10A item:10B item:10C item:10D C1 C2
+  done 35
+  title Six pieces
+  text You have all six pieces of Lord Masakado. They must be joined together. Go to a Cathedral of Shadows, where demons gather.
+  after The Master of the Cathedral of Shadows fused the pieces. The body is whole, but something is still missing.
+  place city 21,162 inside 70,25
+
+main mitama
+  open 35 !36
+  done 36
+  title What the body needs
+  text Lord Masakado's body does not live yet. Take it to Hiruko in Old Roppongi.
+  after Hiruko had Lord Masakado's mitama. The guardian of Tokyo is back, and both have gone on ahead to the rock door.
+  place city 31,174 inside 80,16
+
+main rock_door
+  open 36 !37
+  done 37
+  title The sealed rock door
+  text Hiruko and Lord Masakado are waiting for you at the sealed rock door, in the east of the underground world.
+  after Lord Masakado opened the rock door. He gave you the Pillar of the Sun and his own Katana.
+  place city 51,163
+
+side amatsukami
+  open 37 !3D
+  done 3D
+  title The Amatsukami
+  text [38 39 3A 3B 3C] The seals are broken. Take the way out of the rock door. Somebody wants to thank you.
+  text The Amatsukami, the gods who once ruled Yamato, are sealed behind the rock door. Hiruko asks you to break their seals.
+  after You freed Amaterasu. She has gone to Kongou Shinkai with Hiruko.
+  place city 51,163
+  place [!38] inside 21,42
+  place [!39] inside 19,42
+  place [!3A] inside 18,37
+  place [!3B] inside 25,41
+  place [!3C] inside 25,36
+  place [38] inside 17,35
+
+side three_men
+  open EE 28 !C9 !AE
+  done C9
+  title Three men from nowhere
+  text Long ago three men are said to have come to the underground world from Kongou Shinkai. A man in the north of it knows where they came from, and the way there.
+  after You met En no Ozuno in Kongou Shinkai.
+  place city 24,146
+
+
+chapter Factory
+
+main speech
+  open 36 A6 !66 !3E
+  done 66
+  done 3E
+  title {zayin}'s speech
+  text {zayin} is speaking against the Center in the streets of Holy Town. Go and listen.
+  after {zayin} says that Factory is really a prison camp. He has gone to free the people in it.
+  place city 7,63
+
+main prison_camp
+  open 66 !43
+  open 3E !43
+  done 43
+  title The prison camp
+  text [3F] Nobody in the prison camp wants to be freed. Tell {zayin}, who is at the back.
+  text [3E] {zayin} is freeing the people at the back of the prison camp. Help the others.
+  text {zayin} has gone to Factory to free the prisoners. Help him. The gate of the prison camp is in the east.
+  after None of the prisoners would leave. {zayin} thinks that something at the top of the tower is to blame.
+  place [!3E] city 113,34
+  place [3E !3F] city 113,34 inside 64,5 inside 64,6 inside 64,9 inside 67,8
+  place [3E 3F] city 113,34 inside 64,4
+
+main watchtower
+  open 43 !46 !49
+  done 46
+  done 49
+  title The watchtower
+  text [44] Something at the top of the watchtower keeps the prisoners quiet. Go up to 13F.
+  text Something at the top of the watchtower keeps the prisoners quiet. {zayin} left word at the door: it is no use going in without enough Wisdom.
+  after You beat Belphegor, the guard of the watchtower.
+  place [!44] city 104,15
+  place [44] city 104,10 inside 93,15
+
+main dolls
+  open 46 !47 !48 !49
+  done 47
+  done 48
+  done 49
+  title A sorrowful song
+  text [item:106] Set the four dolls down on 3F of the Great Cathedral, where this world and the demon world are close. Choose them well.
+  text [41] The dolls you set down were the wrong ones. A man on 2F of the Great Cathedral has been trying to get to the demon world for a long time.
+  text Siren is singing at the top of the watchtower. She was torn away from her lover in the demon world. A man on 2F of the Great Cathedral wants to go there. He may know the way.
+  after You set down the right four dolls, and the way to the demon world opened.
+  place [!item:106] city 24,72 inside 38,14
+  place [item:106] city 24,72 inside 45,11
+
+main petersen
+  open 47 !49
+  done 49
+  title Siren's lover
+  text [48] Petersen is with you. Take him to Siren at the top of the watchtower.
+  text You can go to the demon world now, from 3F of the Great Cathedral. Find the one whom Siren is singing for.
+  after Petersen and Siren have gone home together. The song has stopped.
+  place [!48] city 24,72 inside 45,11 city 98,225
+  place [48] city 104,10 inside 92,8
+
+side prisoners
+  open 49 !40
+  open 49 !4A
+  open 49 !4B
+  open 49 !4C
+  open 49 !4D
+  done 49 40 4A 4B 4C 4D
+  title Out of the camp
+  text Without the song, the prisoners know where they are. Go back to the prison camp and open their cells.
+  after You let everybody out of the cells in the prison camp.
+  place city 113,34
+  place [!4A] inside 64,5
+  place [!4B] inside 64,6
+  place [!4C] inside 64,9
+  place [!4D] inside 67,8
+  place [!40] inside 67,5
+
+side arcadia_truth
+  open 47 been:32,2 !4F !50 !9C
+  open 4E !4F !50 !9C
+  done 4F
+  done 50
+  title Behind the ideal world
+  text [4E] The computer on 5F of Arcadia wants the name of a new savior. You can also wreck it. What you do matters.
+  text The distortion in the demon world leads to a part of Arcadia that nobody was meant to see. Find out what is upstairs.
+  after [4F] You gave the computer your own name. The people of Arcadia praise a new savior now.
+  after You wrecked the computer that ruled Arcadia.
+  place inside 38,0
+
+
+chapter The Council of Elders
+
+main threat
+  open 49 !51 !52
+  done 51
+  done 52
+  title An answer from the Center
+  text The prison camp is falling apart, and the Center won't like it. Watch the news on a TV in Holy Town, Arcadia or Factory.
+  after The Center will cut off the air to Holy Town unless {zayin} gives himself up.
+  place city 10,53 city 52,22 city 118,7
+
+main farewell
+  open 51 !52 !55
+  done 52
+  done 55
+  title The threat
+  text The Center threatens to let all of Holy Town die. {zayin} was last seen speaking there. Find him.
+  after {zayin} has gone to the Center to fight the Council of Elders.
+  place city 7,63
+
+main elders
+  open 52 !55
+  done 55
+  title The Council of Elders
+  text {zayin} went up to 22F of the Center, where the Council of Elders sits. Follow him. The Bishop on 21F has the passcode.
+  after The Elders were archangels who ruled Millennium in God's name. They have fallen, and so has the god they had made for themselves.
+  place city 76,74 inside 119,11 inside 120,4 inside 10,27
+
+main tower
+  open 55 !68
+  done 68
+  title The ground is shaking
+  text With the Elders gone, there is no peace yet. The ground east of the Great Cathedral in Holy Town is shaking. Have a look.
+  after A great tower has come up out of the ground in Holy Town. It drains the strength of everybody near it.
+  place city 26,72
+
+
+chapter The Seven Pillars
+
+main elder
+  open 68 !item:115 !6E !70
+  done 68 item:115
+  done 6E
+  done 70
+  title The mutant elder
+  text The mutant elder on B2 of Old Roppongi knows more about the old times than anybody. Tell him about the tower.
+  after The elder says that the tower is the tail of the Tyrant Moloch, who is in the demon world. He gave you the first of the seven Pillars that lead there.
+  place city 31,174 inside 89,23
+
+main mars
+  open item:115 !27 !70
+  open 6E !27 !70
+  done item:115 27
+  done 6E 27
+  done 70
+  title The Pillar of Mars
+  text {daleth} is said to carry a Pillar, and he still wants to pay you back for the Colosseum. Look for him under the place where Valhalla used to be.
+  after {daleth} dropped the Pillar of Mars when you beat him under Valhalla.
+  place city 44,134 inside 70,10
+
+main jupiter
+  open item:115 !item:114 !6D !70
+  open 6E !item:114 !6D !70
+  done item:115 item:114
+  done 6D
+  done 70
+  title The Pillar of Jupiter
+  text They say that a Pillar was dug up at the excavation site under Factory. The man there no longer knows what he is digging for.
+  after The man at the excavation site gave you the Pillar of Jupiter.
+  place city 91,23 inside 56,12
+
+main moon
+  open item:115 !item:111 !6A !70
+  open 6E !item:111 !6A !70
+  done item:115 item:111
+  done 6A
+  done 70
+  title The Pillar of the Moon
+  text On the night of the full moon there is a dance on B1 of Holy Town, with a fine prize. You need good Magic to win. The woman who boasts of hers has 9.
+  after You danced wildly and won the Pillar of the Moon.
+  place city 11,58 inside 38,36
+
+main saturn
+  open item:115 !item:116 !6F !70
+  open 6E !item:116 !6F !70
+  done item:115 item:116
+  done 6F
+  done 70
+  title The Pillar of Saturn
+  text All kinds of things turn up where the dwarves dig, in the middle of the underground world. The dwarf there is short of hands.
+  after You helped the dwarf dig, and got the Pillar of Saturn for your trouble.
+  place city 33,153
+
+main mercury
+  open item:115 !item:113 !6C !70
+  open 6E !item:113 !6C !70
+  done item:115 item:113
+  done 6C
+  done 70
+  title The Pillar of Mercury
+  text Nobody has heard of the Pillar of Mercury. Things that nobody wants end up in junk shops. Have a look at the one in Holy Town.
+  after The junk dealer in Holy Town had the Pillar of Mercury, and gave it to you for nothing.
+  place city 11,59 inside 51,5
+
+main altars
+  open item:115 !70
+  open 6E !70
+  done 70
+  title Six altars
+  text In the south of the underground world, six altar stones stand in a ring. Set each Pillar down on its own.
+  after All six Pillars stand on their altars.
+  place [!6A] city 33,187
+  place [!6B] city 28,189
+  place [!6C] city 23,187
+  place [!6D] city 23,179
+  place [!6E] city 28,177
+  place [!6F] city 33,179
+
+main sun
+  open 70 !5C
+  done 5C
+  title The seventh Pillar
+  text Six Pillars stand in a ring. The Pillar of the Sun belongs in the middle.
+  after The seventh Pillar has opened the way to the demon world. The old way through the Great Cathedral is closed.
+  place city 28,182
+
+
+chapter The Demon World
+
+main hecate
+  open 5C !71 !74
+  done 71
+  done 74
+  title Hecate
+  text Yesod is the entrance to the demon world. Beyond it, Hecate lets nobody pass, and the light of the moon makes her invincible. Go to her when there is no moon.
+  after You beat Hecate at new moon. The way through the Yetzirah Corridor is free.
+  place city 28,183
+  place city 95,239 inside 55,40
+
+main hod
+  open 71 !7E !74
+  done 7E
+  done 74
+  title The town of Hod
+  text The gate of Tiferet is shut, and it takes two keys to open it. Try the town of Hod first, in the west.
+  after You beat Tiamat in Hod and got the Ayin Key.
+  place city 69,229 inside 1,9
+
+main netzach
+  open 71 !73 !74
+  done 73
+  done 74
+  title The town of Netzach
+  text The gate of Tiferet takes two keys. Crowley, who rules the town of Netzach in the east, only shows himself at full moon, the night for a sabbath.
+  after You spoiled Crowley's sabbath and got the Lamed Key.
+  place city 123,219 inside 41,45
+
+main tiferet_gate
+  open 7E 73 !74
+  done 74
+  title The gate of Tiferet
+  text You have both keys. Open the gate of Tiferet, at the end of the Yetzirah Corridor.
+  after The gate is open. Tiferet lies in the middle of the demon world.
+  place city 95,239 inside 62,33
+
+main invitation
+  open 74 !79 !78
+  done 79
+  done 78
+  title A woman on the road
+  text From Tiferet, roads lead to all the lands of the demon world. A strange woman has been seen at the entrance to the Beriah Corridor, to the east of the town. Find out what she wants.
+  after Gomory took you to Keter Castle. Louis Cyphre is Lucifer, the king of the demon world. If you want to fight Satan, you are to come back on your own feet.
+  place city 95,203
+
+main gabriel
+  open 79 !63 !78
+  done 63
+  done 78
+  title A long way back
+  text Lucifer will wait for you in Keter Castle, but he left you at the southern end of the demon world. Set out for the north again.
+  after Gabriel was waiting on the road, and took you to Eden.
+  place city 95,237
+
+main answer
+  open 63 !78
+  done 78
+  title Two questions
+  text [5E] You have promised {zayin} your help. The road from Tiferet to the Beriah Corridor is not safe. Somebody there has a score to settle with you.
+  text {zayin} is waiting for you in Eden with a question. After that, the road to Keter Castle goes on at the Beriah Corridor, and there you will be asked again. Your answers matter.
+  after [5E] Astaroth set a trap for you in the shape of Louis Cyphre. You beat him. You have given {zayin} your word.
+  after [5F] You beat Astaroth, who had taken the shape of Louis Cyphre. You have given Lucifer your word.
+  after You beat Astaroth, who had taken the shape of Louis Cyphre. You turned down {zayin}, and Lucifer too.
+  place [!5E] city 112,85
+  place city 95,203
+
+main set
+  open 5E !64
+  open 5F !64
+  open 7A !64
+  done 64
+  title The seal of Set
+  text [5E] {zayin} asked you to go to Set, who sleeps near Tiferet, and to find out what Lucifer's people are up to.
+  text Lucifer says that Set, one half of Satan, is about to wake up. He lies sealed near Tiferet. See how things are.
+  after Set woke up and flew away toward Malkuth.
+  place city 87,208
+
+main abaddon
+  open 64 !75
+  done 75
+  title In the belly of Abaddon
+  text [5D] Mekata gave you the MAG Presser, which gives Abaddon a body that can be beaten. Use it on him.
+  text Set has woken Abaddon, who blocks the way to the Beriah Corridor. All that he swallowed is still inside him, the slums of Valhalla too. Mekata may be alive.
+  after You beat Abaddon. Mekata told you that the Center made you to be its savior. The way to the Beriah Corridor is free.
+  place city 95,201
+  place [!5D] inside 75,47 inside 8,11
+  place [5D] inside 76,34
+
+side swallowed_madam
+  open 64 !76 !75
+  done 76
+  title Madam's mansion
+  text Abaddon swallowed Madam along with her mansion. She must be somewhere in there.
+  after You found Madam, who asked for nothing but mercy for the people of Valhalla.
+  place inside 75,45
+
+main gevurah
+  open 75 !72
+  done 72
+  title The fortress of Gevurah
+  text The Beriah Corridor leads to Gevurah. The Wisdom King Atavaka holds it with his Twelve Divine Generals. There is no other way on.
+  after You beat Atavaka. He had orders to let nobody pass who was weaker than he.
+  place city 69,199 inside 19,62
+
+side generals
+  open 75 !80
+  open 75 !81
+  open 75 !82
+  open 75 !83
+  open 75 !84
+  open 75 !85
+  open 75 !86
+  open 75 !87
+  open 75 !88
+  open 75 !89
+  open 75 !8A
+  open 75 !8B
+  done 75 80 81 82 83 84 85 86 87 88 89 8A 8B
+  title The Twelve Divine Generals
+  text Twelve generals stand guard in the fortress of Gevurah. Not all of them are in your way.
+  after You beat every one of the Twelve Divine Generals.
+  place [!80] inside 25,63
+  place [!81] inside 30,63
+  place [!82] inside 27,57
+  place [!83] inside 24,54
+  place [!84] inside 20,54
+  place [!85] inside 17,53
+  place [!86] inside 18,49
+  place [!87] inside 23,49
+  place [!88] inside 23,58
+  place [!89] inside 19,57
+  place [!8A] inside 19,60
+  place [!8B] inside 22,63
+
+main chokmah
+  open 72 !93
+  done 93
+  title The tower of Chokmah
+  text Beyond Gevurah, the Atziluth Corridor leads to Chokmah. The way to Keter goes over the top of the tower that stands there.
+  after Mara no longer stands in your way at the top of the tower. Beyond lies Keter, with Lucifer's castle.
+  place city 116,160 inside 61,60
+
+
+chapter Keter
+
+main law_eden
+  open 5E 93 !7C !96
+  done 5E 7C
+  done 5E 96
+  title Back to Eden
+  text [9F] Satan wants to come with you. Part with one of your allies, and go back to him.
+  text You will need help against Lucifer, and {zayin} is waiting in Eden. The gate is on 22F of the Center. The Cherubim will let you in.
+  after {zayin} has remembered who he is: Satan, sent to judge men and demons. He came with you.
+  place city 76,74 inside 5,27
+  place city 111,71
+
+main law_castle
+  open 5E 7C !96
+  done 5E 96
+  title Judgment on Lucifer
+  text [95] The gate of Keter Castle is open. Lucifer is on 9F.
+  text The gate of Keter Castle opens for nobody but those of Chaos. Satan will not care. Go there with him.
+  after You beat Lucifer. The Ark took off with Eden inside it, and Satan burned everything on the ground.
+  place city 94,138
+  place [95] inside 126,40
+
+main chaos_castle
+  open 5F 93 !CC !7D
+  done 5F CC
+  done 5F 7D
+  title Lucifer is waiting
+  text Come to Keter Castle on your own feet, Lucifer said. The gate spirits have orders to let you in. He is on 9F.
+  after Lucifer has seen that you are strong enough. He says that Satan is standing in Eden.
+  place city 94,138
+  place [95] inside 126,40
+
+main neutral_castle
+  open 7A 93 !96
+  done 7A 96
+  title Uninvited
+  text [95] The gate of Keter Castle is open. Lucifer is on 9F.
+  text The gate spirits of Keter Castle let nobody in but those of Chaos. You are not one of them, but you do have Lord Masakado's Katana.
+  after You beat Lucifer. But he had already set Kuzuryu moving, the mountain that holds up the world.
+  place city 94,138
+  place [95] inside 126,40
+
+side smith
+  open 7A 95 !AB !AE
+  done 7A AB
+  title Scraps of metal
+  text [AA] The smith in Old Akasaka should be done by now.
+  text [A9] The smith in Old Akasaka is working on your Hihiirokane. Good work takes time.
+  text Lord Masakado's Katana has crumbled into Hihiirokane. Show it to the smith in Old Akasaka.
+  after The smith in Old Akasaka forged Lord Masakado's Katana anew.
+  place city 21,162 inside 70,16
+
+main kuzuryu
+  open 7A 96 !65
+  done 7A 65
+  title The moving mountain
+  text Kuzuryu will destroy the surface, the underground and the demon world. {daleth} begs you to stop it. Hurry to the south of the underground world.
+  after You beat Kuzuryu. STEVEN is glad that he picked you.
+  place city 17,200
+
+main hagoromo
+  open 5F CC !90 !7B
+  open 7A 65 !90 !7B
+  done 5F 90
+  done 7A 90
+  title The gate of Eden
+  text You have to get into Eden, but the Cherubim at the gate open it only to the chosen. They might be fooled by a Houri's Hagoromo. One is said to bathe in the demon world, between Binah and Chokmah.
+  after You took the Hagoromo while the Houri was bathing.
+  place city 87,165
+
+main eden
+  open 5F CC 90 !7B
+  open 7A 65 90 !7B
+  done 5F 7B
+  done 7A 7B
+  title Into Eden
+  text With the Hagoromo you can pass for one of the chosen. The gate of Eden is on 22F of the Center. Find {zayin}.
+  after {zayin} is Satan, sent to judge men and demons. He cast you down into the underground world.
+  place city 76,74 inside 5,27
+  place city 111,71
+
+side houri
+  open 7B 90 !91 !AE
+  done 91
+  title The Houri's Hagoromo
+  text You no longer need the Hagoromo. The Houri will be looking for it.
+  after You gave the Hagoromo back, and the Houri blessed you for it.
+  place city 87,165
+
+main chaos_ally
+  open 5F 7B !7D
+  done 5F 7D
+  title The final battle
+  text [A8] Lucifer says that you are not ready. Part with one of your allies, and go back to him.
+  text Satan has appeared. Lucifer is waiting for you on 9F of Keter Castle.
+  after Lucifer came with you. Kuzuryu has destroyed Millennium, and the Ark has taken off with the chosen people.
+  place city 94,138 inside 126,40
+
+
+chapter The Ark
+
+main terminal
+  open 7A 65 7B !BE
+  done 7A BE
+  title One last chance
+  text Satan has taken off in the Ark with the chosen people. STEVEN gives you one last chance. Come to a Terminal, any one will do.
+  after STEVEN sent you to the Terminals inside the Ark.
+  place city 31,174 inside 85,29
+  place city 16,148 inside 56,24
+
+main ark
+  open 5F 9C !99 !9B
+  open 7A BE !99 !9B
+  done 5F 99
+  done 7A 99
+  done 5F 9B
+  done 7A 9B
+  title The Ark
+  text Satan is at the top of the Ark. He has put guards on every floor below. Fight your way up.
+  after You beat Tzabaoth, Shaddai and Elohim, who guarded the Ark.
+  place [5F] city 112,53
+  place [!97] inside 69,51
+  place [!98] inside 83,54
+  place [!99] inside 92,49
+
+main satan
+  open 5F 99 !9B
+  open 7A 99 !9B
+  done 9B
+  title Satan
+  text [5F] Satan is in the control room of the Ark, on 55F. Only Lucifer can open the door. Have him at your side.
+  text Satan is in the control room of the Ark, on 55F. He wants to wipe out everything on the ground. Stop him.
+  after You withstood Satan's judgment, and beat him.
+  place inside 64,60
+
+main voice_of_god
+  open 5E 9D !AE
+  open 9B !AE
+  done AE
+  title The one who is speaking
+  text A voice is calling you from beyond the control room of the Ark. Go to the one who is speaking.
+  after You beat YHVH, the father of all things. Man has nobody left to lean on.
+  place inside 64,60 inside 78,51
+
+main home
+  open AE
+  title A new world
+  text [5E] It is over. Everyone in Eden is waiting for you. Go to them.
+  text It is over. Go out and see what is left of the world, and who is in it.
+  place [5E] inside 74,58
+  place [5F] inside 87,31
+  place [7A] inside 48,7

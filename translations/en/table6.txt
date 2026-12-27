@@ -1,0 +1,321 @@
+# Messages, by number and piece. | parts lines, {words} are filled in by the game. See ../README.md.
+
+6000.0 {number} {race} {demon} appeared!
+6001.0 {number} {race} {demon} and {number2} {race2} {demon2} appeared!
+6002.0 {number} {demon}
+6003.0 {number2} {demon2}
+6004.0 What will you do?
+6005.0 What will {who} do?
+6006.0 Use which attack?
+6007.0 Use which spell?
+6008.0 {leader} ran... ...and got away.
+6009.0 {leader} ran... ...and tripped.
+600A.0 Oh no!! There's a wall behind you. You can't run.
+600B.0 {leader} spoke to them.
+600C.0 Everyone is fighting as hard as they can.
+600D.0 Everyone is fighting as hard as they can.
+600E.0 Attack which group?
+600F.0 Is this all right?
+6010.0 {who}'s gun spat fire.
+6011.0 {who} slashed.
+6012.0 {who} attacked.
+6013.0 A deadly blow!!
+6014.0 A critical hit!!
+6015.0 Oh no! It was dodged.
+6016.0 Yes! {who} dodged.
+6017.0 {who} took {number} damage.
+6018.0 Dealt {number} damage to {who}.
+6019.0 {who} cast a spell, but magic was sealed.
+601A.0 Oops, missed.
+601B.0 Oops, {who} is unharmed.
+601C.0 No effect at all.
+601D.0 No effect on {who}.
+601E.0 {who}'s strength gave out.
+601F.0 Killed {number} {demon}.
+6020.0 Defeated {race} {demon}.
+6021.0 Defeated the demons.
+6022.0 {who} got {number} EXP.
+6023.0 Got {number} Macca.
+6024.0 Got {number} MAG.
+6025.0 Picked up {number} {item}.
+6026.0 Picked up {item}.
+6027.0 {who}'s level went up!
+6028.0 {who} learned {skill}.
+6029.0 There's no time for that in battle.
+602A.0 In no state to talk.
+602B.0 Nothing equipped.
+602C.0 No gun equipped.
+602D.0 No ammo equipped.
+602E.0 The COMP can't be used.
+602F.0 {who} has no special skills.
+6030.0 {leader} took them by surprise!
+6031.0 Demons suddenly attacked!
+6032.0 Demons appeared behind you!
+6033.0 {who} called an ally.
+6034.0 {who} sent back an ally.
+6035.0 {who} returned to the COMP.
+6036.0 {who} reflected it.
+6037.0 Oh no, it was reflected.
+6038.0 {who} absorbed the attack.
+6039.0 Oh no, the attack was absorbed.
+603A.0 {who} is happy.
+603B.0 {who} is on guard.
+603C.0 You have no items you can use.
+603D.0 You have no items you can equip.
+603E.0 {who} used {item}.
+603F.0 Used {item}.
+6040.0 But it had no effect.
+6041.0 No spell can be used now.
+6042.0 {who} is sealed.
+6043.0 {who} cast {skill}.
+6044.0 No one needs it.
+6045.0 {who} recovered.
+6046.0 It failed!!
+6047.0 Already in effect.
+6048.0 Not enough MP.
+6049.0 Oh no, no MP.
+604A.0 Not enough HP.
+604B.0 Oh no, no HP.
+604C.0 Use it on whom?
+604D.0 The Magnetite has run out.
+604E.0 {who} was defeated.
+604F.0 Defeated {who}.
+6050.0 {who} was made undead.
+6051.0 {who} was made undead.
+6052.0 {who} was turned to stone.
+6053.0 Turned {who} to stone.
+6054.0 {who} was paralyzed.
+6055.0 Paralyzed {who}.
+6056.0 {who} was turned into a fly.
+6057.0 {who} was turned into a fly.
+6058.0 {who} became a bat.
+6059.0 {who} became a bat.
+605A.0 {who} was charmed.
+605B.0 Charmed {who}.
+605C.0 {who} was frozen.
+605D.0 Froze {who}.
+605E.0 {who} was shocked.
+605F.0 Shocked {who}.
+6060.0 {who} fell asleep.
+6061.0 Put {who} to sleep.
+6062.0 {who} was bound.
+6063.0 Bound {who}.
+6064.0 {who} went mad.
+6065.0 Drove {who} mad.
+6066.0 {who} was filled with happiness.
+6067.0 Made {who} happy.
+6068.0 {who} was poisoned.
+6069.0 Weakened {who} with poison.
+606A.0 {who}'s magic was sealed.
+606B.0 Sealed {who}'s magic.
+606C.0 Strength drained from {who}.
+606D.0 Strength drained from {who}.
+606E.0 Strength drained from {who}.
+606F.0 {leader} walked away from {demon}.
+6070.0 {demon} left.
+6071.0 {demon} left.
+6072.0 {demon} ran away.
+6073.0 {demon} called an ally.
+6074.0 {demon} became an ally.
+6075.0 {demon} obeyed {leader}.
+6076.0 {demon} caught you off guard!
+6077.0 {leader} caught the demons off guard!
+6078.0 {demon} wants to fight.
+6079.0 Lowered the demons' attack.
+607A.0 Lowered the demons' attack.
+607B.0 Lowered the demons' attack.
+607C.0 Lowered the demons' attack.
+607D.0 Lowered the demons' attack.
+607E.0 Lowered the demons' attack.
+607F.0 Lowered the demons' attack.
+6080.0 Lowered the demons' attack.
+6081.0 Lowered the demons' attack.
+6082.0 Lowered the demons' attack.
+6083.0 Lowered the demons' attack.
+6084.0 Lowered the demons' attack.
+6085.0 Lowered the demons' attack.
+6086.0 Lowered the demons' attack.
+6087.0 {leader}'s attack fell.
+6088.0 Lowered the demons' defense.
+6089.0 {leader}'s defense fell.
+608A.0 Lowered the demons' accuracy.
+608B.0 {leader}'s accuracy fell.
+608C.0 Made the demons leave.
+608D.0 Erased the demons' Kaja effects.
+608E.0 {leader}'s Kaja effects were erased.
+608F.0 {leader} regained lost power.
+6090.0 The demons regained lost power.
+6091.0 Spread fog before the demons.
+6092.0 Spread fog before {leader}.
+6093.0 Raised {leader}'s attack.
+6094.0 The demons' attack rose.
+6095.0 Raised {leader}'s defense.
+6096.0 The demons' defense rose.
+6097.0 Raised {leader}'s accuracy.
+6098.0 The demons' accuracy rose.
+6099.0 Raised {leader}'s magic power.
+609A.0 The demons' magic power rose.
+609B.0 Put a ward around {leader}.
+609C.0 Put a ward around {leader}.
+609D.0 Put a shield around {leader}.
+609E.0 The demons put up a shield.
+609F.0 Put a barrier around {leader}.
+60A0.0 The demons put up a barrier.
+60A1.0 {who} recovered.
+60A2.0 {leader} recovered.
+60A3.0 {who} and the others recovered.
+60A4.0 {who} came to their senses.
+60A5.0 {leader} came to their senses.
+60A6.0 {who} and the others came to their senses.
+60A7.0 The poison left {who}.
+60A8.0 {who}'s paralysis was cured.
+60A9.0 {who} is no longer stone.
+60AA.0 {who} is breathing again.
+60AB.0 {who} was revived.
+60AC.0 {who} fell on the spot.
+60AD.0 Summoned {who}.
+60AE.0 Brought {who} back to life.
+60AF.0 {who} glared.
+60B0.0 {who} laid a curse.
+60B1.0 {who} began to dance.
+60B2.0 {who} danced a few steps.
+60B3.0 {who} sang a joyful song.
+60B4.0 {who} sang a lullaby.
+60B5.0 {who} let out a roar.
+60B6.0 {who} bit.
+60B7.0 {who} breathed fire.
+60B8.0 {who} breathed freezing air.
+60B9.0 {who} breathed poison gas.
+60BA.0 {who} let loose lightning.
+60BB.0 {who} made ice rain down.
+60BC.0 {who} blew a breath.
+60BD.0 {who} began to glow white.
+60BE.0 {who} began to shine black.
+60BF.0 {who} gave a loud shout.
+60C0.0 {who} gave a kiss.
+60C1.0 {who} smiled.
+60C2.0 {who} breathed out.
+60C3.0 {who} put up a wall of water.
+60C4.0 {who} put up a wall of fire.
+60C5.0 {who} began to tremble.
+60C6.0 {who} began to pray.
+60C7.0 {who} reached out and touched.
+60C8.0 {who} put both hands together.
+60C9.0 {who} screamed at the sky.
+60CA.0 {who} cried out.
+60CB.0 {who} called someone's name.
+60CC.0 {who} shot lightning from the eyes.
+60CD.0 {who} gathered light.
+60CE.0 Satan pointed at {who}.
+60CF.0 {who} sank its teeth in.
+60D0.0 {who} scratched.
+60D1.0 {who} shot a needle.
+60D2.0 {who} coiled around.
+60D3.0 {who} struck at the throat.
+60D4.0 {who} pressed a switch.
+60D5.0 {who} spread its wings.
+60D6.0 {who} came swinging a sword.
+60D7.0 {who} built up power.
+60D8.0 {who} spat a clear liquid.
+60D9.0 {who} gushed white smoke.
+60DA.0 {who} beat its wings.
+60DB.0 {who} shot countless needles.
+60DC.0 {who} rammed.
+60DD.0 {who} went on a rampage.
+60DE.0 {who} came crashing down.
+60DF.0 {who} swung its tail.
+60E0.0 {who} gave a battle cry.
+60E1.0 {who} threw a punch.
+60E2.0 {who} fired a shock wave.
+60E3.0 {who} threw a kick.
+60E4.0 {who} fired a gun.
+60E5.0 {who} raised a sword high.
+60E6.0 {who} leapt at the enemy.
+60E7.0 {who} ate Magnetite.
+60E8.0 {who} shielded a comrade.
+60E9.0 {who} clung to a comrade.
+60EA.0 {who} exploded.
+60EB.0 {who} latched on.
+60EC.0 {who} drew a circle with both hands.
+60ED.0 {who} took a short rest.
+60EE.0 {who} swung a staff.
+60EF.0 {who} swayed from side to side.
+60F0.0 {who} took a stance.
+60F1.0 {who} ran away.
+60F2.0 {who} called a comrade.
+60F3.0 {who}'s HP and MP were restored.
+60F4.0 {who} is feeling better.
+60F5.0 {who} is fully healed.
+60F6.0 {who}'s Luck rose.
+60F7.0 {who}'s Vitality rose.
+60F8.0 {who}'s Wisdom rose.
+60F9.0 {who}'s Strength rose.
+60FA.0 {who}'s Speed rose.
+60FB.0 {who}'s Magic rose.
+60FC.0 But {item} took the harm instead.
+60FD.0 But {item} took the harm instead.
+60FE.0 The demons turned into Slimes.
+60FF.0 {item} put up a shield.
+6100.0 Wrapped in {item}.
+6101.0 {leader} was wrapped in haze.
+6102.0 {demon} came out of the box.
+6103.0 You can see all around you.
+6104.0 Protected by {item}.
+6105.0 This old one is {race} {demon}.
+6105.1 Pleased to meet you.
+6106.0 The great me is {race} {demon}.
+6106.1 Well, pleased to meet you.
+6107.0 Me, I'm {race} {demon}, pa-pon!
+6107.1 Pleased to meetcha-meetcha, piii!
+6108.0 Me {race} {demon}.
+6108.1 Me pleased meet you.
+6109.0 I am {race} {demon}.
+6109.1 I pledge you my loyalty,
+6109.2 and I shall be your guardian.
+610A.0 I am {race} {demon}.
+610A.1 I pledge you my loyalty!
+610B.0 I am {demon}, of the {race} kind.
+610B.1 Pleased to meet you.
+610C.0 I am {race} {demon}.
+610C.1 Pleased to meet thee.
+610D.0 I'm {race} {demon}.
+610D.1 So pleased to meet you.
+610E.0 Hi, I'm {race} {demon}!
+610E.1 Be gentle with me!
+610F.0 I have been {demon}
+610F.1 for a long time now!
+610F.2 Pleased to meet you.
+6110.0 I have been {demon}
+6110.1 for a long time now!
+6110.2 Pleased to meet you.
+6111.0 {demon}: By order of Lord Lucifer, no one at all shall pass here!
+6112.0 For the likes of you, I need no moonlight. Prepare yourselves!
+6113.0 With your power you cannot even touch my body, veiled in the light of the moon!
+6114.0 ...Lord Lucifer. This one is s-strong...
+6115.0 >Where will you go?
+6116.0 Gomory: So {hero} was not Satan... I am relieved.
+6116.1 Like Lord Lucifer, I too will wait for you to come to Keter Castle again. Do try your best.
+6117.0 Voice: ...So it was you after all.
+6118.0 Gabriel: {hero}, it has been a while.
+6118.1 {zayin} wishes to see you. Come with me.
+6119.0 Gabriel: This is Eden. It is made just like the paradise of old.
+6119.1 Come, {zayin} is waiting over there.
+611A.0 Dwarf: Dig here an' ya get weapons. Sell 'em for good money. There's more than I can ever dig up.
+611A.1 Truth is, I'm short o' hands. Will ya help me out?
+611B.0 Ahh, much obliged. Dig 'round here, then. I'm countin' on ya.
+611C.0 >...
+611D.0 ...
+611E.0 Dwarf: Aah, good work. Ya were a big help. Take this for yer trouble.
+611E.1 >You received {item}.
+611F.0 Dwarf: If I'm short o' hands again, come and help me.
+6120.0 Ya gotta get yer own hands dirty and work, or ye'll pay for it.
+6121.0 Smith: I'm busy, as you can see. If you're just here to look, go home.
+6122.0 Smith: Y-you, what have you got there!? That's {item}! Give it here, quick!
+6122.1 >The dwarf smith snatched {item} away by force.
+6122.2 Smith: I'll make you something good. You just wait and look forward to it.
+6123.0 Smith: Not yet!
+6123.1 Good work takes time. Don't rush me!
+6124.0 Smith: It's done... Here.
+6124.1 >{hero} was handed {item}.
+6125.0 Smith: I never thought I'd get to make a masterpiece like this in my lifetime.
+6126.0 Smith: ...Go and get rid of some of your things first.

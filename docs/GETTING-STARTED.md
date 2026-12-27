@@ -1,0 +1,141 @@
+# Getting started
+
+[Overview](FEATURES.md) · **Getting started** · [Interface and maps](WIDESCREEN-AND-MAPS.md) · [Hints and fusion](INTEL-AND-FUSION.md) · [Challenge](CHALLENGE-MODE.md) · [Language](TRANSLATIONS.md) · [Bug fixes, comfort and accessibility](GAMEPLAY-AND-ACCESSIBILITY.md)
+
+## First launch
+
+Millennium does not include any game files. The download is a setup pack that builds the
+game on your computer from your own ROM.
+
+1. Unpack the zip into a writable folder. The [readme](../README.md#quick-start) lists the
+   available packages and requirements.
+2. Launch `millennium`. It asks for your ROM: the unpatched, headerless 2,097,152-byte
+   Japanese original of *Shin Megami Tensei II* (`.sfc` or `.smc`). If yours is zipped or
+   has a copier header, run `python3 tools/verify_rom.py /path/to/your-dump` first to write
+   a clean copy to `~/.cache/millennium/stock-j10.sfc` without touching your original file.
+3. Click `Generate & rebuild…`. This takes a few minutes and only runs once. With the
+   build tools and the finished game, the folder takes about 1.3 GB. The game launches
+   automatically when it finishes.
+4. Next time, start `build/millennium` (`build\millennium.exe` on Windows), or run the
+   top-level `millennium` launcher again. If you unpack a newer version over the folder,
+   the launcher prompts you to rebuild.
+
+## On Android
+
+The app requires Android 9 or later and contains no game data. There is no code-generation
+step: install the APK, pick your ROM once with **Browse For ROM** and tap **PLAY**. If the
+file picker looks empty, open its top-left menu and navigate to **Downloads** or wherever
+your ROM is stored. The APK is on the [releases page](https://github.com/devberry-m/Millennium/releases),
+or you can [build it yourself](TECHNICAL.md#android).
+
+- **With a controller**, it plays just like on desktop. Whichever controller you used last
+  takes priority.
+- **Without a controller**, touch buttons appear on screen, with **Heal**, **Map**,
+  **Database** and **Settings** along the top. They hide automatically when you press a
+  controller button and return when you tap the screen.
+- **On a tablet**, hold it in landscape with auto-rotate enabled.
+- **Android's Back button** toggles the settings menu.
+- **On dual-screen handhelds**, the lower display automatically shows the map while
+  exploring, and menus, lists, choices and enemy info when active. Everything on it is
+  tappable. `Display › Second screen` toggles it off, or turns it on for other secondary
+  displays.
+- **Your saves** live in `Android/data/io.github.devberry_m.millennium/files/saves`, which
+  most devices expose over USB. Back them up before uninstalling the app.
+
+## The demo sandbox
+
+To try Millennium's features without playing through the opening hours, select **Demo
+sandbox** on the first screen or later under `Esc`.
+
+It drops you at the Valhalla Terminal right after winning the Colosseum, with Madam's
+invitation waiting. The hero is level 20 alongside level 18 Hiroko, Nekomata, Unicorn,
+Dvergr and Jack Frost, with Hannya in the COMP (and room for one more), 50,000 Macca and
+6,000 Magnetite. Shops, the Cathedral of Shadows, the bar and the slums are right nearby.
+
+The sandbox uses its own folder, `saves/sandbox/`. Your real saves stay untouched, and any
+settings you change in the sandbox revert when you choose **Leave sandbox**. **Start
+over** resets the sandbox back to its initial save.
+
+## Presets
+
+![The first page with the four presets and the language](images/presets.png)
+
+A preset fills in the settings. It is not tied to a save, and you can change it, or
+any single setting, whenever you like.
+
+| Setting | Original | Enhanced | Experimental |
+|---|---|---|---|
+| Interface | Classic UI (4:3) | Modern UI | Modern UI |
+| Message speed | Original | Fast | Fast |
+| Area map | Off | Full map and minimap | Full map and minimap |
+| Demonic Compendium, descriptions, equipment preview, key hints | Off | On | On |
+| Quick healing, auto-sort items | Off | On | On |
+| After saving | The game stops | Title screen | Title screen |
+| Fusion results | Off | On | On |
+| Bug fixes | Off | On | On |
+| Enemy info | Off | Off | Known |
+| Quest log, auto-walk, faster walking | Off | Off | On |
+| Alignment hints | Off | Off | Gauge and answers |
+| Damage forecast, negotiation hints | Off | Off | Off |
+| All sliders under Rules | 100% | 100% | 100% |
+
+**Custom** starts from Enhanced, or from what you have now, and opens the settings.
+
+Presets leave these alone: language, controller layout, second screen, HD sprites and
+everything under [Challenge](CHALLENGE-MODE.md) and Accessibility.
+
+## Settings
+
+![The settings, with a small picture of the running game beside them](images/settings.png)
+
+Press `Esc` or click the right stick to open settings. A live preview of the running game
+sits beside the menu so you can see changes immediately. Any setting that does not apply
+to the current interface is grayed out with a short explanation, and modified options are
+marked when they differ from your preset.
+
+`Q` and `E` (or the shoulder buttons) switch tabs. **Restart game** returns to the title
+screen and asks for a second press so you don't lose unsaved progress by accident.
+
+## Controls
+
+The game's own buttons can be changed in the launcher. At first they are:
+
+| Super Famicom | Keyboard |
+|---|---|
+| D-pad | Arrow keys |
+| A, B | `X`, `Z` |
+| X, Y | `S`, `A` |
+| L, R | `C`, `V` |
+| Start, Select | `Enter`, right `Shift` |
+
+Millennium's own keys:
+
+| Action | Keyboard | Controller | |
+|---|---|---|---|
+| Settings | `Esc` | Guide, or press the right stick | |
+| Database | `B` | Right trigger | Modern UI |
+| Map | `N` | Left trigger (Modern UI) | In the Classic UI, the map lies over the scene |
+| Next and previous page | `E`, `Q` | R, L | In the settings, the database and on the pages of **Status** |
+| Show or hide the small map | `M` | | |
+| Heal the party | `D` | Press the left stick | Modern UI, while walking |
+| Go on walking | `G` | | After auto-walk was stopped |
+| Japanese or English | `T` | | |
+| Show or hide the status bar | `H` | | Classic UI |
+| Screenshot | `I` or `Print Screen` | Select + L | Goes to `captures/` |
+| Start and stop a video | `O` | Select + left stick | Goes to `captures/`, needs ffmpeg |
+
+With **Controller layout** on *A confirms*, A or Cross confirms, B or Circle cancels and Y
+or Triangle opens the menu while you walk. *Super Famicom* puts the buttons where
+they were on the old controller.
+
+From the framework:
+
+| Action | Keyboard | Controller |
+|---|---|---|
+| Save a state, load a state | `Shift+F1` to `F10`, `F1` to `F10` | |
+| Save states with pictures | `F11` | Select + R |
+| Go back up to six seconds | `F12` | Select + right stick |
+| Fast-forward | Hold `Tab` | |
+| Fullscreen | `Alt+Enter` | |
+| Window size | `Ctrl+Up`, `Ctrl+Down` | |
+| Pause, frames per second, reset | `P`, `F`, `Ctrl+R` | |

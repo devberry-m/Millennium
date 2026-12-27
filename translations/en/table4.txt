@@ -1,0 +1,2550 @@
+# Messages, by number and piece. | parts lines, {words} are filled in by the game. See ../README.md.
+
+4000.0 What attitude will you take?
+4001.0 But you can't carry any more items.
+4002.0 {demon} recovered.
+4003.0 {demon} recovered.
+4004.0 {demon} recovered.
+4005.0 {demon} recovered.
+4006.0 {demon} recovered.
+4007.0 {demon} recovered.
+4008.0 Who will you mimic?
+4009.0 There is no demon you can mimic.
+400A.0 {hero}'s party got {number} Macca.
+400B.0 {hero}'s party got {number} MAG.
+400C.0 {hero}'s party got {number} EXP.
+400D.0 {demon} used {item}.
+400E.0 {hero} got {item}.
+400F.0 {hero} got {item}.
+4010.0 {demon} punched {hero}.
+4011.0 {demon} tossed something over.
+4012.0 {demon} kissed {hero}.
+4013.0 {hero} was robbed of {number} HP.
+4014.0 {hero} was robbed of {number} EXP.
+4015.0 {hero} was entranced by {demon}.
+4016.0 {demon} tried to kiss {who}.
+4017.0 But it took a fierce elbow and went down.
+4018.0 Which gem will you offer?
+4019.0 Which gem will you offer?
+401A.0 Which gem will you offer?
+401B.0 Which gem will you offer?
+401C.0 Dismiss this ally?
+401D.0 Which ally will you dismiss?
+401E.0 This ally can't be dismissed.
+401F.0 Heh heh heh. Here, a life weighs no more than thistledown!
+4020.0 Heh heh heh. Here, a life weighs no more than thistledown!
+4021.0 Heh heh heh. Here, a life weighs no more than thistledown!
+4022.0 Heh heh heh. Here, a life weighs no more than thistledown!
+4023.0 Heh heh heh. Here, a life weighs no more than thistledown!
+4024.0 Heh heh heh. Here, a life weighs no more than thistledown!
+4025.0 Heh heh heh. Here, a life weighs no more than thistledown!
+4026.0 Looks like my hands get stained with blood again today!
+4027.0 The evil lurking in you is driving me maaad!
+4028.0 Strong eat weak!
+4029.0 You make my skin crawl!
+402A.0 You make my skin crawl!
+402B.0 Bleagh! What a weirdo!
+402C.0 You strange one...
+402D.0 Leave our ally's wounds to me!
+402E.0 Leave our allies to me...
+402F.0 I'll fix up our ally!
+4030.0 {demon} heal ally.
+4031.0 Then you're coming to hell with me!
+4032.0 Then you're gonna die with me!
+4033.0 Kee-ho! Go to hell with meee!!
+4034.0 Then we fall to hell together!
+4035.0 No Macca, you say!
+4036.0 You ain't got any Macca!?
+4037.0 You're dirt poor!
+4038.0 No Macca!?
+4039.0 What's become of my ally!
+403A.0 My ally! H-hey, you all right?
+403B.0 Aaaagh! My ally!!
+403C.0 WHAT YOU DO TO ALLY!!
+403D.0 Too sweet by half!
+403E.0 Tsk tsk tsk. Too sweet!
+403F.0 Sugar! Sugar!
+4040.0 It grins.
+4041.0 What!
+4042.0 Whaaat!?
+4043.0 Huh? What was that?
+4044.0 Urrgh...!!
+4045.0 I will not forgive this!
+4046.0 I will not forgive this!
+4047.0 Now I'm really mad!
+4048.0 NOT FORGIVE!!
+4049.0 Die, damn you!
+404A.0 B-b-blood! Blood!!
+404B.0 Grr, grr, kaboom! I'll send you to hell!!
+404C.0 DIE!!
+404D.0 I'll show you my power!
+404E.0 I'm a real terror, I am!
+404E.1 Yeah, I'll teach you fear!
+404F.0 I'll show you!
+404F.1 My million horsepower!
+4050.0 SEE MY POWER!!
+4051.0 That'll do.
+4052.0 Well, all right.
+4053.0 All righty!
+4054.0 {demon} nodded.
+4055.0 I am {race} {demon}.
+4055.1 Pleased to meet you.
+4056.0 I'm {race} {demon}. Well, pleased to meet ya.
+4057.0 I'm {race} {demon}, hee-ho!
+4057.1 Pleased to meetcha!
+4058.0 Me {race} {demon}.
+4058.1 Pleased... to meet you.
+4059.0 Farewell...
+405A.0 So long!
+405B.0 Bye-bye-bye!
+405C.0 Farewell!
+405D.0 You're full up on allies. Letting one go?
+405E.0 You're packed with allies... Dropping one?
+405F.0 Too many allies! Drop one!
+4060.0 No room for more ally. Part with one?
+4061.0 We're done here. Farewell!
+4062.0 I've had enough of you!
+4063.0 I'm bored now.
+4064.0 Me go now!
+4065.0 Farewell. Keep well...
+4066.0 Hyah hah hah!!
+4066.1 I won't forget you!
+4067.0 Brother!
+4067.1 I won't forget youuu!
+4068.0 Me not forget you...
+4069.0 You greedy thing! I can't be doing with you!
+406A.0 Oh, yeah...? You'll get what's coming to you!
+406B.0 Yikes, what a miser! Count me out!
+406C.0 Me done with you!
+406D.0 Truly...
+406E.0 Seriously...
+406F.0 Really...
+4070.0 Really...
+4071.0 You utter fool!
+4072.0 You're dumb beyond saving!!
+4073.0 You loony!
+4074.0 Fool!
+4075.0 I can't put up with this.
+4076.0 Tch. To hell with this!
+4077.0 What a dummy!
+4078.0 {demon} snorted in contempt.
+4079.0 Friendship beyond race, eh? Not a bad thing...
+407A.0 Forbidden love in bloom... Tch. Well, I can live with that much!
+407B.0 Yahoo! You're my very best pal!
+407C.0 From now, call self {hero}, friend of {race}.
+407D.0 Take care of my ally.
+407E.0 Take care of my ally.
+407F.0 Take care of my pal!
+4080.0 Take care of ally...
+4081.0 I will give you this.
+4082.0 This here's for you!
+4083.0 You can have this!
+4084.0 Me give this.
+4085.0 I'll give you something good, so let me off.
+4086.0 Take this and leave me alone already!
+4087.0 Waaah... Take this and let me go!
+4088.0 Urrgh... Me give this. You stop.
+4089.0 There, you maggot! Take this!
+408A.0 Hya ha ha! Serves you right! Here, take this!!
+408B.0 Here, here, have this! Hup!
+408C.0 Hmph. Pitiful... Take this!
+408D.0 How about {number} Macca?
+408E.0 Hand over {number} Macca. I'll treat you right!
+408F.0 I kinda want {number} Macca...
+4090.0 Me want {number} Macca.
+4091.0 What, no mind to fight?
+4092.0 Huh? You don't wanna fight?
+4093.0 So you're not out to turn me into EXP?
+4094.0 You not fight?
+4095.0 One more.
+4096.0 One more.
+4097.0 Just one more!
+4098.0 One more...
+4099.0 Do you have something for me?
+409A.0 Do you have something for me?
+409B.0 Got something for me? Gimme, gimme!
+409C.0 You give something?
+409D.0 You want me for an ally?
+409E.0 You want me for an ally?
+409F.0 Huh? Be your ally?
+40A0.0 Ally...?
+40A1.0 You want something, don't you?
+40A2.0 I might just hear you out.
+40A2.1 Go on, try telling me what you want!
+40A3.0 You trying to mooch off me?
+40A4.0 You want say something.
+40A5.0 Did you want to have a talk with me?
+40A6.0 I get it, so you're that way! Fell for my ass, did ya? Geh heh heh!
+40A7.0 You just wanted to chat with me?
+40A8.0 You only want talk with {demon}...?
+40A9.0 Come on, dance! Dance!
+40AA.0 IT'S SHOWTIME!
+40AB.0 Let's hee-ho daaance!
+40AC.0 Dance more!
+40AD.0 Ho ho, that's the way!
+40AE.0 Yee-hah! Ain't this the best!
+40AF.0 Hee-ho! Are you feeling it?
+40B0.0 {demon} is frolicking.
+40B1.0 So I should be your ally?
+40B2.0 So you want my power? Huh!?
+40B3.0 You gonna be my servant?
+40B4.0 {demon} should be ally?
+40B5.0 Much obliged!
+40B6.0 Tch. Thanks!
+40B7.0 Thank yooou!
+40B8.0 Thank... you...
+40B9.0 Is my kinsman all right?
+40BA.0 Don't you treat my ally like dirt!
+40BB.0 Be nice to my pal!
+40BC.0 Ally all right?
+40BD.0 As if I'd do that!
+40BE.0 No way!
+40BF.0 No way!
+40C0.0 It shakes its head.
+40C1.0 Gwaaah!
+40C2.0 Y-you... Why, you!
+40C3.0 Help me!
+40C4.0 {demon} let out a cry.
+40C5.0 So you do mean to kill me!
+40C6.0 So you do mean to kill me!
+40C7.0 So you do mean to kill me!
+40C8.0 So you want fight!
+40C9.0 Forgive me, I was wrong!
+40CA.0 Sorry, sorry!
+40CB.0 Whoa! I'm sooorry!
+40CC.0 Me sorry...
+40CD.0 Not enough MAG, you say!
+40CE.0 You're short on MAG!?
+40CF.0 Really? No MAG?
+40D0.0 Not enough MAG?
+40D1.0 No Magic Stone, either!
+40D2.0 You ain't got a Magic Stone?
+40D3.0 Can't get started without a Magic Stone!
+40D4.0 No Magic Stone!
+40D5.0 {number} MAG. I won't budge on that.
+40D6.0 Hand over {number} MAG!
+40D7.0 Gimme, gimme {number} MAG!
+40D8.0 Me want {number} MAG...
+40D9.0 Well then...
+40DA.0 Then...
+40DB.0 Okay, then...
+40DC.0 Then...
+40DD.0 A gem might be nice...
+40DE.0 Gems! You've got some, right?
+40DF.0 Gem, please!
+40E0.0 Gem.
+40E1.0 Not enough...
+40E2.0 That's a little light...
+40E3.0 Not enough! Not even close!
+40E4.0 Not yet...
+40E5.0 Ngaah, no good! This isn't what I really want!
+40E6.0 Tch. Just as lousy as I thought!
+40E7.0 Nope, don't want it! I'm gonna run wild!
+40E8.0 This junk...
+40E9.0 I'll take a Magic Stone, eh?
+40EA.0 Hand over a Magic Stone!
+40EB.0 Magic Stone, please! Magic Stooone!
+40EC.0 Magic Stone!
+40ED.0 Have you come to kill me?
+40EE.0 You plan to do me in, eh?
+40EF.0 If I won't be your ally...
+40EF.1 I'm dead?
+40F0.0 You fight?
+40F1.0 You're poor company...
+40F2.0 You're poor company! In other words, bad company!
+40F3.0 You're poor company! In other words, bad company!
+40F4.0 {demon} looks a little lonely.
+40F5.0 I pride myself on my big heart. I'll forgive you, so get out of here!
+40F6.0 Hey, hey, mister! I'll let you off this time!
+40F7.0 That's enough. Shoo! Go on, shoo!
+40F8.0 Me forgive. Go!
+40F9.0 Don't you mock me!
+40FA.0 Don't screw with me!
+40FB.0 Kee-ho!!
+40FB.1 Don't get so cocky!
+40FC.0 No mock me!
+40FD.0 Perhaps I'll take your life!
+40FE.0 Here comes my best line! Offer me thy soul!!
+40FF.0 Your life, please!!
+4100.0 Me take your life!
+4101.0 Ha ha ha! Funny, very funny!
+4102.0 Gya ha ha! You crack me up!
+4103.0 Hee-ho!
+4104.0 {demon} is pleased.
+4105.0 Fwa ha ha ha!
+4106.0 Gya ha ha ha ha!
+4107.0 Kee hee hee hee!
+4108.0 Kuh kuh kuh kuh!
+4109.0 You dare make light of me!
+410A.0 You'll be sorry, making that light of me...
+410A.1 While you're at it, lick my ass!
+410B.0 You think I'm a dimwit, don't you!
+410C.0 {demon} is growling.
+410D.0 Well, come on over here.
+410E.0 Child of maaan, come over heeere!
+410F.0 Come on over!
+4110.0 {demon} is beckoning.
+4111.0 I can see right through that!
+4112.0 Tsk tsk tsk. Lying's no good, brother.
+4113.0 Hey, that's a lie!
+4114.0 You lie!
+4115.0 Mm-hm-hm. You catch on quick...
+4116.0 Tch. You're a smooth talker!
+4117.0 That's right, huh!
+4118.0 Heh heh heh...
+4119.0 If you want to talk, it's only manners to put down your gun.
+411A.0 First you put away that nasty thing!
+411B.0 First you put away that nasty thing!
+411C.0 Put down gun. Then talk.
+411D.0 Just who are you?
+411E.0 Who do you think you are?
+411F.0 Who're you?
+4120.0 Who... you?
+4121.0 Make an enemy of my clan?
+4122.0 You telling me to betray the Tyrant?
+4123.0 And betray my {race} allies?
+4124.0 Clan not forgive.
+4125.0 Somehow I can't believe what you say.
+4126.0 Liar! I don't trust you!
+4127.0 Liar! I don't trust you!
+4128.0 {demon} is wary.
+4129.0 An honest one. You don't see many these days...
+412A.0 You're honest to the point of stupid!
+412B.0 Honest folks get made fools of!
+412C.0 You honest...
+412D.0 Offer me tribute!
+412E.0 You do as I say!
+412F.0 Gimme something!
+4130.0 Give tribute!
+4131.0 Can't say I know.
+4132.0 Tch. Beats me.
+4133.0 Dunno!
+4134.0 {demon} tilts its head.
+4135.0 I know all about it!
+4136.0 I know all about it!
+4137.0 Ooh, I know that!
+4138.0 Me know.
+4139.0 Please, I beg you...
+413A.0 Come on, boss! I'm begging you here!
+413B.0 Pleeease, I'm begging you, big bro...
+413C.0 Please...
+413D.0 No, I can't betray my allies. Let's say this never happened!
+413E.0 I changed my mind.
+413E.1 I ain't running with a human after all! Sorry!
+413F.0 Nah, I quit!
+413F.1 Sorry, but my {race} allies matter waaay more!
+4140.0 Sorry!
+4140.1 Me not betray ally.
+4140.2 {demon} seems to have changed its mind.
+4141.0 M-my ally!!
+4142.0 M-my ally!!
+4143.0 M-my ally!!
+4144.0 {demon}'S ALLY!!
+4145.0 Besides that...
+4146.0 Besides that...
+4147.0 Besides that...
+4148.0 Besides that...
+4149.0 More...
+414A.0 More...
+414B.0 More...
+414C.0 More...
+414D.0 I'm sorry, but...
+414E.0 Sorry, but...
+414F.0 Sorry, but...
+4150.0 Too bad...
+4151.0 In that case...
+4152.0 In that case...
+4153.0 If that's so...
+4154.0 Then...
+4155.0 In return...
+4156.0 In return...
+4157.0 In return...
+4158.0 In return...
+4159.0 Then, on top of that...
+415A.0 Then, on top of that...
+415B.0 Then, on top of that...
+415C.0 This time...
+415D.0 Mmmm! Good, that's good!
+415E.0 Grooah! You're driving my heart wild!
+415F.0 Whew, whew! Looking good!
+4160.0 You can be pro!
+4161.0 Stop, please! I'll do as you say!
+4162.0 Gaaah! Stop! I'll hear you out!
+4163.0 Stooop!! L-let's talk... We can talk this over!
+4164.0 {demon} let out a pitiful cry. It seems to have given up.
+4165.0 You want a strong friend like me, do you?
+4166.0 So what it comes to is, you need my power, right?
+4167.0 With me aboard, even a big ship sinks! Isn't it?
+4168.0 You want my power?
+4169.0 If you value your life...
+416A.0 If you value your life...
+416B.0 If you insist...
+416C.0 In trade for life...
+416D.0 Get down and grovel!
+416E.0 On your knees!
+416F.0 Kneeeel dowwwn!
+4170.0 WORSHIP ME!!
+4171.0 By the way...
+4172.0 By the way...
+4173.0 By the way...
+4174.0 By the way...
+4175.0 Perhaps I'll hunt you down for a bit of fun!
+4176.0 I'll slice you open and rip out your guts! What fun!
+4177.0 Oh, well. Guess I'll take you apart and play!
+4178.0 Me hunt you!
+4179.0 I am {race} {demon}. Remember it well!
+417A.0 Listen up! I'm {race} {demon}. Don't you forget it!
+417B.0 I'm {race} {demon}! Don't forget!
+417C.0 Me {race} {demon}. Next time, me kill you!
+417D.0 That was good! I'd like to thank you.
+417D.1 Now, which would you like?
+417E.0 All right!! I'll grant your wish! So just stop already!
+417E.1 So, which one do you want?
+417F.0 I'm gonna be your fan!
+417F.1 I'll grant any wish you want!
+4180.0 You touch my heart...
+4180.1 Say your wish.
+4181.0 You really think I'm an ugly demon, don't you!
+4182.0 You really think I'm an ugly demon, don't you!
+4183.0 I'm just some lousy low-class demon anyway!
+4184.0 {demon} ugly... Right?
+4185.0 You sure can eat.
+4186.0 You sure can eat.
+4187.0 You sure can eat.
+4188.0 You sure can eat.
+4189.0 You sure can eat.
+418A.0 You sure can eat.
+418B.0 Wow! Is your stomach a black hole?
+418C.0 You get fat...
+418D.0 All show and no substance, eh.
+418E.0 That's nothing special.
+418F.0 That's nothing special.
+4190.0 It snorts at you.
+4191.0 Not bad at all.
+4192.0 Hey, you're good!
+4193.0 Wow!
+4194.0 {demon} is getting excited, too.
+4195.0 Are you afraid of me?
+4196.0 You scared of me?
+4197.0 But I'm sooo pretty!
+4197.1 Are you scared of me?
+4198.0 You fear {demon}?
+4199.0 Try breaking this.
+419A.0 This one's a bit hard.
+419B.0 Is it harder than your head, I wonder?
+419C.0 Break this!
+419D.0 Whew... That's a relief.
+419E.0 Whew... That's a relief.
+419F.0 Thank goodness.
+41A0.0 Phew... {demon} let out a sigh.
+41A1.0 Nobody can break vajra stone!
+41A2.0 Of course you can't break a diamond!
+41A3.0 Of course you can't break a diamond!
+41A4.0 Fool...
+41A5.0 Oh? You've got nerve, ignoring me!
+41A6.0 Oh? You've got nerve, ignoring me!
+41A7.0 Giving me the cold shoulder? You've got some nice nerve!
+41A8.0 You ignore me!
+41A9.0 Good, good.
+41AA.0 Glory to the mighty Tyrant, whose very name none dare speak!!
+41AB.0 Hee-ho!
+41AC.0 {demon} is pleased.
+41AD.0 Hungaah!
+41AE.0 You ain't cute at all!
+41AF.0 Kee-ho!
+41B0.0 {demon} growls low.
+41B1.0 True enough. But things might get interesting with you around.
+41B2.0 True enough. But things might get interesting with you around.
+41B3.0 But it sounds like fun, being with you!
+41B4.0 {demon} reluctantly followed {hero}.
+41B5.0 What do you want with me?
+41B6.0 What does a mere human want with me!
+41B7.0 So Mister Human wants something from me?
+41B8.0 ...What you want?
+41B9.0 Up on the surface, we haven't got long anyway...
+41B9.1 We {race} are a sad lot.
+41BA.0 You humans just don't get
+41BA.1 what's behind Messian rule!
+41BB.0 The world's a crummy place.
+41BB.1 I'm gonna go bad.
+41BC.0 Wherever go, {race} get chased.
+41BD.0 All is as fate wills...
+41BE.0 It's a plot by those angels, this is!
+41BF.0 Those Temple Knights are real jerks, you know.
+41C0.0 Because we strong, and want be free.
+41C1.0 That's right. Don't you even think of defying me!
+41C2.0 Humans are slaves who serve us!
+41C3.0 Aww, you're so cute. You're my pets!
+41C4.0 You cattle...
+41C5.0 That's cruel!
+41C6.0 Give it back!!
+41C7.0 Give it back, pwease!
+41C8.0 Give baaack!
+41C9.0 Do it more! More, I say!
+41CA.0 The show's only just started, you know?
+41CB.0 Encooore!
+41CC.0 {demon} is listening intently.
+41CC.1 More! More!
+41CD.0 You came here to kill me?
+41CE.0 Why, you!
+41CF.0 You're a Messian stooge!
+41D0.0 Messian spy!
+41D1.0 What a nasty one!
+41D2.0 Lousy world, lousy punks... Damn, I've got no luck!
+41D3.0 I'm so unlucky!
+41D4.0 {demon} unlucky...
+41D5.0 What a scruffy one!
+41D6.0 That's one shabby mug you've got!
+41D7.0 Scruffy! Stinky!
+41D8.0 You scruffy...
+41D9.0 I'm angry, I am! Do you understand?
+41DA.0 Can't you see I'm ticked off?
+41DB.0 Grr! Grrr! Can you tell?
+41DC.0 {demon} head hurt. You know why?
+41DD.0 I'll make you understand!
+41DE.0 I'll make you understand!
+41DF.0 I'll make you get it!
+41E0.0 Graaah!
+41E1.0 Leave me be.
+41E2.0 Get off my back!
+41E3.0 Leave me alooone!
+41E4.0 Leave me.
+41E5.0 I'm always alone.
+41E6.0 Yeah, I'm all alone.|I'm so lonely...|{demon} looks lonely.
+41E7.0 I'm so lonely...|{demon} looks lonely.
+41E8.0 {demon} looks lonely.
+41E9.0 I'm touched...
+41EA.0 I'm fiercely moved...
+41EB.0 Sniff... sniff... sniffle...
+41EC.0 {demon} is moved.
+41ED.0 Uwooooh! That's awwwful!!
+41EE.0 That singing's terrible. Makes me want to cry.
+41EF.0 Murderer! No, {race} murderer! Stop it!
+41F0.0 {demon} has its ears folded flat.
+41F1.0 Wh-what are you doing!
+41F2.0 Wh-what are you doing!
+41F3.0 Aah! Stop iiit!
+41F4.0 ? Kwah!
+41F5.0 Am I wrong?
+41F6.0 Am I wrong?
+41F7.0 Am I wrong?
+41F8.0 Me wrong?
+41F9.0 Is that so? Show me you're sincere.
+41FA.0 Is that so? Show me you're sincere.
+41FB.0 I see. Then make it so I can tell, okay?
+41FC.0 True? Show proof...
+41FD.0 I'll come to you.
+41FE.0 I'll come to you.
+41FF.0 I'm coming over!
+4200.0 Coward... {demon} came closer!
+4201.0 No need for allies? You're bold.
+4202.0 No need for allies? You're bold.
+4203.0 Aww, and I thought we could go steady.
+4204.0 {demon} looks displeased.
+4205.0 Now we can talk.
+4206.0 Now we're talking.
+4207.0 We can talk!
+4208.0 Now can talk.
+4209.0 Don't babble nonsense at me!
+420A.0 Don't babble nonsense at me!
+420B.0 Whuh? I don't get iiit!
+420C.0 You make no sense!
+420D.0 You've a ways to go yet.
+420E.0 You're not into it!
+420F.0 You're not into it!
+4210.0 You useless!
+4211.0 I had fun today.
+4212.0 Haven't had my blood up like that in ages!
+4213.0 Hee-ho! The best!
+4214.0 {demon} had plenty of fun.
+4215.0 Always with {demon2}...
+4215.1 It's no fun for me!
+4216.0 Don't you ignore me!
+4217.0 Hmph! Always {demon2}!
+4217.1 Aww, this is sooo boring!
+4218.0 You not talk to me?
+4219.0 And so...
+421A.0 So...
+421B.0 So...
+421C.0 So...
+421D.0 ?
+421E.0 ?
+421F.0 ?
+4220.0 ?
+4221.0 Do you fancy yourself a hero of justice?
+4222.0 So you're the hero of justice, {hero}-Man... Is that it?
+4222.1 You're pretty soft in the head, ain't you?
+4223.0 You're a hero, huh?
+4223.1 Sooo cool!
+4224.0 You can save humans?
+4225.0 You simpleton!
+4226.0 Your brain's gone real soft!
+4227.0 Then I'm {demon} Yellow!
+4228.0 Me laugh...
+4229.0 Well, do your best.
+422A.0 Well, do your best.
+422B.0 Well, do your best.
+422C.0 Do what you say.
+422D.0 Not satisfied with who you are now?
+422E.0 Not satisfied with who you are now?
+422F.0 Wanna level up?
+4230.0 You seek strength?
+4231.0 Is it my head you're after?
+4232.0 You come to do me in?
+4233.0 You wanna kill me and level up, don't you!
+4234.0 You hunting?
+4235.0 Try and beat me!
+4236.0 Just you try and beat me!
+4237.0 Go on, over my dead body!
+4237.1 Ahh, I'm so cool...
+4238.0 Weak must perish!
+4239.0 It seems my kin have been in your care.
+423A.0 Sounds like you've looked after my ally.
+423B.0 Thanks for all you do for us!
+423C.0 You take care of {demon}.
+423D.0 Well? Won't you take care of me, too?
+423E.0 Take me, too, while you're at it!
+423F.0 How about me, too?
+4240.0 Me too... please...
+4241.0 Oh, is that so.
+4242.0 Tch. That so?
+4243.0 Aww! Is that it?
+4244.0 Fwaaah...
+4245.0 I'll look after this one.
+4246.0 Just leave it to me!
+4247.0 I'll raise this one!
+4248.0 Leave to {demon}!
+4249.0 Huh? What's that?
+424A.0 Huh? What's that?
+424B.0 What're you saying?
+424C.0 ???
+424D.0 Stay away!
+424E.0 Stay away!
+424F.0 Don't come neeear!
+4250.0 {demon} growled and backed away.
+4251.0 Uryaah!
+4252.0 Daaah!
+4253.0 Yahooo!
+4254.0 GRAAWR!!
+4255.0 You're not half bad.
+4256.0 You've got real guts.
+4257.0 Nice guts! In other words, gooood guts!
+4258.0 Good nerve...
+4259.0 You struck us all down.
+425A.0 Damn Devil Buster!
+425B.0 Damn Devil Buster!
+425C.0 You enemy!
+425D.0 You're strong, aren't you?
+425E.0 You're strong, aren't you?
+425F.0 You're tough, right, big bro?
+4260.0 You strong?
+4261.0 Mind if I come over there?
+4262.0 Mind if I come over there?
+4263.0 Can I come close?
+4264.0 {demon} came closer. Let it be?
+4265.0 That's just like it, just like it!
+4266.0 That's just like it, just like it!
+4267.0 That's just like it, just like it!
+4268.0 That's just like it, just like it!
+4269.0 That's just like it, just like it!
+426A.0 Looks just like it!
+426B.0 Looks just like it!
+426C.0 Looks just like it!
+426D.0 So you're the great Messiah?
+426E.0 So you're the great Messiah?
+426F.0 Ohh, so you're the Messiah.
+4270.0 You savior?
+4271.0 What I'm looking for is a good fresh soul!
+4272.0 What I'm looking for is a good fresh soul!
+4273.0 Gyaa ha ha! Hand over your soul! You signed the contract!
+4274.0 {demon}'s body suddenly sprang up!
+4275.0 Don't make me laugh!
+4276.0 Don't you get cocky with me!
+4277.0 Hee hee, sooo cool!
+4278.0 {demon} is snorting hard.
+4279.0 Nrrgh...
+427A.0 Tch.
+427B.0 Oh, dear!
+427C.0 {demon} is growling.
+427D.0 Good timing.
+427D.1 I'm looking for something. Help me.
+427E.0 Good timing.
+427E.1 I'm looking for something. Help me.
+427F.0 I'm a fan of yours.
+427F.1 Give me your autograph!
+4280.0 {demon} collapsed on the spot.
+4280.1 Take a look at it?
+4281.0 Wait, no need to be angry.
+4282.0 Hey now, don't be so mad.
+4283.0 Hey now, don't be so mad.
+4284.0 No be so angry...
+4285.0 Please, forgive me already.
+4286.0 Please, forgive me already.
+4287.0 Please, forgive me already.
+4288.0 Please, forgive me already.
+4289.0 Please, forgive me already.
+428A.0 Please, forgive me already.
+428B.0 Please, forgive me already.
+428C.0 Please, forgive me already.
+428D.0 Please, forgive me already.
+428E.0 Please, forgive me already.
+428F.0 Please, forgive me already.
+4290.0 Please, forgive me already.
+4291.0 Please, forgive me already.
+4292.0 Please, forgive me already.
+4293.0 Pleeease, let me off!
+4294.0 Please... forgive...
+4295.0 Do you think so?
+4296.0 Do you think so?
+4297.0 Do you think so?
+4298.0 You think so?
+4299.0 I'll show you the way to hell!
+429A.0 I'll show you the way to hell!
+429B.0 I'll be your guide to hell!
+429C.0 Me hell-guide {race}!
+429D.0 Hunting humans is fun, too!
+429E.0 Hunting humans is fun, too!
+429F.0 Hunting humans is the trendiest thing!
+42A0.0 Me human-hunting beast!
+42A1.0 Heeey! Come here a minute!
+42A2.0 Heeey! Come here a minute!
+42A3.0 Heeey! My brother!
+42A4.0 {demon} gave a howl!
+42A5.0 What's wrong? Lost your way?
+42A6.0 What's wrong? Lost your way?
+42A7.0 You looost?
+42A8.0 You lost?
+42A9.0 Sing me a song to stir this lonely soul!
+42AA.0 Sing me a song to stir this lonely soul!
+42AB.0 I wanna hear a song that touches my heart!
+42AC.0 Sing song.
+42AD.0 Coward. I've no use for you.
+42AE.0 Coward. I've no use for you.
+42AF.0 Do you even have a d*ck?
+42B0.0 Hmph... {demon} is openly scornful.
+42B1.0 Now, without a worry...
+42B2.0 Now, without a worry...
+42B3.0 Now, without a worry...
+42B4.0 {demon} smiled.
+42B5.0 we can fight.
+42B6.0 we can fight!
+42B7.0 we can fight, huh.
+42B8.0 And then it pounced.
+42B9.0 In that case...
+42BA.0 In that case...
+42BB.0 Well then...
+42BC.0 Then...
+42BD.0 Those eyes! Are you god-possessed!
+42BE.0 Those eyes! Are you god-possessed!
+42BF.0 Those eyes! Are you god-possessed!
+42C0.0 Those eyes! Are you god-possessed!
+42C1.0 Those eyes! Are you god-possessed!
+42C2.0 That's one hell of a glare you're giving me!
+42C3.0 ...*blush*
+42C4.0 Hff... hff... No looook...
+42C5.0 And then...
+42C6.0 So then...
+42C7.0 And then...
+42C8.0 And then...
+42C9.0 If you like, I'll hear you out.
+42CA.0 If that's how it is, I'll hear you out, all right.
+42CB.0 I'll listen!
+42CC.0 {demon} got ready to listen.
+42CD.0 You'd make me your ally and get me out of here?
+42CE.0 Huh, what? If you can talk to me, that means...
+42CE.1 You're on my side?
+42CF.0 Huh, what? If you can talk to me, that means...
+42CF.1 You're on my side?
+42D0.0 You friend?
+42D1.0 ?
+42D2.0 ?
+42D3.0 ?
+42D4.0 ?
+42D5.0 Why go so far to hunt demons?
+42D6.0 Why go so far to hunt demons?
+42D7.0 How come you hunt demons?
+42D8.0 Why you do devil hunt?
+42D9.0 To tell the truth, so am I.
+42DA.0 Same here, baby!
+42DB.0 Kee hee, me too!
+42DC.0 {demon} seems to be lost, too.
+42DD.0 Isn't there anything interesting?
+42DE.0 The sabbath that stirs the blood!
+42DE.1 Is that feeling gone for good?
+42DF.0 Anything fun going on?
+42E0.0 Something good?
+42E1.0 Not a bit like it!
+42E2.0 Daah! That's all wrong!
+42E3.0 ?? Let's say I never saw that.
+42E4.0 {demon} looks disgusted.
+42E5.0 What a bore.
+42E6.0 Bleeeagh.
+42E7.0 Boooring!
+42E8.0 {demon} is yawning.
+42E9.0 Get out of here, now!
+42EA.0 Get out of my sight!
+42EB.0 Nyaah! Go away!
+42EC.0 Go away!
+42ED.0 You want to be my underling?
+42EE.0 Heh heh heh. Wanna be my familiar?
+42EF.0 You wanna be my errand boy?
+42F0.0 {demon} is threatening you. Act humble?
+42F1.0 I offer this sacrifice before God!
+42F2.0 Blood! Offer up blood!
+42F3.0 Blood! Offer up blood!
+42F4.0 You are most suspicious.
+42F5.0 You insolent wretch!
+42F6.0 You insolent wretch!
+42F7.0 I must heal these wounds at once...
+42F8.0 There is no helping it... I will heal you.
+42F9.0 What a state... Behold my healing art!
+42FA.0 You shall perish with me!
+42FB.0 If I die, we all die... You are coming with me!!
+42FC.0 If I die, we all die... You are coming with me!!
+42FD.0 Do you not have enough Macca?
+42FE.0 Not enough Macca, you say!
+42FF.0 Not enough Macca, you say!
+4300.0 My brother is ailing!
+4301.0 What! What has happened to my ally!
+4302.0 My brethren are wounded!
+4303.0 You are too lenient.
+4304.0 You seem too soft.
+4305.0 Soft! Far too soft!!
+4306.0 What did you say!?
+4307.0 What!
+4308.0 What!
+4309.0 That I cannot forgive...
+430A.0 I will not forgive this!
+430B.0 Unforgivable.
+430C.0 Heaven's punishment is swift!!
+430D.0 You seem eager to die!
+430E.0 You seem eager to die!
+430F.0 I shall show you true power!
+4310.0 I will show you my power!
+4311.0 I will show you my power!
+4312.0 Very well.
+4313.0 Very well.
+4314.0 Very well.
+4315.0 I am {race} {demon}.
+4315.1 I swear loyalty to you, and shall be your guardian.
+4316.0 I am {race} {demon}.
+4316.1 I swear you my loyalty!
+4317.0 My name is {demon} of the {race}.
+4317.1 Pleased to meet you.
+4318.0 I shall take my leave.
+4319.0 Farewell.
+431A.0 Farewell.
+431B.0 You seem to have all the allies you can hold... Will you dismiss one?
+431C.0 You seem to have all the allies you can hold... Will you dismiss one?
+431D.0 You seem to have all the allies you can hold... Will you dismiss one?
+431E.0 There is nothing more to say.
+431F.0 I have no more use for you.
+4320.0 I have no more use for you.
+4321.0 I have truly received your good faith.
+4321.1 Let us meet again.
+4322.0 You saved me...
+4322.1 We shall meet again somewhere!
+4323.0 I will remember you!
+4324.0 Merciless... I will have nothing to do with such a one.
+4325.0 I was a fool to expect anything.
+4326.0 Heartless wretch... I can bear you no longer!
+4327.0 Truly...
+4328.0 Truly...
+4329.0 Truly...
+432A.0 That foolishness will be your ruin!
+432B.0 You fool!
+432C.0 You fool!
+432D.0 How deplorable.
+432E.0 You are beyond saving.
+432F.0 What nonsense.
+4330.0 Splendid... That thought is worthy of praise.
+4331.0 You are rather endearing.
+4332.0 You are rather endearing.
+4333.0 I entrust my brother to you.
+4334.0 Take good care of my ally!
+4335.0 I leave my brethren in your hands!
+4336.0 I bestow this upon you.
+4337.0 I will give you this.
+4338.0 I will give you this.
+4339.0 Will this not earn me your forgiveness?
+433A.0 With this, I ask your forgiveness.
+433B.0 Will this not satisfy you?
+433C.0 It cannot be helped. Take this.
+433D.0 You pitiful thing. I will give you this.
+433E.0 How pitiful, O savior of men... I will let you have this.
+433F.0 {number} Macca... How would that be?
+4340.0 I would have {number} Macca.
+4341.0 I would have {number} Macca.
+4342.0 Have you no wish to fight?
+4343.0 ...You say you have no will to fight?
+4344.0 ...You say you have no will to fight?
+4345.0 One more, please.
+4346.0 Then, one more.
+4347.0 Then, one more.
+4348.0 Might you have something for me?
+4349.0 Do you have something for me?
+434A.0 Do you mean to offer me something?
+434B.0 Do you wish for my help?
+434C.0 Are you counting on me?
+434D.0 Dost thou desire my aid?
+434E.0 What is it you desire?
+434F.0 What are you after?
+4350.0 What are you after?
+4351.0 Do you seek salvation from me, to escape the evil thoughts of this world?
+4352.0 Could it be you are a fan of mine?
+4353.0 You saw my form and could not help but speak, is that it?
+4354.0 A holy dance that rises to heaven!
+4355.0 A bewitching dance that makes the blood boil!
+4356.0 A bewitching dance that makes the blood boil!
+4357.0 My heart is now greatly at peace.
+4358.0 I feel rather good.
+4359.0 Mm. I am in high spirits!
+435A.0 You wish me to be your strength, yes?
+435B.0 You tell me to become your servant?
+435C.0 You tell me to become your servant?
+435D.0 Thank you.
+435E.0 I am grateful.
+435F.0 My thanks.
+4360.0 My brother seems unwell... To leave this to you worries me greatly.
+4361.0 My ally seems unwell... Do something, quickly.
+4362.0 My ally seems unwell... Do something, quickly.
+4363.0 That I must decline.
+4364.0 I absolutely refuse!
+4365.0 I absolutely refuse!
+4366.0 Y-you demon!
+4367.0 Wh-what a creature!
+4368.0 Gwaaah!
+4369.0 So that is your intent after all!
+436A.0 You... You want to fight!
+436B.0 You... You want to fight!
+436C.0 I was mistaken.
+436D.0 It was my fault.
+436E.0 ...I apologize.
+436F.0 Do you not have enough MAG?
+4370.0 Not enough MAG, you say!
+4371.0 Not enough MAG, you say!
+4372.0 Have you no Magic Stone?
+4373.0 No Magic Stone, you say!
+4374.0 No Magic Stone, you say!
+4375.0 {number} MAG... How would that be?
+4376.0 I would have {number} MAG.
+4377.0 I would have {number} MAG.
+4378.0 Well then...
+4379.0 Then...
+437A.0 Then...
+437B.0 A gem... How would that be?
+437C.0 I would have a gem.
+437D.0 I would have a gem.
+437E.0 That is still not enough.
+437F.0 Hmm... Still not enough.
+4380.0 I am not yet satisfied.
+4381.0 Such a thing cannot fill my heart. I am an angel, you know!
+4382.0 Do you think such worthless things could satisfy me!
+4383.0 Grrr... Enough of this farce!
+4384.0 A Magic Stone... How would that be?
+4385.0 I will have a Magic Stone!
+4386.0 I will have a Magic Stone!
+4387.0 Do you mean to lay hands on us angels?
+4388.0 You say you will kill me?
+4389.0 Do you mean to steal my soul?
+438A.0 Please do not say such things...
+438B.0 Now, do not say that.
+438C.0 Now, do not say that.
+438D.0 For today, I shall let you go.
+438E.0 I will let you go this time. But do not expect a next time.
+438F.0 I will let you go this time. But do not expect a next time.
+4390.0 Upon that haughty heart...
+4390.1 I shall bring punishment!
+4391.0 Act tough all you like...
+4391.1 This is the last time you will!
+4392.0 Act tough all you like...
+4392.1 This is the last time you will!
+4393.0 I shall receive your soul.
+4394.0 I will take your life!
+4395.0 I shall have thy soul!
+4396.0 Ha. Ha. Ha... Most amusing...
+4397.0 Amusing! Quite impressive.
+4398.0 Most amusing! Salome herself could do no better.
+4399.0 Hm hm hm...
+439A.0 Ha ha ha ha ha!
+439B.0 Haaa ha ha!!
+439C.0 So you say you fear nothing.
+439D.0 You have nerve!
+439E.0 You have nerve!
+439F.0 Your heart does not reach me from there. Will you not come a little closer?
+43A0.0 We cannot talk like this. Why not come a little closer?
+43A1.0 This will not do. Come closer to me.
+43A2.0 Trying to deceive an angel... How foolish...
+43A3.0 I put no trust in such empty words!
+43A4.0 I put no trust in such empty words!
+43A5.0 I shall believe you.
+43A6.0 You have quite an eye.
+43A7.0 Of course it is so! Thou hast promise.
+43A8.0 First, please lay down that weapon.
+43A9.0 First, you will put down your gun.
+43AA.0 First, you will put down your gun.
+43AB.0 Tell me thy name.
+43AC.0 I would hear your name.
+43AD.0 Speak thy name to me.
+43AE.0 You tell me to turn against the Lord!?
+43AF.0 That would mean betraying my allies.
+43B0.0 You would have me
+43B0.1 turn my back on my brethren!
+43B1.0 That tainted soul must be judged.
+43B2.0 I cannot trust the likes of you!
+43B3.0 I cannot trust the likes of you!
+43B4.0 You are far too careless.
+43B4.1 That life... It is not yours alone.
+43B5.0 Too soft! It is not only your own life at stake.
+43B6.0 Too soft! It is not only your own life at stake.
+43B7.0 I would like you to show me how you feel.
+43B8.0 I want this deal done quickly. ...You understand?
+43B9.0 I want this deal done quickly. ...You understand?
+43BA.0 I have no time
+43BA.1 to concern myself with men!
+43BB.0 I have no time to talk
+43BB.1 with small fry like you!
+43BC.0 I have no time to talk
+43BC.1 with small fry like you!
+43BD.0 So it was as I thought.
+43BE.0 Just as I thought...
+43BF.0 Just as I thought...
+43C0.0 I beg of you.
+43C1.0 I ask this of you.
+43C2.0 I ask this of you.
+43C3.0 No!
+43C3.1 It is against God's will. I cannot go with you after all.
+43C4.0 I cannot!
+43C4.1 I cannot join with you after all.
+43C4.2 Not as you are now...
+43C5.0 I cannot!
+43C5.1 I cannot join with you after all.
+43C5.2 Not as you are now...
+43C6.0 Ah... My brother!!
+43C7.0 M-my brethren!!
+43C8.0 M-my brethren!!
+43C9.0 Besides that...
+43CA.0 Besides that...
+43CB.0 Besides that...
+43CC.0 More...
+43CD.0 More...
+43CE.0 More...
+43CF.0 Unfortunately...
+43D0.0 Unfortunately...
+43D1.0 Unfortunately...
+43D2.0 Then...
+43D3.0 In that case...
+43D4.0 In that case...
+43D5.0 In return...
+43D6.0 In exchange...
+43D7.0 In exchange...
+43D8.0 This time...
+43D9.0 This time...
+43DA.0 This time...
+43DB.0 The Lord alone may command me! I take no orders from you!
+43DC.0 I take no orders from you!
+43DD.0 I take no orders from a mere human.
+43DE.0 And who are you? I will give you this,
+43DE.1 so begone, wherever you please.
+43DF.0 And who are you?
+43DF.1 I will give you this, so get out of my sight.
+43E0.0 And who are you?
+43E0.1 I will give you this, so get out of my sight.
+43E1.0 So mellow, and what a fragrance! Please, a little more...
+43E2.0 So mellow, and what a fragrance! Please, a little more...
+43E3.0 So mellow, and what a fragrance! Please, a little more...
+43E4.0 So mellow, and what a fragrance! Please, a little more...
+43E5.0 Fine liquor. I will have another.
+43E6.0 Fine liquor... More!
+43E7.0 Hmph...
+43E8.0 Hmph...
+43E9.0 Hmph...
+43EA.0 Hmph...
+43EB.0 Hmph...
+43EC.0 Hmph...
+43ED.0 Follow the voice within thee.
+43EE.0 Do as thou desirest.
+43EF.0 Do as thou desirest.
+43F0.0 But to those who stray from the path, God's judgment!
+43F1.0 But to those without power, death!
+43F2.0 But to those without power, death!
+43F3.0 That is quite a fine weapon
+43F4.0 That is quite a fine weapon
+43F5.0 That is quite a fine weapon
+43F6.0 You think to beguile me with that? How shallow!
+43F7.0 You think to beguile me with that? How shallow!
+43F8.0 Dull. Next, I will have you dance the dance of death!
+43F9.0 I have no use for cowards.
+43FA.0 I have no use for cowards.
+43FB.0 I have no use for cowards.
+43FC.0 Do I frighten you?
+43FD.0 Lost your nerve?
+43FE.0 Lost your nerve?
+43FF.0 Yes! The lady there...
+4400.0 Yes! That woman...
+4401.0 Yes! That woman...
+4402.0 Yes! You there...
+4403.0 Yes! You...
+4404.0 Yes! You...
+4405.0 I am {race} {demon}... Is there something you want?
+4406.0 What do you want with {race} {demon}?
+4407.0 What do you want with {race} {demon}?
+4408.0 Let me see just how strong you are!
+4409.0 You demon-hunting fraud!
+440A.0 You demon-hunting fraud!
+440B.0 I am {race} {demon}.
+440C.0 I am {race} {demon}.
+440D.0 My name is {race} {demon}!
+440E.0 I have met the true Messiah.
+440E.1 Please, let me serve at your side.
+440F.0 Truly!
+440F.1 You may be the one who can change this world.
+440F.2 Well?
+440F.3 Will you make me your ally?
+4410.0 I may as well stake my hopes on you.
+4410.1 Well? Take {demon} with you a while.
+4410.2 Will you not put me to use?
+4411.0 God's blessing be upon you.
+4412.0 You please me.
+4413.0 You please me.
+4414.0 I have no business with you.
+4415.0 I have no business with the likes of you!
+4416.0 I have no business with the likes of you!
+4417.0 True power is something God alone can hold.
+4418.0 True power is nothing a human, doomed to die, could ever hold.
+4419.0 True power is nothing a human, doomed to die, could ever hold.
+441A.0 Do not be proud. You should treasure your life.
+441B.0 The most you can do is hope for a long life.
+441C.0 The most you can do is hope for a long life.
+441D.0 That is what I call foolish!
+441E.0 That is what I call impudent!
+441F.0 That is what I call impudent!
+4420.0 That is as it should be.
+4421.0 That is best.
+4422.0 That is best.
+4423.0 Child of man, offer it to me, apostle of God.
+4424.0 Offer it up to me.
+4425.0 Child of man, offer it to me, who am a god.
+4426.0 Those drops that are the blood of saints!
+4427.0 The sweet water of life!
+4428.0 Liquor! The dew of the soul!
+4429.0 Is there no more?
+442A.0 Out of liquor already!
+442B.0 Out of liquor already!
+442C.0 Why, you have no liquor at all!
+442D.0 What, you have no liquor at all!
+442E.0 What, you have no liquor at all!
+442F.0 Splendid!
+4430.0 Splendid!
+4431.0 Irresistible!
+4432.0 Waaah! I will do as you say, so stop!!
+4433.0 Waaah! I will do as you say, so stop!!
+4434.0 Waaah! I will do as you say, so stop!!
+4435.0 So you are the Messiah, {hero}?
+4436.0 Oh? So you are the Messiah they speak of?
+4437.0 Oh? So you are the Messiah they speak of?
+4438.0 The maiden chosen by God!
+4439.0 Offer me that girl, who is a goddess!
+443A.0 Offer me that girl, who is a goddess!
+443B.0 You interest me. I shall be your guardian.
+443C.0 I am moved for the first time in a hundred years. I wish to serve at your side.
+443D.0 I am moved for the first time in a hundred years. I wish to serve at your side.
+443E.0 I was only testing you. Do not be so angry...
+443F.0 Do not take it to heart. It was a joke.
+4440.0 Do not take it to heart. It was a joke.
+4441.0 Strife is not good. Let us talk.
+4442.0 Wait. Let us talk it over.
+4443.0 Wait. Let us talk it over.
+4444.0 Think carefully!
+4445.0 Wait. Do not be hasty.
+4446.0 Wait. Do not be hasty.
+4447.0 I shall obey you. So please, calm your anger.
+4448.0 I will obey you... Do not erase me from this world.
+4449.0 I will obey you... Do not erase me from this world.
+444A.0 As I thought...
+444B.0 As I thought...
+444C.0 As I thought...
+444D.0 God and my brothers are with me, you know.
+444E.0 I have allies on my side.
+444F.0 I have allies on my side.
+4450.0 On a pure night blessed by the holy moon, I do not wish to touch men.
+4451.0 The joy of taking the moon's sweet waves upon myself...
+4451.1 Do not disturb me.
+4452.0 The joy of taking the moon's sweet waves upon myself...
+4452.1 Do not disturb me.
+4453.0 Working with us angels...
+4454.0 Out to destroy every one of us demons...
+4455.0 Out to destroy every one of us demons...
+4456.0 Devil Buster.
+4457.0 Devil Buster.
+4458.0 Devil Buster.
+4459.0 How reassuring...
+445A.0 How reassuring...
+445B.0 How reassuring...
+445C.0 I shall not hold back.
+445D.0 I will show no mercy!
+445E.0 I will show no mercy!
+445F.0 If that is true...
+4460.0 If that is true...
+4461.0 If that is true...
+4462.0 But you are not {hero}.
+4463.0 But you are not {hero}.
+4464.0 But you are not {hero}.
+4465.0 Of late, there are many murders by demons.
+4466.0 What you have to say...
+4467.0 What you have to say...
+4468.0 What you have to say...
+4469.0 What you have to say...
+446A.0 What you have to say...
+446B.0 Betray God, you say...
+446C.0 Betray God, you say...
+446D.0 Betray God, you say...
+446E.0 Extortion and begging...
+446F.0 Extortion and begging...
+4470.0 Extortion and begging...
+4471.0 Extortion and begging...
+4472.0 Extortion and begging...
+4473.0 Extortion and begging...
+4474.0 Aah, my head...!! This is nothing short of torture.
+4475.0 Ugh... My sense of beauty...!
+4476.0 How dare you make me hear such a foul thing!
+4477.0 I expect great things of you.
+4478.0 You, the Messiah, will not hunt demons?
+4479.0 You, the Messiah, will not hunt demons?
+447A.0 You mean to betray them?
+447B.0 You mean to betray them?
+447C.0 You mean to betray them?
+447D.0 Interesting... If so, I will lend you my power.
+447E.0 Interesting... If so, I will lend you my power.
+447F.0 Interesting... If so, I will lend you my power.
+4480.0 That makes you a beggar or a thief.
+4481.0 That makes you a beggar or a thief.
+4482.0 That makes you a beggar or a thief.
+4483.0 Would you teach me
+4483.1 about the human world?
+4484.0 Give me something to do!
+4485.0 Give me something to do!
+4486.0 It seems I have no choice but to obey.
+4487.0 It seems I have no choice but to obey.
+4488.0 It seems I have no choice but to obey.
+4489.0 It seems I have no choice but to obey.
+448A.0 It seems I have no choice but to obey.
+448B.0 It seems I have no choice but to obey.
+448C.0 It seems I have no choice but to obey.
+448D.0 It seems I have no choice but to obey.
+448E.0 It seems I have no choice but to obey.
+448F.0 It seems I have no choice but to obey.
+4490.0 I had best not defy you.
+4491.0 I had best not defy you.
+4492.0 I shall hear it.
+4493.0 I will hear it.
+4494.0 I will hear it.
+4495.0 To meet you... Has the Lord forsaken me...?
+4496.0 Caught by you... I have no luck...
+4497.0 Caught by you... I have no luck...
+4498.0 It is all right.
+4499.0 It is all right.
+449A.0 It is all right.
+449B.0 Cease these foolish thoughts!
+449B.1 After all, a woman's charms...
+449C.0 Salome herself could do no better. ...This is but a small token.
+449D.0 Salome herself could do no better. ...This is but a small token.
+449E.0 H-how rude!
+449F.0 H-how rude!
+44A0.0 Wh-why, you...!
+44A1.0 Of course.
+44A2.0 Naturally.
+44A3.0 Naturally.
+44A4.0 Such things have no effect on us angels.
+44A5.0 I cannot bear it.
+44A6.0 It sickens me.
+44A7.0 So you admit that the surface belongs to demons?
+44A8.0 So you admit that the surface belongs to demons?
+44A9.0 So you admit that the surface belongs to demons?
+44AA.0 We cannot permit rebellion. Swear that you will repent!
+44AB.0 The very thought fills me with horror...
+44AC.0 The very thought fills me with horror...
+44AD.0 The very thought fills me with horror...
+44AE.0 It is only natural. No fault of mine...
+44AF.0 And yet... I was a fool to hope for more!
+44B0.0 But there will be no next time.
+44B1.0 You are the one who will perish!
+44B2.0 You are the one who will perish!
+44B3.0 You are the one who will perish!
+44B4.0 You are the one who will perish!
+44B5.0 You are the one who will perish!
+44B6.0 Would you not care to offer something to us angels now and then?
+44B7.0 Would you not care to offer something to us angels now and then?
+44B8.0 Would you not care to offer something to us angels now and then?
+44B9.0 Would you not care to offer something to us angels now and then?
+44BA.0 How about paying a little tribute now and then?
+44BB.0 How about paying a little tribute now and then?
+44BC.0 Messiah or no, in the end you are but a puppet.
+44BC.1 You do not know your place!
+44BD.0 Your thoughts... I cannot comprehend them.
+44BE.0 Your thoughts... I cannot comprehend them.
+44BF.0 Your thoughts... I cannot comprehend them.
+44C0.0 Your thoughts... I cannot read them!
+44C1.0 Your thoughts... I cannot read them!
+44C2.0 Then let us dispense with the formalities.
+44C3.0 Then let us dispense with the formalities.
+44C4.0 Then let us dispense with the formalities.
+44C5.0 Is there nothing to lift the spirits?
+44C6.0 Is there nothing amusing to be had?
+44C7.0 Is there nothing amusing to be had?
+44C8.0 You know what we must do, do you not?
+44C9.0 Will you save me?
+44CA.0 Will you save me?
+44CB.0 The time will come when you understand...
+44CC.0 That would be beyond the likes of you.
+44CD.0 That would be beyond the likes of you.
+44CE.0 You are still too weak.
+44CF.0 If you are the Messiah, then I am God!
+44D0.0 And you call yourself the Messiah? It is laughable!
+44D1.0 In any case, you shall not pass here so easily!
+44D2.0 Either way, you shall not pass!
+44D3.0 Either way, you shall not pass!
+44D4.0 There is no need to hide it. We will cooperate.
+44D5.0 You need not hide it. We wish to cooperate.
+44D6.0 You need not hide it. We wish to cooperate.
+44D7.0 Who... are you?
+44D8.0 You are no ordinary one...
+44D9.0 You are no ordinary one...
+44DA.0 In the sense that it is foolish...
+44DB.0 In the sense that you are a fool.
+44DC.0 In the sense that you are a fool.
+44DD.0 This calls for punishment!
+44DE.0 You do not even deserve to live!
+44DF.0 You do not even deserve to live!
+44E0.0 ...And so, what brings you here?
+44E1.0 And what might our great hero want?
+44E2.0 And what might our great hero want?
+44E3.0 How foolish, to cling to such a thing...
+44E4.0 How foolish, to cling to such a thing...
+44E5.0 How foolish, to cling to such a thing...
+44E6.0 You need not hide it. You are the child of God we have longed for.
+44E7.0 That cannot be. You are the child of a Tyrant.
+44E8.0 That cannot be. You are the child of a Tyrant.
+44E9.0 So you admit it.
+44EA.0 So you admit it.
+44EB.0 So you admit it.
+44EC.0 Oh? Then you are {hero}!
+44ED.0 Hmm. {hero}, was it?
+44EE.0 Hmm. {hero}, was it?
+44EF.0 Then I shall come to you.
+44F0.0 Then I will go to you.
+44F1.0 Then I will go to you.
+44F2.0 You do not trust me?
+44F2.1 Then I shall do exactly as you imagine!
+44F3.0 You do not trust me? Then I will do just as you expect!
+44F4.0 You do not trust me? Then I will do just as you expect!
+44F5.0 you have there. Would you let me have it?
+44F6.0 you have there. Give it to me, will you?
+44F7.0 you have there. Give it to me, will you?
+44F8.0 You have a kind heart.
+44F9.0 Never part with your own weapon so easily!
+44FA.0 Never part with your own weapon so easily!
+44FB.0 With so narrow a heart, you will never do as the Messiah.
+44FC.0 You understand nothing. How small you are!
+44FD.0 You understand nothing. How small you are!
+44FE.0 So that is how it looks to your eyes.
+44FF.0 That is what is strange.
+4500.0 That is what is strange.
+4501.0 O Eve!
+4501.1 Wretched creature, who fell to temptation and brought death!
+4501.2 Can woman never escape that curse?
+4504.0 But... a woman's charms?
+4505.0 A beautiful voice, for a human. And yet...
+4506.0 A beautiful voice, for a human. And yet...
+4507.0 A beautiful voice, for a human. And yet...
+4508.0 O holy maiden, for your beautiful voice...
+4509.0 O holy maiden, for your beautiful voice...
+450A.0 O holy maiden, for your beautiful voice...
+450B.0 O holy maiden, for your beautiful voice...
+450C.0 O holy maiden, for your beautiful voice...
+450D.0 I will have that woman!
+450E.0 I will have that woman!
+450F.0 I will have that woman!
+4510.0 Lay a hand on another's woman, and you will fall to hell!
+4511.0 Lay a hand on another's woman, and you will fall to hell!
+4512.0 Lay a hand on another's woman, and you will fall to hell!
+4513.0 Only a child of man, in the end...
+4514.0 Utterly talentless!
+4515.0 Utterly talentless!
+4516.0 Forsaken by God, crawling in the dirt...
+4516.1 Is it the voice of such an insect that you heard?
+4517.0 Oh? The one who wanders moonlit nights in search of demons...
+4517.1 The death of that crazed hero, you mean?
+4518.0 About the women I have loved, you mean?
+4519.0 But next time, let us meet in the Kingdom of God.
+451A.0 But you can wait for me in hell first!!
+451B.0 But you can wait for me in hell first!!
+451C.0 It seems you and I do not suit, as you are now.
+451D.0 I have no mind to obey you! Not as you are now...
+451E.0 I have no mind to obey you! Not as you are now...
+451F.0 I cannot always lend you my aid.
+4520.0 The world does not turn for your sake alone!
+4521.0 The world does not turn for your sake alone!
+4522.0 How deplorable.
+4523.0 What a pitiful creature.
+4524.0 What a pitiful creature.
+4525.0 To pass over me, an angel!
+4525.1 What an insult!
+4526.0 You dare ignore me? I am {race} {demon}!!
+4527.0 You dare ignore me!
+4527.1 You have nerve!!
+4528.0 I must decline.
+4529.0 I will have none of it.
+452A.0 I will have none of it.
+452B.0 There are a great many poorer than you, after all...
+452C.0 If you want gifts, go and deal with the she-demons!
+452D.0 If you want gifts, go and deal with the she-demons!
+452E.0 That would be you, would it not?
+452F.0 That would be you, eh?
+4530.0 That would be you, eh?
+4531.0 If this is not demon hunting,
+4531.1 then what do you call it?
+4532.0 If this is not demon hunting,
+4532.1 then what do you call it?
+4533.0 If this is not demon hunting,
+4533.1 then what do you call it?
+4534.0 It is too late now!
+4535.0 It is too late now!
+4536.0 It is too late now!
+4537.0 Hunting demons with a woman along...
+4538.0 Hunting demons with a woman along...
+4539.0 Hunting demons with a woman along...
+453A.0 Hunting demons with a woman along...
+453B.0 Hunting demons with a woman along...
+453C.0 Hunting demons with a woman along...
+453D.0 Your lack of greed is admirable.
+453E.0 Your lack of greed is admirable.
+453F.0 Your lack of greed is admirable.
+4540.0 Your lack of greed is admirable.
+4541.0 How free of greed you are...
+4542.0 How free of greed you are...
+4543.0 A case of mistaken identity.
+4544.0 A case of mistaken identity.
+4545.0 A case of mistaken identity.
+4546.0 But I have no business with the powerless.
+4547.0 I have no business with paupers!
+4548.0 I have no business with paupers!
+4549.0 Come!
+454A.0 There!
+454B.0 There!
+454C.0 Do you repent?
+454D.0 Begging for your life?
+454E.0 Begging for your life?
+454F.0 Then speak.
+4550.0 Then speak.
+4551.0 Then speak.
+4552.0 Then speak.
+4553.0 Is it not so? Speak, then.
+4554.0 Is it not so? Speak, then.
+4555.0 Brave one!
+4556.0 One who knows courtesy!
+4558.0 I am glad to have met you.
+4558.1 By the way... your forces are well prepared?
+4559.0 You have allies enough?
+455A.0 You have allies enough?
+455B.0 Is that it?
+455C.0 Is that it?
+455D.0 Is that it?
+455E.0 Is that it?
+455F.0 Is that it, then?
+4560.0 Is that it, then?
+4561.0 You would do well to give up dealing with demons while you still can...
+4562.0 You would do well to give up dealing with demons while you still can...
+4563.0 You would do well to give up dealing with demons while you still can...
+4564.0 You would do well to give up dealing with demons while you still can...
+4565.0 You can dress up anything in words, you hypocrite!
+4566.0 You can dress up anything in words, you hypocrite!
+4567.0 A wonderful song! The moon itself must be rejoicing!
+4568.0 I offer this song to the moon! As your reward...
+4569.0 I offer this song to the moon! As your reward...
+456A.0 Is it money you are after?
+456B.0 After money, are you?
+456C.0 After money, are you?
+456D.0 It seems I am in the way.
+456E.0 So I am in the way, it seems.
+456F.0 So I am in the way, it seems.
+4570.0 And who are you? Do the children of men have business with me?
+4571.0 And who are you? Do the children of men have business with me?
+4572.0 And who are you? Do the children of men have business with me?
+4573.0 And who are you? Do the children of men have business with me?
+4574.0 What, a mere human? How amusing...
+4574.1 What do you want?
+4575.0 What, a mere human? How amusing...
+4575.1 What do you want?
+4576.0 For you...
+4577.0 For the likes of you...
+4578.0 For the likes of you...
+4579.0 Thank you.
+457A.0 Thank you.
+457B.0 Thank you.
+457C.0 You...
+457D.0 You...
+457E.0 You...
+457F.0 You...
+4580.0 You...
+4581.0 You...
+4582.0 You...
+4583.0 You...
+4584.0 You...
+4585.0 It costs us much of our strength to stay in the human world.
+4586.0 All has lost its color... I feel as if I had turned to sand...
+4586.1 Not that you would understand.
+4587.0 All has lost its color... I feel as if I had turned to sand...
+4587.1 Not that you would understand.
+4588.0 Is that the truth?
+4589.0 Is that true?
+458A.0 Is that true?
+458B.0 I shall consider it.
+458C.0 I shall consider it.
+458D.0 I shall consider it.
+458E.0 I shall consider it.
+458F.0 I will think on it.
+4590.0 I will think on it.
+4591.0 Well?
+4592.0 Well, then?
+4593.0 Well, then?
+4594.0 I see.
+4595.0 Hm. I see.
+4596.0 Hm. I see.
+4597.0 A pity.
+4598.0 How unfortunate.
+4599.0 How unfortunate.
+459A.0 You perform demon fusion without a qualm.
+459B.0 You perform demon fusion without a qualm.
+459C.0 You perform demon fusion without a qualm.
+459D.0 You perform demon fusion without a qualm.
+459E.0 You perform demon fusion without a qualm.
+459F.0 You perform demon fusion without a qualm.
+45A0.0 I shall remember that.
+45A1.0 I will remember that.
+45A2.0 I will remember that.
+45A3.0 I shall put you to the test.
+45A4.0 I shall put you to the test.
+45A5.0 I shall put you to the test.
+45A6.0 You would waste a holy blessing!
+45A7.0 And after I gave it to you... What a waste.
+45A8.0 And after I gave it to you... What a waste.
+45A9.0 What are you doing!
+45AA.0 What do you think you are doing!
+45AB.0 What do you think you are doing!
+45AC.0 You must not treat money so carelessly.
+45AD.0 Do not treat Macca so carelessly!
+45AE.0 Do not treat Macca so carelessly!
+45AF.0 That is God's bounty... Pick it up!
+45B0.0 Pick it up, then!
+45B1.0 Pick it up!
+45B2.0 Would you throw away our love?
+45B3.0 So you throw my kindness away.
+45B4.0 So you throw my kindness away.
+45B5.0 You are not worthy of this bounty.
+45B6.0 I have nothing to spare for a maggot!
+45B7.0 I have nothing to spare for a maggot!
+45B8.0 Do not be so conceited!
+45B9.0 Do not get above yourself, mere human!!
+45BA.0 Do not get above yourself, mere human!!
+45BB.0 At least take this...
+45BC.0 At least take this...
+45BD.0 At least take this...
+45BE.0 I am thine...
+45BF.0 I'm your slave.
+45C0.0 I'm all yours!
+45C1.0 What a strange creature thou art!
+45C2.0 You're weird!
+45C3.0 Pervert!
+45C4.0 I shall heal my ally.
+45C5.0 I'll heal my ally.
+45C6.0 I'll heal my ally.
+45C7.0 Let us fall into the abyss together!!
+45C8.0 Fine, then you're coming with me!!
+45C9.0 When we die, we all die together!
+45CA.0 What? Thou sayest it is not enough?
+45CB.0 You don't have enough Macca?
+45CC.0 Aww, I don't like poor people. Bye!
+45CD.0 How darest thou treat my ally so!
+45CE.0 You'd just leave my ally like that?
+45CF.0 You'd just leave my ally like that?
+45D0.0 Hmph. Too sweet by far!
+45D1.0 Ha, too sweet! You're sweeter than chocolate, mister!
+45D2.0 Bzzt! Toooo sweet!
+45D3.0 What is this!
+45D4.0 What did you say!
+45D5.0 Hey, what!
+45D6.0 I shall not forgive this.
+45D7.0 I won't forgive you!
+45D8.0 In the name of BEEP!! I'll punish you!
+45D9.0 Die!
+45DA.0 Here I come!
+45DB.0 I'm gonna get you!
+45DC.0 With thine own body...
+45DC.1 learn my power!
+45DD.0 I'll show you my power!
+45DE.0 I'm getting serious now!
+45DF.0 Ah, very well.
+45E0.0 Oh, all right.
+45E1.0 Ummm, okay.
+45E2.0 I am {race} {demon}.
+45E2.1 I am pleased to meet thee.
+45E3.0 I'm {race} {demon}.
+45E3.1 Pleased to meet you.
+45E4.0 I'm {race} {demon}!
+45E4.1 Be gentle with me, okay?
+45E5.0 Fare thee well.
+45E6.0 See you.
+45E7.0 Bye-bye!
+45E8.0 Then there is no room for me. Wilt thou part with an ally?
+45E9.0 Oh, you're full up on allies. Will you let one go?
+45EA.0 Aww, you're all full! Gonna drop an ally?
+45EB.0 I cannot suffer thy company!
+45EC.0 Haah... I can't put up with this!
+45EC.1 See you!
+45ED.0 Geez, what is with you? Phooey!
+45EE.0 I shall not forget thee!
+45EF.0 I won't forget you!
+45F0.0 I won't forget you!
+45F1.0 Heartless one! The very sight of thee disgusts me!
+45F2.0 I don't even want to look at a stingy cheapskate like you!
+45F3.0 I don't even want to look at a stingy cheapskate!
+45F4.0 Truly...
+45F5.0 Honestly...
+45F6.0 Honestly...
+45F7.0 What a fool.
+45F8.0 Dummy!
+45F9.0 Dummy!
+45FA.0 Thy folly knows no bounds.
+45FB.0 Are you stupid or something?
+45FC.0 Are you stupid or something?
+45FD.0 Dost thou seek for demons and men to prosper together?
+45FE.0 I guess that works too.
+45FF.0 I like weirdos!
+4600.0 I pray thee, take good care of my ally.
+4601.0 Say hi to my ally for me!
+4602.0 Don't do anything naughty to my friend!
+4603.0 I bestow this upon thee.
+4604.0 Something precious to me... It's all yours.
+4605.0 I'll give you this!
+4606.0 Pray forgive me with this.
+4607.0 I'll give you this, so let me off.
+4608.0 I'll give you this, so let me off.
+4609.0 How spineless. I shall toss thee this.
+460A.0 How pathetic. Here, have this.
+460B.0 Wow, sooo lame! Fine, I'll give you this!
+460C.0 Give me {number} Macca, I pray thee.
+460D.0 Give me {number} Macca!
+460E.0 Give me {number} Macca!
+460F.0 Hast thou no will to fight?
+4610.0 What? You don't want to fight?
+4611.0 What? You don't want to fight?
+4612.0 And one more.
+4613.0 Hey, just... one... more.
+4614.0 Hey, just... one... more.
+4615.0 Wilt thou give me something?
+4616.0 You'll give me something?
+4617.0 You'll give me something?
+4618.0 Dost thou desire me?
+4619.0 Do you want me?
+461A.0 Do you want me?
+461B.0 Hast thou some wish?
+461C.0 You want something?
+461D.0 You want something?
+461E.0 Didst thou wish to meet me?
+461F.0 You just wanted to talk to me?
+4620.0 You just wanted to talk to me?
+4621.0 Come, let us dance.
+4622.0 Come on, dance with me!
+4623.0 Let's dance!
+4624.0 Splendid, splendid.
+4625.0 Mmm, very good!!
+4626.0 Yahoo!
+4627.0 Thou wouldst have me as thine ally?
+4628.0 So you want me to be your ally?
+4629.0 Should I be your ally?
+462A.0 I am grateful to thee.
+462B.0 Thank you. You're so kind.
+462C.0 You're so kind.
+462D.0 My ally seems unwell...
+462E.0 I'm worried about my ally...
+462F.0 I'm worried about my ally...
+4630.0 I will not.
+4631.0 Mmm, no!
+4632.0 Nyaaah!
+4633.0 Eeeek!
+4634.0 Aaah!
+4635.0 Eep!
+4636.0 So thou wouldst destroy me after all?
+4637.0 So you do mean to kill me?
+4638.0 So you do mean to kill me?
+4639.0 Pray forgive me.
+463A.0 I was wrong...
+463B.0 Sorry...
+463C.0 Not enough MAG, thou sayest!
+463D.0 Not enough MAG!
+463E.0 Whaaat? You're short on MAG?!
+463F.0 Thou hast no Magic Stone!
+4640.0 No Magic Stone!
+4641.0 Whaaat? No Magic Stone?!
+4642.0 Wilt thou give me {number} MAG?
+4643.0 Give me {number} MAG!
+4644.0 Give me {number} MAG!
+4645.0 Then...
+4646.0 Well, then...
+4647.0 Ummm...
+4648.0 I desire a gem.
+4649.0 Might I have a gem?
+464A.0 Gimme a gem!
+464B.0 Not yet.
+464C.0 Not yet! Don't rush me!
+464D.0 Noo! More!
+464E.0 Enough! I want no such thing as this!
+464F.0 I'm not a girl you can fool with stuff like this!
+4650.0 You can't fool me with stuff like this!
+4651.0 I desire a Magic Stone.
+4652.0 Give me a Magic Stone.
+4653.0 Gimme a Magic Stone!
+4654.0 Dost thou think to defeat me?
+4655.0 Do you think you can kill me?
+4656.0 Kill me? Meee? Are you serious?
+4657.0 How cold.
+4658.0 You're so cold.
+4659.0 You're so cold.
+465A.0 For today, I shall let thee go!
+465B.0 You can go now!
+465C.0 Just go away somewhere!
+465D.0 So I am made light of!
+465E.0 You've got to be joking!
+465F.0 What?! I'm so mad!!
+4660.0 Offer thy life to me.
+4661.0 Give me your life!
+4662.0 Give me your life!
+4663.0 How amusing!
+4664.0 That's funny!
+4665.0 That's funny!
+4666.0 Ho ho ho!
+4667.0 Heheheheh!
+4668.0 Kyahahaha!
+4669.0 So even I am made light of!
+466A.0 Don't underestimate me, boy.
+466B.0 Don't mess with me!
+466C.0 Come nearer.
+466D.0 Come over here.
+466E.0 Come on!
+466F.0 Speak no lies.
+4670.0 You're a bad liar.
+4671.0 That's such an obvious lie.
+4672.0 Thou knowest a woman's heart.
+4673.0 You know how to talk.
+4674.0 You know how to talk.
+4675.0 It is courtesy to lay down thy weapon.
+4676.0 Would you put down the gun?
+4677.0 No guns! Put it down!
+4678.0 Who art thou!
+4679.0 Who are you?
+467A.0 Who are you?
+467B.0 Thou wouldst have me betray my allies?
+467C.0 You want me to betray my friends?
+467D.0 Betray my friends?
+467E.0 That I cannot readily believe.
+467F.0 I can't believe you.
+4680.0 I can't believe you.
+4681.0 Thou hidest not thy true heart!
+4682.0 You're honest to a fault!
+4683.0 You're honest to a fault!
+4684.0 Till thou payest up, there is naught to discuss!
+4685.0 You've got to pay up first!
+4686.0 You've got to pay up first!
+4687.0 I know it not.
+4688.0 I don't knooow!
+4689.0 I don't knooow!
+468A.0 I know it.
+468B.0 Ah, that one.
+468C.0 I know!
+468D.0 I beg of thee.
+468E.0 Pretty... please?
+468F.0 Pretty... please?
+4690.0 I cannot!
+4690.1 I cannot betray my allies after all. Pray forget we spoke of this.
+4691.0 No! I can't!
+4691.1 I can't betray my allies...
+4691.2 Sorry, forget this ever happened!
+4692.0 No! I can't!
+4692.1 I can't betray my allies...
+4692.2 Sorry, forget this ever happened!
+4693.0 M-my ally... My ally!!
+4694.0 M-my ally... My ally!!
+4695.0 M-my ally... My ally!!
+4696.0 And also...
+4697.0 And also...
+4698.0 Aaand also...
+4699.0 More...
+469A.0 More...
+469B.0 More...
+469C.0 Sadly...
+469D.0 Sadly...
+469E.0 Sorry...
+469F.0 Then...
+46A0.0 In that case...
+46A1.0 Okay, then...
+46A2.0 In return...
+46A3.0 In return...
+46A4.0 In returnnn...
+46A5.0 Next...
+46A6.0 Let me see, this time...
+46A7.0 Let me see, this time...
+46A8.0 Then enjoy thy battle with me.
+46A9.0 Then come and fight with me!
+46AA.0 Then come and fight with me!
+46AB.0 And so thou art fated to die here.
+46AC.0 In other words, you're destined to die here.
+46AD.0 In other words, you're destined to die here.
+46AE.0 Thou seemest to know no doubt.
+46AF.0 Heheheh, how trusting.
+46B0.0 Oh myyy...
+46B1.0 Tell me thy name.
+46B2.0 I want to know your name.
+46B3.0 I want to know your name.
+46B4.0 For what dost thou fight?
+46B5.0 Why do you fight?
+46B6.0 Why do you fight?
+46B7.0 How glad I am.
+46B8.0 I'm so happy!
+46B9.0 Yaaay!
+46BA.0 How mortifying!
+46BB.0 Grrrrr!
+46BC.0 Argh! No fair!
+46BD.0 Ha! Bold words.
+46BE.0 You've got some nerve.
+46BF.0 Aren't you cheeky. Just how old are you!
+46C0.0 Dost thou see my charms?
+46C1.0 Am I looking pretty good?
+46C2.0 Am I sexy?
+46C3.0 I have no time to trifle with thee.
+46C4.0 Sorry, not right now.
+46C5.0 Sorry, not right now.
+46C6.0 That sounds amusing.
+46C7.0 Let me see... I might think about it.
+46C8.0 I might think about it.
+46C9.0 Fear not. Close thine eyes.
+46CA.0 Then close your eyes.
+46CB.0 Then close your eyes.
+46CC.0 Smooch!
+46CD.0 Smooch!
+46CE.0 Smooch!
+46CF.0 I shall grant thee a reward.
+46D0.0 Good boy. Here's your reward.
+46D1.0 You're good. Here's your reward.
+46D2.0 How dull.
+46D3.0 Haah, I'm so bored!
+46D4.0 I'm so bored!
+46D5.0 Thou mayest be at ease.
+46D6.0 You don't have to act tough, you know.
+46D7.0 You're trying too hard.
+46D8.0 Insolent wretch!
+46D9.0 You lecher!
+46DA.0 So you are naughty!
+46DB.0 Is this well?
+46DC.0 Will this do?
+46DD.0 Take it!
+46DE.0 Child of man, dost thou wish to walk with demons?
+46DF.0 You mean to live your life with demons?
+46E0.0 Gonna live with demons?
+46E1.0 Ho ho ho ho!
+46E2.0 Heheheheh.
+46E3.0 Tee hee hee...
+46E4.0 Those eyes of thine... A demon dwells in them!
+46E5.0 If you stare at me like that... Oh, stop.
+46E6.0 If you stare at me like that... Oh, stop.
+46E7.0 How dreadful.
+46E8.0 I'm scared...
+46E9.0 I'm scared...
+46EA.0 Thy hands are red with the blood of my {race} kin. Canst thou ever know rest?
+46EB.0 You kill demons and don't feel a thing?
+46EC.0 You kill demons and don't feel a thing?
+46ED.0 I shall become thy shikigami, but mind...
+46EE.0 Okay, I'll be your ally. But...
+46EF.0 I'll be your ally, so, hey...
+46F0.0 If I do not become thy shikigami, wilt thou destroy me?
+46F1.0 If I do not become thy shikigami, wilt thou destroy me?
+46F2.0 If I do not become thy shikigami, wilt thou destroy me?
+46F3.0 If I do not become thy shikigami, wilt thou destroy me?
+46F4.0 If I won't be your ally, you'll kill me, right?
+46F5.0 If I won't be your ally, you'll kill me, right?
+46F6.0 Think of it as a keepsake of me.
+46F7.0 At least think of this as me...
+46F8.0 At least think of this as me...
+46F9.0 Thou wouldst rob me, and then kill me!
+46FA.0 You'll take my things and then kill me, right?
+46FB.0 You'll take my things and then kill me, right?
+46FC.0 For what reason?
+46FD.0 Why?
+46FE.0 How come?
+46FF.0 Wilt thou fuse me at once?
+4700.0 Are you going to fuse me right away?
+4701.0 Are you going to fuse me right away?
+4702.0 Make it a strapping man, I pray thee.
+4703.0 Make it a wonderful partner, just my type.
+4704.0 Make it a wonderful partner, okay?
+4705.0 Let me stay by thy side...
+4706.0 Make me your ally...
+4707.0 Carry me off!
+4708.0 It has been long since I danced so much...
+4709.0 That's the most fun I've had in ages!
+470A.0 That was sooo much fun!
+470B.0 Ah, treat me more cruelly still.
+470C.0 You're so cool! Do what you want with me!
+470D.0 You're so cool! Do what you want with me!
+470E.0 Such insolence! Speak with me, not with that one!
+470F.0 Hey, don't leave me out!
+4710.0 No faaair! I want in too!
+4711.0 Let us put it behind us.
+4712.0 I forgive you.
+4713.0 I forgive you.
+4714.0 That thou didst leave me out...
+4715.0 That you left me out...
+4716.0 That you left me out...
+4717.0 My heart is heavy beyond bearing. Pray, for me...
+4718.0 My heart is heavy beyond bearing. Pray, for me...
+4719.0 My heart is heavy beyond bearing. Pray, for me...
+471A.0 My heart is heavy beyond bearing. Pray, for me...
+471B.0 My heart is heavy beyond bearing. Pray, for me...
+471C.0 My heart is heavy beyond bearing. Pray, for me...
+471D.0 My heart is heavy beyond bearing. Pray, for me...
+471E.0 I'm feeling kind of low. So, darling...
+471F.0 I'm a little bit blue. Hey...
+4720.0 Come, be not so downcast.
+4721.0 Come, be not so downcast.
+4722.0 Come, be not so downcast.
+4723.0 Come, be not so downcast.
+4724.0 Cheer up!
+4725.0 You can do it! Go, go!
+4726.0 I shall go with thee.
+4727.0 I'll be your ally!
+4728.0 I'll be your ally!
+4729.0 Oh! Art thou not {hero}?
+472A.0 Oh! Art thou not {hero}?
+472B.0 Oh! Art thou not {hero}?
+472C.0 Oh! Art thou not {hero}?
+472D.0 Eeek! I'm a fan of yours!
+472E.0 I'm a fan of yours!
+472F.0 V-very well, I shall be thine ally. So pray spare me!
+4730.0 I'll be your ally, so spare me!
+4731.0 Sniff, sniff... I'll be your ally, so spare meee!
+4732.0 Ugh... This is the end!
+4733.0 Ugh... This is the end!
+4734.0 Ugh... This is the end!
+4735.0 Ugh... This is the end!
+4736.0 Ugh... It's all or nothing!
+4737.0 That does it, I don't care anymore!
+4738.0 Pray let me go...
+4739.0 Uh-oh! Please! Let me go!
+473A.0 Please! Let me go!
+473B.0 Thou hast fallen for it!
+473C.0 Just kidding!
+473D.0 I lied!
+473E.0 Such swagger... How charming thou art.
+473F.0 Acting so tough. How cute!
+4740.0 Acting so tough. How cute!
+4741.0 I shall not be killed so easily!
+4742.0 Hmph! Like I'd let you kill me!
+4743.0 Get lost and don't come back! Nyaaah!
+4744.0 ...Thou displeasest me!
+4745.0 What a jerk!
+4746.0 I don't like you!
+4747.0 Thou, the Messiah?
+4748.0 You're the Messiah?
+4749.0 Ooh, are you the Messiah?
+474A.0 Who dost thou think thou art!
+474B.0 What is your problem! You make me so mad!
+474C.0 You make me so mad!
+474D.0 Thou art not worthy of me!
+474E.0 You're a million years too early to come on to me.
+474F.0 Like you're good enough for me!
+4750.0 Then I shall present an ally of mine to thee.
+4751.0 Then I'll tell you about some nice girls! Take your pick!
+4752.0 Then I'll tell you about some nice girls! Take your pick!
+4753.0 Thou hast my support.
+4754.0 Good luck!
+4755.0 Good luck!
+4756.0 What business hast thou with me?
+4757.0 What business hast thou with me?
+4758.0 What business hast thou with me?
+4759.0 What business hast thou with me?
+475A.0 What is it, boy?
+475A.1 What do you want with me?
+475B.0 What do you want with me?
+475C.0 A name of strange fortune!
+475D.0 What an unlucky name. That's the Messiah's name.
+475E.0 Funny name!
+475F.0 Insolence!
+4760.0 How rude!
+4761.0 Ugh, you're awful!
+4762.0 That eases my heart.
+4763.0 Thank goodness.
+4764.0 Phew...
+4765.0 Thou hast trusted me.
+4766.0 You trusted me.
+4767.0 You trusted me.
+4768.0 Caution is for the old.
+4769.0 Caution is for the old.
+476A.0 Caution is for the old.
+476B.0 Caution is for the old.
+476C.0 My, you're careful.
+476D.0 You're careful.
+476E.0 Hear my wish, I pray thee.
+476F.0 Will you listen to my wish?
+4770.0 Will you listen to my wish?
+4771.0 And how am I, beside that girl?
+4772.0 How about compared to that girl?
+4773.0 How about compared to that girl?
+4774.0 I thought as much.
+4775.0 Of course!
+4776.0 Yahooey!
+4777.0 Knave! Thou wouldst command me?
+4778.0 So you're giving me orders.
+4779.0 You're gonna force me to listen?
+477A.0 It is good to be young.
+477B.0 You two are close.
+477C.0 You two are close.
+477D.0 Be it only words...
+477E.0 Even if it's a lie...
+477F.0 Even if it's a lie...
+4780.0 Thou knowest not a maiden's heart.
+4781.0 Become a man who understands a woman's heart a little better.
+4782.0 You don't get how girls feel at all!
+4783.0 What thinkest thou of us {race} folk?
+4784.0 Tell me...
+4784.1 What do you think of demons?
+4785.0 What do you think of {race} folk?
+4786.0 You talk with a computer? That's so cool! Maybe I'll be your ally!
+4787.0 You talk with a computer? That's so cool! Maybe I'll be your ally!
+4788.0 You talk with a computer? That's so cool! Maybe I'll be your ally!
+4789.0 ?
+478A.0 ?
+478B.0 ?
+478C.0 And what of me?
+478D.0 Then what about me?
+478E.0 What about me?
+478F.0 Child of man, be cursed!
+4790.0 But you know, humans are way scarier!!
+4791.0 Humans are way scarier!!
+4792.0 That is too cruel.
+4793.0 How awful...
+4794.0 How awful...
+4795.0 There is no help for it.
+4796.0 Oh, then it can't be helped.
+4797.0 Then it can't be helped.
+4798.0 Be my lover.
+4799.0 Be my slave!
+479A.0 You want to be my pet?
+479B.0 I have received thy heart.
+479C.0 I know how you feel!
+479D.0 I know how you feel!
+479E.0 You dare pass me over? I am {race} {demon}!!
+479F.0 You dare pass me over? I am {race} {demon}!!
+47A0.0 You creepy bastard!
+47A1.0 You sinister wretch!
+47A2.0 I will heal my comrade's wounds.
+47A3.0 I will heal my comrade's wounds.
+47A4.0 If I die, you die with me!
+47A5.0 You, a mere heathen!
+47A6.0 You have no money?
+47A7.0 You have no money?
+47A8.0 Hey! You would just leave my comrade like that?
+47A9.0 Hey! You would just leave my comrade like that?
+47AA.0 Hah, you are wide open!
+47AB.0 Hah, you are wide open!
+47AC.0 What!
+47AD.0 What!
+47AE.0 I will not forgive you!
+47AF.0 I will not forgive you!
+47B0.0 You dog of the Center!
+47B1.0 In God's place, I shall judge you!
+47B2.0 Do not underestimate my power!
+47B3.0 I will show you the power of God!
+47B4.0 All right.
+47B5.0 All right.
+47B6.0 I am {demon},
+47B6.1 and have been for a long time!
+47B6.2 Pleased to meet you.
+47B7.0 I am {demon},
+47B7.1 and have been for a long time!
+47B7.2 Pleased to meet you.
+47B8.0 Farewell.
+47B9.0 I take my leave.
+47BA.0 There seems to be no room for me. Will you part with an ally?
+47BB.0 There seems to be no room for me. Will you part with an ally?
+47BC.0 There is nothing more to say.
+47BC.1 Farewell!
+47BD.0 There is nothing more to say.
+47BD.1 Farewell!
+47BE.0 I will not forget you!
+47BF.0 Let us meet again somewhere!
+47C0.0 You are inhuman.
+47C1.0 You are inhuman.
+47C2.0 Truly...
+47C3.0 Truly...
+47C4.0 You fool!
+47C5.0 You fool!
+47C6.0 That is enough!
+47C7.0 That is enough!
+47C8.0 Everyone needs a rest now and then.
+47C9.0 God is with you.
+47CA.0 Take good care of my comrade.
+47CB.0 Take good care of my comrade.
+47CC.0 I will give you this.
+47CD.0 I will give you this.
+47CE.0 Will you let me off with this?
+47CF.0 Will you let me off with this?
+47D0.0 Take this, then, you begging dog!
+47D1.0 Take this, then, you begging dog!
+47D2.0 Donate {number} Macca.
+47D3.0 Donate {number} Macca.
+47D4.0 You say you have no liking for conflict?
+47D5.0 Have you tired of killing?
+47D6.0 One more.
+47D7.0 One more.
+47D8.0 Hand over what you owe!
+47D9.0 Hand over what you owe!
+47DA.0 You want me to join you?
+47DB.0 You want me to join you?
+47DC.0 ...You. What is it you want...?
+47DD.0 ...You. What is it you want...?
+47DE.0 Just killing time?
+47DF.0 Did you only want to hear the teachings of the Messiah?
+47E0.0 Oh! Such rapture!
+47E1.0 Oh! Such rapture!
+47E2.0 Oh! Such rapture!
+47E3.0 Superb!
+47E4.0 So I should join you?
+47E5.0 So I should join you?
+47E6.0 I am grateful!
+47E7.0 I am grateful!
+47E8.0 My comrade seems unwell...
+47E9.0 My comrade seems unwell...
+47EA.0 I refuse!
+47EB.0 I refuse!
+47EC.0 U-uwaaah!
+47ED.0 U-uwaaah!
+47EE.0 Farewell.
+47EF.0 Farewell.
+47F0.0 Sorry, sorry.
+47F1.0 Sorry, sorry.
+47F2.0 Whaaat? You have none?!
+47F3.0 Whaaat? You have none?!
+47F4.0 Whaaat? You have none?!
+47F5.0 Whaaat? You have none?!
+47F6.0 Humans do not ask for MAG.
+47F7.0 Humans do not ask for MAG.
+47F8.0 Then...
+47F9.0 Then...
+47FA.0 Let us settle for... a gem!
+47FB.0 Let us settle for... a gem!
+47FC.0 Still not enough.
+47FD.0 Still not enough.
+47FE.0 You still lack faith!
+47FF.0 You still lack faith!
+4800.0 How about... a Magic Stone?
+4801.0 How about... a Magic Stone?
+4802.0 Surely you would not kill a human?
+4803.0 Surely you would not kill a human?
+4804.0 A pity.
+4805.0 A pity.
+4806.0 But you show promise. I will let you go.
+4807.0 But you show promise. I will let you go.
+4808.0 Do not make me laugh!
+4809.0 Do not make me laugh!
+480A.0 I will have your life!
+480B.0 I will have your life!
+480C.0 I like you!
+480D.0 I like you!
+480E.0 Hahaha!
+480F.0 Hahaha!
+4810.0 Enough of your lip!
+4811.0 How impudent!!
+4812.0 Come a little closer.
+4813.0 Come a little closer.
+4814.0 It is no use lying!
+4815.0 It is no use lying!
+4816.0 You talk sense.
+4817.0 You are rather endearing.
+4818.0 First, it is only polite to put down the gun.
+4819.0 First, it is only polite to put down the gun.
+481A.0 I have seen that face somewhere. Your name?
+481B.0 I have seen that face somewhere. Your name?
+481C.0 You tell me to betray my allies!
+481D.0 You tell me to betray my allies!
+481E.0 But I cannot trust you.
+481F.0 But I cannot trust you.
+4820.0 You are an honest one.
+4821.0 You are an honest one.
+4822.0 Then, as proof that you join the faith, I will take some Macca...
+4823.0 Then, as proof that you join the faith, I will take some Macca...
+4824.0 I know nothing of it...
+4825.0 I know nothing of it...
+4826.0 I see, so you are {hero}.
+4827.0 I see, so you are {hero}.
+4828.0 Please.
+4829.0 Please.
+482A.0 It is no use.
+482A.1 I cannot go with you after all. Forgive me, but there is no other way.
+482B.0 It is no use.
+482B.1 I cannot go with you after all. Forgive me, but there is no other way.
+482C.0 M-my ally!!
+482D.0 M-my ally!!
+482E.0 And also...
+482F.0 And also...
+4830.0 More...
+4831.0 More...
+4832.0 I am sorry, but...
+4833.0 I am sorry, but...
+4834.0 Then...
+4835.0 Then...
+4836.0 In return...
+4837.0 In return...
+4838.0 And this time...
+4839.0 And this time...
+483A.0 It is only to give rule of the surface back to the old gods.
+483B.0 Follow us, and God's salvation shall surely be yours.
+483C.0 I thank you for your cooperation.
+483D.0 I thank you for your cooperation.
+483E.0 You! Are you not a Messian?!
+483F.0 You! You would not be a Gaian, would you?
+4840.0 You think so too, do you not?
+4841.0 You think so too, do you not?
+4842.0 Have you no heart for Gaia?
+4843.0 And you call yourself a Messian!
+4844.0 Do you accept that we are all children of Gaia?
+4845.0 Knock on the door of our Messian Church.
+4846.0 Get out of my sight!
+4847.0 Get out of my sight!
+4848.0 You have nerve...
+4849.0 You have nerve...
+484A.0 Deplorable...
+484B.0 Deplorable...
+484C.0 I have no use for fools...
+484D.0 I have no use for fools...
+484E.0 It is not too late! Repent!
+484F.0 It is not too late! Repent!
+4850.0 Is there nothing amusing? I know!
+4850.1 Have that woman do something!
+4851.0 Is there nothing amusing? I know!
+4851.1 Have that woman do something!
+4852.0 Is there nothing amusing? I know!
+4852.1 Have that woman do something!
+4853.0 Is there nothing amusing? I know!
+4853.1 Have that woman do something!
+4854.0 Listen well!
+4855.0 Listen well!
+4856.0 Hmph, coward...
+4857.0 Hmph, coward...
+4858.0 You show promise!
+4858.1 What is your name?
+4859.0 You show promise!
+4859.1 What is your name?
+485A.0 I see. A good name...
+485B.0 I see. A good name...
+485C.0 I can expect much of you.
+485D.0 I can expect much of you.
+485E.0 You are quite something.
+485F.0 You are quite something.
+4860.0 Do you want to cling to the teachings of Gaia?
+4861.0 Do you want to cling to the teachings of Gaia?
+4862.0 Do you want to cling to the teachings of Gaia?
+4863.0 So you think better of the Messiah's teachings now?
+4864.0 I have heard that name before.
+4864.1 Could you be that demon hunter...
+4865.0 I have heard that name before.
+4865.1 Could you be that demon hunter...
+4866.0 I have heard that name before.
+4866.1 Could you be that demon hunter...
+4867.0 I have heard that name before.
+4867.1 Could you be that demon hunter...
+4868.0 You say that with a straight face. I am impressed.
+4869.0 I fear what you may become.
+486A.0 The cross you bear is the Asura's bloody path of kin-slaying... Go. Walk your fated road.
+486B.0 The cross you bear is the Asura's bloody path of kin-slaying... Go. Walk your fated road.
+486C.0 What would you know?
+486D.0 What would you know?
+486E.0 What would you know?
+486F.0 Hmph. You talk as if you understood...
+4870.0 Whew, you make my skin crawl.
+4871.0 Hmph, hypocrite!
+4872.0 You do not even know you are being made to dance...
+4873.0 You do not even know you are being made to dance...
+4874.0 All within the preordained harmony? Wonderful. Then we too shall spare no aid.
+4875.0 All within the preordained harmony? Wonderful. Then we too shall spare no aid.
+4876.0 All within the preordained harmony? Wonderful. Then we too shall spare no aid.
+4877.0 All within the preordained harmony? Wonderful. Then we too shall spare no aid.
+4878.0 Do your best, for the people's sake.
+4879.0 Do your best, for the people's sake.
+487A.0 Do not speak to me for no reason!
+487B.0 Do not speak to me for no reason!
+487C.0 You dare ignore me!
+487D.0 You dare ignore me!
+487E.0 If that is how it is, I will change my mind as well.
+487F.0 If that is how it is, I will change my mind as well.
+4880.0 Care to play a little game?
+4881.0 Let me test your power.
+4882.0 It is quite simple. Shatter this stone with your mind.
+4883.0 Shatter this stone with your mind.
+4884.0 Not bad at all. Very well.
+4885.0 Not bad at all. Very well.
+4886.0 You had better come back another day.
+4887.0 You had better come back another day.
+4888.0 I see, I see. So you throw my kindness away...
+4889.0 To throw my kindness away...
+488A.0 By the way, do you have any liquor?
+488B.0 By the way, do you have any liquor?
+488C.0 Is there no more liquor?
+488D.0 Is there no more liquor?
+488E.0 Is there no more liquor?
+488F.0 Is there no more liquor?
+4890.0 That was good liquor. Ahh, I feel wonderful!
+4891.0 That was good liquor. Ahh, I feel wonderful!
+4892.0 What, you have none on you!
+4893.0 What, you have none on you!
+4894.0 What, you have none on you!
+4895.0 What, you have none on you!
+4896.0 I have had enough. I take my leave.
+4897.0 I take my leave.
+4898.0 I was a fool to count on you!
+4899.0 I was a fool to count on you!
+489A.0 How dull...
+489B.0 How dull...
+489C.0 Ugh!... Phew...
+489C.1 Heheh! Please let me join you!
+489D.0 Ugh!... Phew...
+489D.1 Heheh! Please let me join you!
+489E.0 So you do not trust me? Then why should I trust you?
+489F.0 So you do not trust me? Then why should I trust you?
+48A0.0 You know it, and yet you put up with it?
+48A1.0 You know it, and yet you put up with it?
+48A2.0 It is only that you do not understand.
+48A3.0 It is only that you do not understand.
+48A4.0 That girl is from the Center, I see.
+48A5.0 That woman there may not realize it herself, but...
+48A6.0 Soon Lord Satan will save us.
+48A7.0 Heheheh! The time will come when you understand.
+48A8.0 Suppose I join forces with you.
+48A8.1 What do I stand to gain?
+48A9.0 Suppose I join forces with you.
+48A9.1 What do I stand to gain?
+48AA.0 Then show me proof of it.
+48AB.0 Then show me proof of it.
+48AC.0 This is betrayal... But with you behind me, it may not be impossible...
+48AD.0 This is betrayal... But with you behind me, it may not be impossible...
+48AE.0 This is betrayal... But with you behind me, it may not be impossible...
+48AF.0 This is betrayal... But with you behind me, it may not be impossible...
+48B0.0 Ridiculous.
+48B1.0 Ridiculous.
+48B2.0 If that could make us free, it would be easy.
+48B3.0 You say that leads to peace?!
+48B4.0 Joining you would only make me many enemies.
+48B5.0 Joining you would only make me many enemies.
+48B6.0 Do not take our power lightly.
+48B7.0 You know what happens if you defy me?
+48B8.0 Let us... make a deal here.
+48B9.0 Let us... make a deal here.
+48BA.0 With you, I might regain what I have lost. Well? Will you not let me join you?
+48BB.0 Well? Will you not let me join you?
+48BC.0 I will teach you well, on your own body.
+48BD.0 I will teach you well, on your own body.
+48BE.0 It cannot be helped.
+48BF.0 It cannot be helped.
+48C0.0 I am a {race}! You will regret insulting me!
+48C1.0 I am a {race}! You will regret insulting me!
+48C2.0 I see. A pity...
+48C3.0 I see. A pity...
+48C4.0 I see. A pity...
+48C5.0 I see. A pity...
+48C6.0 I see. A pity...
+48C7.0 I see. A pity...
+48C8.0 I see. A pity...
+48C9.0 I see. A pity...
+48CA.0 I see. A pity...
+48CB.0 I see. A pity...
+48CC.0 Hm...
+48CD.0 Hm...
+48CE.0 The earth itself will surely watch over you.
+48CF.0 The earth itself will surely watch over you.
+48D0.0 The earth itself will surely watch over you.
+48D1.0 You will surely have God's protection.
+48D2.0 You will give alms?
+48D3.0 So you will donate?
+48D4.0 Wait!
+48D4.1 There is still something I must do!
+48D5.0 I beg you!
+48D5.1 I... I do not want to die yet!!
+48D6.0 Sewer rats do not even deserve to live...
+48D7.0 Sewer rats do not even deserve to live...
+48D8.0 Sewer rats do not even deserve to live...
+48D9.0 Sewer rats do not even deserve to live...
+48DA.0 If you desire our power, then change yourself...
+48DB.0 If you desire our power, then change yourself...
+48DC.0 Then that thread of fate... I will sever it here and now!
+48DD.0 Then that thread of fate... I will sever it here and now!
+48DE.0 You... You insist on fighting to the end!
+48DF.0 You... You insist on fighting to the end!
+48E2.0 Do you want something with me?
+48E3.0 Do you want something with me?
+48E4.0 I have no business with you!
+48E5.0 I have no business with you!
+48E6.0 Make it short...
+48E7.0 Make it short...
+48E8.0 What, is that meant to be a joke?
+48E9.0 What, is that meant to be a joke?
+48EA.0 You heathen!
+48EB.0 You heathen!
+48EC.0 Why do you fight?
+48EC.1 I need no one to tell me that!
+48ED.0 Why do you fight?
+48ED.1 I need no one to tell me that!
+48EE.0 I need no one to tell me that!
+48EF.0 I need no one to tell me that!
+48F0.0 Since you are here, stay and talk a little longer.
+48F1.0 Since you are here, stay and talk a little longer.
+48F2.0 You die doo, and be our ally!
+48F3.0 You be our ally too!
+48F4.0 Yaahahahaaa!
+48F5.0 Kyaahahahaha!
+48F6.0 Id's bedder do have many allies...
+48F7.0 It's nicer when it's lively, isn't it?
+48F8.0 You're miiine...
+48F9.0 Go! Go!
+48FA.0 Gum on...
+48FB.0 Come on, what are you doing?
+48FC.0 Den I'll gum over do you...
+48FD.0 Don't dawdle.
+48FE.0 I zuppose zo...
+48FF.0 Nooo!
+4900.0 But...
+4901.0 But...
+4902.0 You wand a body dad gan never die?
+4903.0 Don't you want me?
+4904.0 Den gum over here...
+4905.0 Then come on over here.
+4906.0 Dis'll hurd a liddle!
+4907.0 Mmm, I can't hold back!
+4908.0 Don'd zay dad!
+4909.0 Oh, you're so cold!
+490A.0 Id hurds... Do you know dis pain...
+490B.0 Don't I look ugly?
+490C.0 Ad leasd gimme {number} MAG...
+490D.0 Then you'll give me {number} MAG, right?
+490E.0 Danks...
+490F.0 I'm so happy.
+4910.0 It hurts!
+4911.0 It hurts!
+4912.0 I'll make you know id doo...
+4913.0 You'll end up like this too!
+4914.0 Den led me resd in peace!
+4915.0 Then kill me while I'm still pretty!
+4916.0 Led's dance dogedher... De dance of death...
+4917.0 Hey, won't you dance like in the old days?
+4918.0 Dance! Dance!
+4919.0 Go, go, go!
+491A.0 I'll give you dis... Dad's enough now...
+491B.0 Thank you for the memories.
+491C.0 You're no fun ad all...
+491D.0 You're no fun!
+491E.0 I wanna ead you...
+491F.0 I love you enough to eat you up.
+4920.0 I won'd led you!
+4921.0 Stop it!
+4922.0 Led me do id!
+4923.0 Do it, do it!
+4924.0 Mmgh, mmgh... Id was good... when I was alive...
+4925.0 Ah... At that place... Just once more, with that someone...
+4926.0 I wanna ead living flesh!
+4927.0 I want to eat your flesh!
+4928.0 Guhh... Whad was I... doing... I'm zorry... Ad leasd dake dis with you...
+4929.0 Oh, no... I can't do it... Take this... and just leave me alone.
+492A.0 Dangerous element! Commencing immediate removal!
+492B.0 Please present your ID card.
+492C.0 Thought education is required. Go to the Messian Church.
+492D.0 Warning! Warning!
+492E.0 ...Emergency Order 22 to the Messiah: capture the traitor and bring them to the Center at once.
+492F.0 End of order.
+4930.0 It is dangerous.
+4931.0 Please return to your home.
+4932.0 ...Danger...
+4933.0 Uhgoooh...
+4934.0 Curse you...
+4935.0 So hooot...
+4936.0 Starving...
+4937.0 Join uuus...
+4938.0 Give me your life.
+4939.0 Give me your life.
+493A.0 Feed me!
+493B.0 Blegh...
+493C.0 Yahaa... Yahaaa...
+493D.0 So hot...
+493E.0 Gah!
+493F.0 Put me out of my misery!
+4940.0 Let me die!
+4941.0 Let me die!
+4942.0 Let me eat!
+4943.0 So cooold...
+4944.0 So cooold...
+4945.0 Do you know this pain!
+4946.0 Do you know this pain!
+4947.0 Come over heeere...
+4948.0 Come over heeere...
+4949.0 Come here!
+494A.0 Come here!
+494B.0 Ah, it shines!
+494C.0 Ah, it shines!
+494D.0 Ah, it shines!
+494E.0 So warm...
+494F.0 Got you!
+4950.0 Got you!
+4951.0 Got you!
+4952.0 Meat!
+4953.0 Exterminate!
+4954.0 Krrk... krrk...
+4955.0 Clang! Clang!
+4956.0 BOW! WOW!
+4957.0 Sh-sh-shlurp...
+4958.0 I am the real you! Vanish, here and now!
+4959.0 Hee, hee!
+495A.0 Rustle... rustle...
+495B.0 GRAAAOOOH!
+495C.0 It is calling.
+495D.0 It is calling.
+495E.0 It is calling.
+495F.0 GRRRR...
+4960.0 ??|Is it beckoning?
+4961.0 ??|Is it beckoning?
+4962.0 ??|Is it beckoning?
+4963.0 ??|Is it beckoning?
+4964.0 It seems to be inviting you.
+4965.0 ??|It left something behind.
+4966.0 ??|It left something behind.
+4967.0 ??|It left something behind.
+4968.0 ??|It left something behind.
+4969.0 ??|It left something behind.
+496A.0 ??|It left something behind.
+496B.0 ??|It left something behind.
+496C.0 ??|It left something behind.
+496D.0 ??|It left something behind.
+496E.0 RATATATA!
+496F.0 RATATATA!
+4970.0 RATATATA!
+4971.0 Dash!
+4972.0 Slurp!
+4973.0 Got you!
+4974.0 Got you!
+4975.0 Slither, slither.
+4976.0 BWOOOOH!
+4977.0 Rattle, rattle.
+4978.0 Rattle, rattle.
+4979.0 Rattle, rattle.
+497A.0 Whirrr...
+497B.0 Zwoooh...
+497C.0 The real you vanishes here!
+497D.0 Uheehee!
+497E.0 Rustle... rustle...
+497F.0 Awoooo!

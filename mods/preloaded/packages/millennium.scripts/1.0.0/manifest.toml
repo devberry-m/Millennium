@@ -1,0 +1,38 @@
+format_version = 1
+id = "millennium.scripts"
+version = "1.0.0"
+name = "Other English scripts"
+author = "Millennium"
+description = "Reads the English of other translations from files you have. Choose them, then pick the script in the game's settings. Nothing is copied or changed."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "millennium-jpn"
+rom_sha256 = "fc874a5bc9d31669700cdd1cebe7593bff23cfb0272362265903c159f2aa61fa"
+
+[[feature]]
+id = "scripts"
+name = "English scripts"
+description = "Aeon Genesis's translation of 2004, and A Friendly Irin's improvements to it. Select the files you have, then pick the script in the game: Esc, Language, Language."
+group = "Localization"
+default_enabled = true
+
+[[resource]]
+feature = "scripts"
+id = "aeon-genesis"
+label = "Aeon Genesis patch 1.00"
+format = "file"
+file_patterns = "*.ips,*.zip,*"
+file_description = "IPS patch or the zip it came in"
+required = false
+
+[[resource]]
+feature = "scripts"
+id = "a-friendly-irin"
+label = "A Friendly Irin's improvements 1.09"
+format = "file"
+file_patterns = "*.ips,*.zip,*"
+file_description = "IPS patch"
+required = false

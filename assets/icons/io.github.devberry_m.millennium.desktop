@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Millennium
+Comment=Native static-recompilation port of a 1994 RPG
+Exec=millennium
+Icon=millennium
+Categories=Game;RolePlaying;
+Terminal=false

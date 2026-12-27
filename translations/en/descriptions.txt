@@ -1,0 +1,534 @@
+# What items and skills do in this version of the game, one plain sentence each.
+# Keys are those of names.txt. A line with fixed. before its key takes the place of the other one while Bugfixes is on. Cost, target, power, price and wearer are shown beside these lines: leave them out.
+
+# Spells of attack.
+skill.00 Deals light damage.
+skill.01 Deals heavy damage.
+skill.02 Deals light damage to each of them.
+skill.03 Deals solid damage to each of them.
+skill.04 Light damage that freezes: a frozen target cannot act or dodge.
+skill.05 Solid damage that freezes: a frozen target cannot act or dodge.
+skill.06 Light damage that freezes everyone it hits.
+skill.07 Solid damage that freezes everyone it hits.
+skill.08 Light damage that shocks: the target loses its next turn.
+skill.09 Heavy damage that shocks: the target loses its next turn.
+skill.0A Light damage; everyone it hits loses a turn.
+skill.0B Solid damage; everyone it hits loses a turn.
+skill.0C Deals light damage at little cost.
+skill.0D Deals heavy damage at little cost.
+skill.0E Deals light damage to each of them at little cost.
+skill.0F Deals solid damage to each of them at little cost.
+skill.10 Solid damage, and everyone it hits panics.
+skill.11 Very heavy damage that almost nothing resists.
+skill.12 The heaviest damage there is, and almost nothing resists it.
+skill.13 Puts enemies to sleep: they cannot act or dodge.
+skill.14 Binds enemies: they cannot act or dodge.
+skill.15 Makes enemies panic: they may lose a turn or strike their own side.
+skill.16 Makes enemies happy: they lose every other turn.
+skill.17 Charms an enemy, which then attacks its own side.
+skill.18 Seals magic: the target can cast no spells.
+skill.19 May curse two enemies to death outright.
+skill.1A May curse several enemies to death outright.
+skill.1B May fell two enemies outright with holy power.
+skill.1C May fell all enemies outright with holy power.
+
+# Spells of support.
+skill.1D Lowers enemy attack by a step, down to four.
+skill.1E Lowers enemy defense by a step, down to four.
+skill.1F Should lower enemy accuracy, but makes enemies hit more often instead.
+fixed.skill.1F Lowers enemy accuracy by a step, down to four.
+skill.20 Drives enemies away from the battle, except great demons.
+skill.21 Should erase raised stats on enemies, but erases lowered ones instead.
+fixed.skill.21 Erases all raised stats on the enemy side.
+skill.22 Should restore lowered stats, but scrambles the party's stats instead.
+fixed.skill.22 Restores all stats that were lowered on the caster's side.
+skill.23 Blocks enemy spells and special attacks until the end of the round.
+skill.24 Raises allies' physical attack for the battle, up to seven times.
+skill.25 Raises allies' defense for the battle, up to seven times.
+skill.26 Should raise allies' accuracy, but makes them miss more often instead.
+fixed.skill.26 Raises allies' accuracy for the battle, up to seven times.
+skill.27 Raises allies' magic power and magic defense, up to seven times.
+skill.28 Protects the party once in this battle against level-draining attacks.
+skill.29 Reflects enemy spells, even Almighty ones, until the end of the round.
+skill.2A Reflects physical and demon blow attacks until the end of the round.
+skill.2B Restores a little HP to one ally.
+skill.2C Restores a good deal of HP to one ally.
+skill.2D Restores all HP to one ally.
+skill.2E Restores a little HP to the whole party.
+skill.2F Restores a good deal of HP to the whole party.
+skill.30 Restores all HP to the whole party.
+skill.31 Cures one ally of sleep, bind, freeze, shock, seal, panic and happy.
+skill.32 Cures the party of sleep, bind, freeze, shock, seal, panic and happy.
+skill.33 Cures one ally of poison.
+skill.34 Cures one ally of paralysis.
+skill.35 Turns one petrified ally from stone back to flesh.
+skill.36 Revives one fallen ally with a quarter of max HP; rarely fails.
+skill.37 Revives one fallen ally with all HP; very rarely loses a demon ally.
+skill.38 The caster falls, and all other living allies regain full HP.
+skill.39 Shows the map within 3 squares until the new moon. Fails at new moon.
+skill.3A Leaves the dungeon for its entrance. Fails in a few places.
+skill.3B Returns to the last Terminal where you saved. Fails in a few places.
+skill.3C Escapes for certain, except where no escape is allowed.
+skill.3D Keeps weaker demon encounters away until the next new moon.
+skill.3E Summons one ally from the COMP at no Macca cost.
+skill.3F Calls a dead demon from the COMP to fight as undead for this battle.
+
+# What only demons do.
+skill.40 May paralyze.
+skill.41 May turn the target to stone.
+skill.42 May curse the target to death outright.
+skill.43 May turn the target into a quick, frail fly.
+skill.44 May charm all enemies into attacking their own side.
+skill.45 May make all enemies happy: they lose every other turn.
+skill.46 May make all enemies happy: they lose every other turn.
+skill.47 May put all enemies to sleep.
+skill.48 May make all enemies panic.
+skill.49 May bind all enemies so they cannot act or dodge.
+skill.4A May turn the target into a bat that drains allies' HP while walking.
+skill.4B Breathes heavy fire on up to three enemies.
+skill.4C Solid ice breath that freezes everyone it hits.
+skill.4D Foul breath that damages and may poison.
+skill.4E Solid lightning; everyone it hits loses a turn.
+skill.4F Heavy ice that freezes everyone it hits.
+skill.50 Envelops all enemies in mist that may poison them.
+skill.51 Dazzles all enemies with a strong chance to charm them.
+skill.52 Beguiles all enemies with a very strong chance to charm them.
+skill.53 May seal the magic of all enemies.
+skill.54 Paralyzes; if the heroine is already paralyzed, drains one level.
+skill.55 Paralyzes; if a human target is already paralyzed, drains one level.
+skill.56 Halves the other side's chance to hit for this round.
+skill.57 Should raise the user's attack and accuracy, but fails to mark either.
+fixed.skill.57 Raises the user's own attack and accuracy by a step.
+skill.58 Should raise the user's defense and magic, but fails to mark either.
+fixed.skill.58 Raises the user's own defense and magic power by a step.
+skill.59 Stops one fire attack; when cast by enemies, reflects spells instead.
+fixed.skill.59 Nullifies the next fire attack against the caster's side.
+skill.5A Stops one ice attack; when cast by enemies, reflects blows instead.
+fixed.skill.5A Nullifies the next ice attack against the caster's side.
+skill.5B May panic all enemies, or rarely backfire and panic the user.
+skill.5C Cuts the HP of non-Neutral foes whose alignment differs from the user.
+skill.5D Drains HP from the target to heal the user. Fails at full HP.
+skill.5E Paralyzes; if the hero is already paralyzed, drains one level.
+skill.5F Usually advances the moon by a quarter phase.
+skill.60 Turns enemy demons into copies of their leader; very rarely kills the user.
+skill.61 Halves front-row demons' HP and quarters back-row demons'; spares humans.
+skill.62 May paralyze allies below 10 Wisdom and bind those below 20.
+skill.63 May bind whichever party member has the lowest Strength.
+skill.64 May paralyze whichever party member has the lowest Speed.
+skill.65 May petrify whichever party member has the lowest Luck.
+skill.66 Meant to slay the ally with the least Magic, but always targets the hero.
+fixed.skill.66 May slay whichever party member has the lowest Magic.
+skill.67 May slay whichever party member has the lowest Wisdom.
+skill.68 A light bite.
+skill.69 A light bite that may poison.
+skill.6A A solid bite that may paralyze.
+skill.6B A solid bite that may turn the target to stone.
+skill.6C A light bite that may charm.
+skill.6D Claws two enemies.
+skill.6E Claws two enemies and may poison them.
+skill.6F Claws two enemies and may paralyze them.
+skill.70 A light sting that may poison.
+skill.71 Stings two or three enemies and may paralyze them.
+skill.72 Coils around the target and may bind.
+skill.73 A sharp thrust that may seal magic.
+skill.74 Scans two enemies with a solid strike that may paralyze.
+skill.75 A solid strike that may paralyze.
+skill.76 Lashes all enemies and may seal their magic.
+skill.77 Slashes all enemies and may freeze them. There is no wind in it.
+skill.78 Slashes all enemies and may shock them. There is no lightning in it.
+skill.79 Spits corrosive fluid for light damage that may poison.
+skill.7A Faint damage that may charm all enemies.
+skill.7B Buffets all enemies for light damage.
+skill.7C Peppers several enemies with needles.
+skill.7D A heavy charge at one enemy.
+skill.7E Tramples all enemies.
+skill.7F Crushes one enemy hard.
+skill.80 Sweeps all enemies for light damage.
+skill.81 Strikes all enemies at modest cost.
+skill.82 A light punch.
+skill.83 A sharper blow than a punch.
+skill.84 Pummels up to three enemies.
+skill.85 Strikes all enemies with martial force.
+skill.86 A light kick.
+skill.87 A solid spinning kick.
+skill.88 Leaps to kick up to three enemies.
+skill.89 Fires one aimed shot.
+skill.8A Sprays two to four enemies with gunfire.
+skill.8B Rakes all enemies with gunfire.
+skill.8C Cleaves one enemy with devastating sword force.
+skill.8D Slashes up to three enemies with heavy sword force.
+skill.8E Spins to slash two or three enemies.
+skill.8F Strikes one enemy with devastating force.
+skill.90 Kicks two enemies with devastating force. There is no thunder in it.
+skill.91 Slashes two or three enemies hard. There is no fire in it.
+skill.92 Cleaves one or two enemies with devastating sword force.
+skill.93 Rends one enemy with devastating sword force.
+skill.94 Devours half of the party's carried Magnetite.
+skill.95 Meant to shield comrades, but has no effect in this version.
+skill.96 Devours a comrade of the same kind for its HP and MP; rarely kills the user.
+skill.97 The user explodes and dies to force an escape from a normal battle.
+skill.98 Bites into one enemy to drain HP for the user. Fails at full HP.
+skill.99 Hurls one enemy clean out of the battle, except great demons.
+skill.9A Recovers a little HP, or once in sixteen times falls asleep instead.
+skill.9B Almighty damage to all enemies that also drains half as much MP.
+skill.9C Almighty wave from fastest target to slowest, halving after each hit.
+skill.9D Stands on guard for the round, though it takes no less damage.
+skill.9E Runs away from the battle.
+skill.9F Calls another demon of the same kind one time in eight.
+
+# Melee weapons. Many are named for a power that this version never uses.
+item.00 A simple combat knife.
+item.01 A spiked rod, a little stronger than a knife.
+item.02 Lashes one enemy up to three times.
+item.03 A plain war hammer for an early fight.
+item.04 A light dagger that always strikes twice.
+item.05 A quick twin-hit blade.
+item.06 Lashes one enemy three to five times, though there is no poison in it.
+item.07 A three-pronged spear that anyone can wield for two thrusts.
+item.08 A heavy axe with one rough swing.
+item.09 A short Bizen blade with one clean thrust.
+item.0A Whirling weights that strike one enemy up to three times.
+item.0B A ritual dagger with a sure edge.
+item.0C A sure polearm that always strikes twice. There is no fire in it.
+item.0D A sharp saber built for one hard cut.
+item.0E A thrown needle with a sure single strike.
+item.0F A wooden practice sword that hits surely up to three times.
+item.10 A solid iron mace for one heavy blow.
+item.11 A broad axe that also toughens its wielder. There is no wind in it.
+item.12 Tears into an enemy up to three times, if its wild swing connects.
+item.13 A spiraling lance that strikes twice and may put the target to sleep.
+item.14 A Law short sword whose gleam may charm the target.
+item.15 Lashes one enemy again and again. There is no fire in it.
+item.16 A jet-boosted hammer built for one crushing blow.
+item.17 Strikes three to five times, but it curses and cannot be taken off.
+item.18 Lashes three to six times and may shock, though its damage is physical.
+item.19 A long-hilted blade that strikes twice with practiced precision.
+item.1A A heavy axe that lends vigor and a little luck.
+item.1B Strikes twice and may leave the target dazed with happiness.
+item.1C A Law blade that strikes two to four times. There is no electricity in it.
+item.1D A twin-hit flail that bolsters stamina. There is no water in it.
+item.1E A festival standard that strikes up to three times and may cause panic.
+item.1F A single-pronged ritual vajra that sharpens wisdom and magic.
+item.20 A swift Law blade that strikes three to six times with high accuracy.
+item.21 Showers one enemy with up to seven binding needles.
+item.22 A balanced Neutral lance that always thrusts twice.
+item.23 A three-pronged Chaos vajra whose strike may shock the target.
+item.24 A sun-blessed Law short sword whose cut may charm the target.
+item.25 A sturdy blade that strikes once or twice.
+item.26 Hits hard, but it curses its wielder and cannot be taken off.
+item.27 The ferryman's staff, striking twice and lending magic and luck.
+item.28 The reaper's scythe, reaping one enemy up to three times.
+item.29 One erratic, cursed blow. It cannot be taken off.
+item.2A Lashes one enemy up to seven times and may paralyze.
+item.2B Fragarach, the answering sword, which always strikes twice.
+item.2C A fierce Chaos blade for women that bolsters body and mind.
+item.2D Thrusts twice with heavy force. Despite its name, it does not burn.
+item.2E Hermes's winged staff, delivering one blow and sharpening wisdom.
+item.2F Sweeps all enemies at once with a freezing gust.
+item.30 The holy lance, striking one enemy two to four times with great precision.
+item.31 Strikes one enemy four to six times and may seal its magic.
+item.32 A holy staff that strikes once, or now and then twice.
+item.33 Sweeps all enemies at once, but it curses and cannot be taken off.
+item.34 A swift Law blade for women that strikes two or three times.
+item.35 A blazing Law blade for men that strikes five to seven times.
+item.36 A commander's war fan that strikes two to four times and brings luck.
+item.37 A crescent blade that strikes twice and may poison.
+item.38 A Neutral serpent blade built for one strong cut.
+item.39 A crescent halberd that strikes two or three times and may poison.
+item.3A A dark Chaos blade that strikes one enemy three to five times.
+item.3B Lugh's spear, thrusting twice with heavy physical force.
+item.3C Cu Chulainn's barbed spear, sweeping all enemies in one throw.
+item.3D The fetter that bound Fenrir; sweeps all enemies and may bind them.
+item.3E A crushing club of great force that may turn the target to stone, if it hits.
+item.3F Thrusts up to seven times with high accuracy.
+item.40 A plain tempered blade used to begin sword fusion at the Cathedral.
+item.41 The first fused katana, carrying a poisoned edge.
+item.42 A fused katana that strikes twice and may paralyze. No wind is in it.
+item.43 A fused katana that strikes three to six times and may shock.
+item.44 A masterwork Chaos katana that strikes two to four times and may panic.
+item.45 A masterwork Law katana that strikes up to three times and may seal magic.
+item.46 A precise Law katana that strikes twice and may charm.
+item.47 A demon-warding Chaos katana that strikes twice and may petrify.
+item.48 A cursed demon blade of up to seven freezing cuts; wild and hard to land.
+item.49 A peerless Neutral katana that strikes twice and may put foes to sleep.
+item.4A A radiant Law blade that lashes up to seven times and may cause happiness.
+item.4B A Chaos dragon blade of one or two binding cuts.
+item.4C A sacred Neutral sword that strikes one enemy three to six times.
+item.4D The cloud-gathering sword of myth, striking up to three times with sure aim.
+item.4E The jeweled spear of creation; strikes once or twice with sure aim.
+item.4F The ultimate fused fire-god blade; strikes two to four times and may petrify.
+item.50 Staff of the Fiend Old Man of Time, delivering one mighty blow.
+item.51 Staff of the Fiend Hell's Angel, delivering one mighty blow.
+item.52 Alice's Fiend staff, striking up to three times with a happy daze.
+item.53 Matador's Fiend staff, striking two to four times and causing panic.
+item.54 Ghost Q's ultimate Fiend staff, striking up to seven sealing blows.
+item.55 Supreme Law sword, striking up to three times with slumber on its edge.
+item.56 Lord Masakado's reforged Neutral katana, freezing foes in up to three cuts.
+item.57 Fudo's supreme Chaos sword, striking three to five times to paralyze.
+
+# Guns. They need bullets.
+item.58 A standard sidearm firing one shot at one enemy.
+item.59 A heavy handgun packing more punch, though with rougher aim.
+item.5A A reliable pistol with a surer shot than the Desert Eagle.
+item.5B A burst pistol that sprays two to four enemies.
+item.5C A heavy single-shot gun for men.
+item.5D Fires one rocket-propelled round with solid force.
+item.5E An assault rifle that sprays two to four enemies.
+item.5F An automatic rifle that rakes five to seven targets.
+item.60 A squad machine gun that sprays four to six enemies.
+item.61 A combat shotgun that blasts the whole enemy group.
+item.62 A lightning-named cannon that shells three to six foes with plain shot.
+item.63 A grim revolver whose volley sweeps all enemies.
+item.64 An anti-materiel rifle of immense power, for one shot at one enemy.
+item.65 A gilded firearm whose shots sweep all enemies.
+item.66 A rotary cannon that hoses down five to seven targets.
+item.67 A heavy blaster that sweeps all enemies at once.
+item.68 An antique matchlock of unmatched power.
+item.69 An electromagnetic rifle firing rapid bursts at five to seven targets.
+item.6A A high-precision Law rifle that hits three to five enemies.
+item.6B A Neutral heavy blaster that hits two or three enemies hard.
+item.6C A cut-down Chaos lever gun that hits three to five enemies.
+item.6D A supreme Law firearm that sweeps all enemies. It deals Gun damage.
+item.6E A supreme Chaos firearm that sweeps all enemies in one volley.
+item.6F A divine weapon of myth that sweeps all enemies, usable by any alignment.
+
+# Bullets. They never run out.
+item.70 Plain lead rounds.
+item.71 Needle rounds that may poison the target.
+item.72 Buckshot shells, stronger than plain rounds.
+item.73 Beguiling shot that may charm the target.
+item.74 Tranquilizing rounds that may put the target to sleep.
+item.75 Mid-grade rounds; despite the name, they carry no curse.
+item.76 Hard-hitting rounds with no special effect.
+item.77 Solid rounds; despite the name, they carry no holy element.
+item.78 Law-blessed rounds that may seal the target's magic.
+item.79 Dense heavy rounds with no added effect.
+item.7A Chaos rounds that may turn the target to stone.
+item.7B High-voltage rounds that may shock the target for a turn.
+item.7C Powerful rounds for those of Law, with no added effect.
+item.7D Powerful rounds for those of Chaos, with no added effect.
+item.7E Blighted rounds that may turn the target into a fly.
+item.7F The strongest bullets there are, usable by anyone.
+
+# Armor. The original looks up what armor resists in the wrong place, so that what a piece is meant to do seldom happens.
+# The Status page shows what does. Of the four pieces worn, only the best guard against each kind of attack counts. What
+# sends an attack back or heals only counts if no piece further down is worn without it: head, body, arms, legs.
+item.80 Simple padded protection for the head.
+item.81 A steel combat helmet with no help in dodging.
+item.82 Light headgear, a little better than a simple cap.
+item.83 Meant to cut physical and force damage, at the price of more from magic.
+fixed.item.83 Cuts physical and force damage by a quarter, at the price of more from magic.
+item.84 A bunny-eared helm meant to halve ice damage.
+fixed.item.84 A bunny-eared helm that halves ice damage.
+item.85 A visor helm meant to halve electric damage and dull demon blows.
+fixed.item.85 A visor helm that halves electric damage and dulls demon blows.
+item.86 Meant to half-reflect nerve, death and expel magic; weak to blows and elements.
+fixed.item.86 Half-reflects nerve, death and expel magic; weak to blows and elements.
+item.87 Light cap meant to cut every kind of damage by a quarter.
+fixed.item.87 Light cap that cuts every kind of damage by a quarter.
+item.88 An iron mask offering plain protection.
+item.89 A Law helm meant to halve fire damage and dull ice and electricity.
+fixed.item.89 A Law helm that halves fire damage and dulls ice and electricity.
+item.8A A helm of the dawn set that sharpens wisdom.
+item.8B A Chaos helm that sharpens wisdom and brings a little luck.
+item.8C Sturdy helm meant to cut every kind of damage by a quarter.
+fixed.item.8C Sturdy helm that cuts every kind of damage by a quarter.
+item.8D Hunting helm meant to cut every kind of damage by a quarter.
+fixed.item.8D Hunting helm that cuts every kind of damage by a quarter.
+item.8E An assault helm for women, meant to halve ice damage.
+fixed.item.8E An assault helm for women that halves ice damage.
+item.8F A Chaos war helm meant to halve ice damage.
+fixed.item.8F A Chaos war helm that halves ice damage.
+item.90 Lord Masakado's helm, meant to halve force and charge attacks and dull gunfire and blows.
+fixed.item.90 Lord Masakado's helm. Halves force and charge attacks and dulls gunfire and blows.
+item.91 Meant to halve death and mind magic and cut nerve and bind attacks.
+fixed.item.91 Halves death and mind magic and cuts nerve and bind attacks.
+item.92 Supreme Law helm for men, meant to halve fire damage and dull ice and electricity.
+fixed.item.92 Supreme Law helm for men. Halves fire damage and dulls ice and electricity.
+item.93 Meant to block nerve magic, half-reflect expel and death, and dull Almighty.
+fixed.item.93 Blocks nerve magic, half-reflects expel and death, and dulls Almighty.
+item.94 A plain survival vest.
+item.95 Light poncho meant to cut every kind of damage by a quarter.
+fixed.item.95 Light poncho that cuts every kind of damage by a quarter.
+item.96 Light body armor for women.
+item.97 Meant to halve force and charge attacks and take the edge off gunfire and blows.
+fixed.item.97 Halves force and charge attacks and takes the edge off gunfire and blows.
+item.98 Meant to block nerve magic, half-reflect expel and death, and dull Almighty.
+fixed.item.98 Blocks nerve magic, half-reflects expel and death, and dulls Almighty.
+item.99 Meant to cut fire, ice and bind damage, at the price of more from blows.
+fixed.item.99 Cuts fire, ice and bind damage, at the price of more from blows.
+item.9A Meant to cut physical and force damage, at the price of more from magic.
+fixed.item.9A Cuts physical and force damage by a quarter, at the price of more from magic.
+item.9B Meant to half-reflect blows and gunfire; weak to elements and open to Expel.
+fixed.item.9B Half-reflects blows and gunfire; weak to elements and open to Expel.
+item.9C Meant to block nerve magic, half-reflect expel and death, and dull Almighty.
+fixed.item.9C Blocks nerve magic, half-reflects expel and death, and dulls Almighty.
+item.9D Law mail meant to cut electricity, force, weapons and demon blows.
+fixed.item.9D Law mail that cuts electricity, force, weapons and demon blows.
+item.9E Meant to block nerve magic, half-reflect expel and death, and dull Almighty.
+fixed.item.9E Blocks nerve magic, half-reflects expel and death, and dulls Almighty.
+item.9F Meant to turn fire into healing, but ice hurts more and Expel can land.
+fixed.item.9F Turns fire into healing, but ice hurts more and Expel can land.
+item.A0 Armored suit meant to cut every kind of damage by a quarter.
+fixed.item.A0 Armored suit that cuts every kind of damage by a quarter.
+item.A1 Heavy armor meant to cut every kind of damage by a quarter.
+fixed.item.A1 Heavy armor that cuts every kind of damage by a quarter.
+item.A2 Assault suit meant to cut every kind of damage by a quarter.
+fixed.item.A2 Assault suit that cuts every kind of damage by a quarter.
+item.A3 Meant to reflect death, half-reflect fire and ice and halve Almighty.
+fixed.item.A3 Reflects death, half-reflects fire and ice and halves Almighty.
+item.A4 Lord Masakado's armor, meant to halve fire damage and dull ice and electricity.
+fixed.item.A4 Lord Masakado's armor. Halves fire damage and dulls ice and electricity.
+item.A5 Heavy alloy suit meant to cut physical and force damage; weak to magic.
+fixed.item.A5 Heavy alloy suit that cuts physical and force damage; weak to magic.
+item.A6 Supreme Law armor meant to block nerve magic, half-reflect death and dull Almighty.
+fixed.item.A6 Supreme Law armor. Blocks nerve magic, half-reflects death and dulls Almighty.
+item.A7 The strongest body armor, meant to cut electricity, force, weapons and blows.
+fixed.item.A7 The strongest body armor. Cuts electricity, force, weapons and blows.
+item.A8 Simple leather gloves.
+item.A9 Meant to turn electricity into healing, but force hurts more and Expel can land.
+fixed.item.A9 Turns electricity into healing, but force hurts more and Expel can land.
+item.AA Studded knuckles offering plain hand protection.
+item.AB Meant to halve death and mind magic and cut nerve and bind attacks.
+fixed.item.AB Halves death and mind magic and cuts nerve and bind attacks.
+item.AC Light arm guards built for dodging.
+item.AD Plain gauntlets. Despite the name, there is no wind guard in them.
+item.AE Sturdy gauntlets for men.
+item.AF Meant to halve force and charge attacks and take the edge off gunfire and blows.
+fixed.item.AF Halves force and charge attacks and takes the edge off gunfire and blows.
+item.B0 Meant to reflect death, half-reflect fire and ice and halve Almighty.
+fixed.item.B0 Reflects death, half-reflects fire and ice and halves Almighty.
+item.B1 Odin's golden ring, aiding evasion, magic and luck for men of Law.
+item.B2 Nimble gauntlets of the dawn set that aid magic.
+item.B3 Chaos gauntlets meant to halve fire damage and dull ice and electricity.
+fixed.item.B3 Chaos gauntlets that halve fire damage and dull ice and electricity.
+item.B4 Armored gauntlets for women that bolster magic.
+item.B5 Nimble hunting gloves for men that bolster magic.
+item.B6 Assault gloves for women that bolster magic.
+item.B7 Chaos gauntlets with high evasion and magic.
+item.B8 Lord Masakado's gauntlets, lending plain defense, evasion and magic.
+item.B9 Alloy gloves meant to halve force and charge attacks and dull gunfire and blows.
+fixed.item.B9 Alloy gloves that halve force and charge attacks and dull gunfire and blows.
+item.BA Supreme Law gloves for men, with high evasion, magic and luck.
+item.BB The finest armlet for women; greatly boosts magic and is meant to halve ice.
+fixed.item.BB The finest armlet for women; greatly boosts magic and halves ice.
+item.BC Simple leather boots.
+item.BD Sturdy leg guards for men.
+item.BE Light sandals that help dodging and bring a little luck.
+item.BF Heavy metal boots with solid defense and no help in dodging.
+item.C0 High heels with almost no armor, worn purely to dodge.
+item.C1 Light boots for men.
+item.C2 Nimble greaves shaped like the crescent moon.
+item.C3 Spiked climbing shoes with steady footing.
+item.C4 Chimed greaves with solid defense.
+item.C5 Law boots that lend speed and a little luck.
+item.C6 Greaves of the dawn set that lend speed.
+item.C7 Chaos greaves that lend speed and luck. They offer no fire guard.
+item.C8 Armored legwear for women that lends speed and evasion.
+item.C9 Hunting legwear for men that lends speed.
+item.CA Assault legwear for women that lends speed and evasion.
+item.CB Chaos greaves meant to cut every kind of damage by a quarter.
+fixed.item.CB Chaos greaves that cut every kind of damage by a quarter.
+item.CC Lord Masakado's greaves; they lend speed and are meant to halve ice damage.
+fixed.item.CC Lord Masakado's greaves; they lend speed and halve ice damage.
+item.CD Alloy legwear meant to halve electric damage and dull demon blows.
+fixed.item.CD Alloy legwear that halves electric damage and dulls demon blows.
+item.CE Supreme Law legwear meant to cut every kind of damage by a quarter.
+fixed.item.CE Supreme Law legwear that cuts every kind of damage by a quarter.
+item.CF The finest legwear for women; greatly boosts speed and is meant to halve fire.
+fixed.item.CF The finest legwear for women; greatly boosts speed and halves fire.
+
+# Things that are used up.
+item.D0 Casts Mazio: light electric damage that shocks all enemies.
+item.D1 Casts Mabufu: light ice damage that freezes all enemies.
+item.D2 Casts Maragi: light fire damage to all enemies.
+item.D3 Casts Dormina to put one to three enemies to sleep.
+item.D4 Hurls one enemy clean out of the battle, except great demons.
+item.D5 Casts Mudo on two enemies and nudges the user slightly toward Chaos.
+item.D6 Casts Hama on two enemies and nudges the user slightly toward Law.
+item.D7 Casts Mudoon to curse three to five enemies to death.
+item.D8 Casts Megido for heavy Almighty damage to all enemies.
+item.D9 Spreads Poison Mist to poison all enemies.
+item.DA Restores a little HP to one ally.
+item.DB Restores all HP to one ally.
+item.DC Turns one petrified ally from stone back to flesh.
+item.DD Cures one ally of paralysis.
+item.DE Cures one ally of poison.
+item.DF Revives one fallen ally with a quarter of max HP; rarely fails.
+item.E0 Blocks level drain once for the party; those of Law cannot use it.
+item.E1 Lets any party member summon one demon from the COMP at no Macca cost.
+item.E2 Keeps weaker demon encounters away until the next new moon.
+item.E3 Should reflect Dark demons' blows for a round, but does nothing.
+fixed.item.E3 Reflects Dark demons' blows until the end of the round.
+item.E4 Restores an eighth of max HP and some MP to one ally.
+item.E5 Restores a quarter of max HP to one ally.
+item.E6 Heals a human, even past max HP; over 150% max HP risks halving and poison.
+item.E7 Restores all HP and MP to one ally and cures ailments, except death or undead.
+item.E8 Revives one fallen ally with an eighth of max HP; very rarely fails.
+item.E9 Revives one fallen ally with all HP.
+item.EA Permanently raises a human's Luck by 1, up to 40, and restores all HP.
+item.EB Permanently raises a human's Vitality by 1, up to 40, and restores all HP.
+item.EC Permanently raises a human's Wisdom by 1, up to 40, and restores all HP.
+item.ED Permanently raises a human's Strength by 1, up to 40, and restores all HP.
+item.EE Permanently raises a human's Speed by 1, up to 40, and restores all HP.
+item.EF Permanently raises a human's Magic by 1, up to 40, and restores all HP.
+item.F0 Casts Dia, Diarama, Media or Medirama at random.
+item.F1 Heals and cures Chaos allies, hurts Law and Neutral ones, and shifts Chaos.
+item.F2 Heals and cures Law allies, hurts Chaos and Neutral ones, and shifts Law.
+item.F3 Held in the bag, saves a Neutral or Chaos human from death once at half HP.
+item.F4 Held in the bag, saves a Law human once from level drain or a fatal blow.
+item.F5 One chance in four to turn all non-boss enemies into Slimes.
+item.F6 Big human heal, even past max HP; over 200% risks halving and paralysis.
+item.F7 Protects against floor damage zones until the next full moon.
+item.F8 Casts Maragion, Mabufula, Mazionga or Mazanma at random.
+item.F9 Nullifies the next enemy attack against the party in this battle.
+item.FA Prevents normal random encounters from starting until the next full moon.
+item.FB Calls out a demon recorded in Devil Analyze to fight or talk with.
+item.FC Reveals unvisited map squares within 2 tiles of you.
+item.FD Protects against floor damage zones until you leave the current floor.
+item.FE A silver card spent to play one round of Code Breaker.
+
+# Things the story asks for.
+item.100 Madam's invitation to her mansion in Valhalla for the new champion.
+item.101 Admits its bearer into the Center and the passages to its sectors.
+item.102 One of four dolls set in the Great Cathedral to reach the demon world.
+item.103 One of four dolls set in the Great Cathedral to reach the demon world.
+item.104 One of four dolls set in the Great Cathedral to reach the demon world.
+item.105 A doll from Hanada that does not open the way in the Great Cathedral.
+item.106 One of four dolls set in the Great Cathedral to reach the demon world.
+item.107 Mekata's note asking you to meet behind the Gaian Temple in Valhalla.
+item.108 A fairy love potion that Oberon needs in order to break its own spell.
+item.109 Lord Masakado's fused body, awaiting his mitama from Hiruko.
+item.10A Lord Masakado's head, one of six parts fused at a Cathedral of Shadows.
+item.10B Lord Masakado's torso, one of six parts fused at a Cathedral of Shadows.
+item.10C Lord Masakado's right arm, one of six parts fused at a Cathedral of Shadows.
+item.10D Lord Masakado's left arm, one of six parts fused at a Cathedral of Shadows.
+item.10E Lord Masakado's right leg, one of six parts fused at a Cathedral of Shadows.
+item.10F Lord Masakado's left leg, one of six parts fused at a Cathedral of Shadows.
+item.110 Set in the middle of six altars underground to open the demon world.
+item.111 Won at Holy Town's full-moon dance; one of six Pillars set in a ring.
+item.112 Won under ruined Valhalla; one of six Pillars set in a ring of altars.
+item.113 From Holy Town's junk shop; one of six Pillars set in a ring of altars.
+item.114 Dug up under Factory; one of six Pillars set in a ring of altars.
+item.115 From Old Roppongi's elder; one of six Pillars set in a ring of altars.
+item.116 Earned helping a dwarf dig; one of six Pillars set in a ring of altars.
+item.117 Forces open Keter Castle's gate, crumbling into Hihiirokane as it does.
+item.118 Won from Tiamat in Hod; opens the gate of Tiferet with the Lamed Key.
+item.119 Taken from Crowley in Netzach; opens Tiferet's gate with the Ayin Key.
+item.11A Mekata's device; gives Abaddon a solid body that can be fought.
+item.11B A bathing Houri's robe; lets you pass the Cherubim at the gate of Eden.
+item.11C Scraps of Lord Masakado's Katana; the smith in Old Akasaka reforges it.
+
+# Stones for trading.
+item.120 Rag trades it for a Fuma Bell, or in pairs for an Element.
+item.121 Rag trades it for a Blue Scroll, or in pairs for an Element.
+item.122 Rag trades it for a Core Shield, or in pairs for an Element.
+item.123 Rag trades it for a Mabufu Stone, or in pairs for an Element.
+item.124 Rag trades it for a Scouting Bell, or in pairs for an Element.
+item.125 Rag trades it for a Mazio Stone, or in pairs for an Element.
+item.126 Rag trades it for a Pot of Haze, or in pairs for an Element.
+item.127 Rag trades it for Hangon Incense, or in pairs for an Element.
+item.128 Rag trades it for a Spiral Bomb, or in pairs for an Element.
+item.129 Rag trades it for a Red Scroll, or in pairs for an Element.
+item.12A Rag trades it for Soma, or in pairs for an Element.
+item.12B Rag trades it for an Orb of Return, or in pairs for an Element.

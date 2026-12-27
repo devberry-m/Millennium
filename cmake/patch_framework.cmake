@@ -1,0 +1,465 @@
+# Builds corrected copies of some framework files, leaving the framework as it is.
+# Configuring fails if a file no longer has the text to correct, so that an
+# update of the framework cannot drop a correction silently.
+
+function(mil_replace_once text_var old new)
+    string(FIND "${${text_var}}" "${old}" first)
+    string(FIND "${${text_var}}" "${old}" last REVERSE)
+    if(first EQUAL -1 OR NOT first EQUAL last)
+        message(FATAL_ERROR "cmake/patch_framework.cmake no longer matches "
+            "the framework. Check whether its correction is still needed.")
+    endif()
+    string(REPLACE "${old}" "${new}" result "${${text_var}}")
+    set(${text_var} "${result}" PARENT_SCOPE)
+endfunction()
+
+# mil_correct(NAME OLD NEW [OLD NEW]...): compile a copy of runner/src/snes/NAME in which each NEW replaces its OLD.
+function(mil_correct name)
+    set(source ${SNESRECOMP_ROOT}/runner/src/snes/${name})
+    set(copy ${CMAKE_BINARY_DIR}/framework/${name})
+    file(READ ${source} text)
+    string(REPLACE "\r\n" "\n" text "${text}")
+    math(EXPR last "${ARGC} - 1")
+    foreach(i RANGE 1 ${last} 2)
+        math(EXPR j "${i} + 1")
+        mil_replace_once(text "${ARGV${i}}" "${ARGV${j}}")
+    endforeach()
+    file(WRITE ${copy}.new "${text}")
+    configure_file(${copy}.new ${copy} COPYONLY)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${source})
+    get_property(definitions SOURCE ${source} PROPERTY COMPILE_DEFINITIONS)
+    set_property(SOURCE ${copy} PROPERTY COMPILE_DEFINITIONS ${definitions})
+    list(TRANSFORM SNESRECOMP_RUNNER_SOURCES REPLACE "^.*/snes/${name}$" "${copy}")
+    set(SNESRECOMP_RUNNER_SOURCES "${SNESRECOMP_RUNNER_SOURCES}" PARENT_SCOPE)
+endfunction()
+
+# Compiled code gives an instruction it cannot run itself, such as a write to a
+# hardware register, back to the interpreter. The framework then forgets the
+# compiled routine and interprets the rest of it. This game writes to hardware
+# registers inside its busiest loops, so most of its work stayed interpreted.
+#
+# The correction keeps a record of the routine that says "continue at the next
+# instruction", a form the framework already uses for callers.
+#
+# The rest is about the loop in which the game waits for the next frame, three
+# quarters of the console's time. The framework can skip through it, but never
+# did here: its runs end at every line of the picture, before the oldest of the
+# steps it compared with had been seen twice, and it refused wherever a timer
+# interrupt was armed, even if none could come before the end of the run. When
+# it did skip, a line's HDMA took a few clocks too many or too few, as it was
+# placed in an instruction from before. Now it ends every run at the same clock
+# as without skipping. It also looked up a debug switch at the start of every
+# run, some 300 times in a frame.
+mil_correct(interp_bridge.c
+"    if (slot >= 0 && cpu_entry_frame(slot, &e, &h, &t) && e == entry_s) {
+        aot_resume_walk(slot, pc24 & 0xFFFFFFu, cpu->S, chain, 0);
+        return;
+    }"
+"    /* An instruction handed back in place: its frame, live or just popped,
+     * continues at whatever instruction comes next. */
+    const int in_place = s_aot_resume_skip == (pc24 & 0xFFFFFFu);
+    if (in_place && g_recomp_yield_popped_top == g_recomp_stack_top)
+        slot = g_recomp_stack_top;
+    if (slot >= 0 && cpu_entry_frame(slot, &e, &h, &t) && e == entry_s) {
+        aot_resume_walk(slot, in_place ? 0 : pc24 & 0xFFFFFFu, cpu->S, chain, 0);
+        return;
+    }
+    slot = g_recomp_stack_top - 1;"
+"static int bridge_idle_replay_allowed(const Interp816 *in, long period) {"
+"static uint64_t s_lle_master_deadline;
+/* Whether a timer interrupt can come before the end of the run. */
+static int bridge_irq_in_run(void) {
+    uint64_t match;
+    if (!g_snes->hIrqEnabled && !g_snes->vIrqEnabled) return 0;
+    if (g_snes->inIrq || snes_irq_match_at_beam(g_snes)) return 1;
+    return snes_next_irq_master(g_snes, g_snes->beamMasterLast, &match) && match < s_lle_master_deadline;
+}
+
+static int bridge_idle_replay_allowed(const Interp816 *in, long period) {"
+"if (!in->i && (g_snes->hIrqEnabled || g_snes->vIrqEnabled)) return 0;"
+"if (!in->i && bridge_irq_in_run()) return 0;"
+"!(irq_unmasked &&
+                            (g_snes->hIrqEnabled || g_snes->vIrqEnabled))) {"
+"!(irq_unmasked && bridge_irq_in_run())) {"
+"            int idle_seen = 0;
+" ""
+"    const int wlog_state_sync = getenv(\"SNESRECOMP_WLOG_STATE\") != NULL;"
+"    static int wlog_state_sync = -1;
+    if (wlog_state_sync < 0) wlog_state_sync = getenv(\"SNESRECOMP_WLOG_STATE\") != NULL;"
+"if (s_idle_poll_count && !idle_seen &&"
+"if (s_idle_poll_count && old->idle_repeats >= now.idle_repeats &&"
+"                    idle_seen = 1;
+" ""
+"uint8_t cyc, open_bus; } idle_cost[64];"
+"uint8_t cyc, open_bus; __typeof__(s_last_insn) insn; } idle_cost[64];"
+"            idle_cost[steps & 63].open_bus = cpu->open_bus;"
+"            idle_cost[steps & 63].open_bus = cpu->open_bus;
+            idle_cost[steps & 63].insn = s_last_insn;"
+"                            uint64_t beam_event = idle_beam_event(g_snes);"
+"                            uint64_t beam_event = idle_beam_event(g_snes);
+                            uint32_t last_pc = 0;"
+"                                cpu->master_cycles += idle_cost[e].master;"
+"                                s_last_insn = idle_cost[e].insn;
+                                s_last_insn.start = cpu->master_cycles;
+                                last_pc = at->pc;
+                                cpu->master_cycles += idle_cost[e].master;"
+"                            in.k = at->k; in.pc = (uint16_t)at->pc;"
+"                            if (last_pc && g_interp_bridge_pc_hook)
+                                g_interp_bridge_pc_hook(last_pc & 0xFFFFFFu, in.mf ? 1 : 0, in.xf ? 1 : 0);
+                            in.k = at->k; in.pc = (uint16_t)at->pc;"
+"lle_resume_set(at->pc, INTERP_RESUME_SITE_DEADLINE, in.sp);"
+"lle_resume_set(at->pc, g_snes->inIrq && !irq_poll_i(cpu, in.i)
+                                ? INTERP_RESUME_SITE_IRQ_PENDING : INTERP_RESUME_SITE_DEADLINE, in.sp);")
+
+# In video mode 0 the fast renderer gave background 4 the layer number of
+# background 2 (the second digit), so color math followed the wrong setting. The
+# letter cursor of the name entry box is drawn with color math over background 4
+# and was missing. The new numbers keep the order from front to back.
+mil_correct(ppu.c
+"kMode0Hi[4] = { 0xc000, 0xb100, 0x3200, 0x3100 };
+    static const PpuZbufType kMode0Lo[4] = { 0x8000, 0x7100, 0x1200, 0x1100 };"
+"kMode0Hi[4] = { 0xc000, 0xb100, 0x4200, 0x3300 };
+    static const PpuZbufType kMode0Lo[4] = { 0x8000, 0x7100, 0x2200, 0x1300 };")
+
+# mil_correct_source(TARGET SOURCE OLD NEW [OLD NEW]...): the same for a file
+# that the framework has added to TARGET by its full path.
+function(mil_correct_source target source)
+    get_filename_component(name ${source} NAME)
+    get_filename_component(folder ${source} DIRECTORY)
+    set(copy ${CMAKE_BINARY_DIR}/framework/${name})
+    file(READ ${source} text)
+    string(REPLACE "\r\n" "\n" text "${text}")
+    math(EXPR last "${ARGC} - 1")
+    foreach(old RANGE 2 ${last} 2)
+        math(EXPR new "${old} + 1")
+        mil_replace_once(text "${ARGV${old}}" "${ARGV${new}}")
+    endforeach()
+    file(WRITE ${copy}.new "${text}")
+    configure_file(${copy}.new ${copy} COPYONLY)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${source})
+    get_property(definitions SOURCE ${source} PROPERTY COMPILE_DEFINITIONS)
+    set_property(SOURCE ${copy} PROPERTY COMPILE_DEFINITIONS ${definitions})
+    get_target_property(sources ${target} SOURCES)
+    list(FIND sources ${source} index)
+    if(index EQUAL -1)
+        message(FATAL_ERROR "cmake/patch_framework.cmake: ${source} is not built into ${target}.")
+    endif()
+    list(TRANSFORM sources REPLACE "^.*/${name}$" "${copy}" AT ${index})
+    set_property(TARGET ${target} PROPERTY SOURCES ${sources})
+    target_include_directories(${target} PRIVATE ${folder})
+endfunction()
+
+function(mil_correct_host target)
+    # Everything beyond the stock picture is opt-in here; the framework turns
+    # its high-resolution Mode 7 on unless config.ini says otherwise.
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/desktop/config.c
+"  g_config.mode7 = SnesHdDefaultSettings();"
+"  g_config.mode7 = SnesHdDefaultSettings();
+  g_config.mode7.enabled = false;")
+    # The same for the console's limit on sprites per line.
+    #
+    # The next two corrections keep the music whole on a busy computer. The
+    # sound is made by the game's frames, so late frames leave the speakers
+    # without sound. The hook keep_pacing_debt (see src/main.c) lets the next
+    # frames catch up, but each of them still waited for the display. While the
+    # game is catching up, up to three pictures in a row are now left out.
+    #
+    # The next two pass the sound on to videos (src/ui/capture.c) and leave it on
+    # while the game is held for the book or the map (src/ui/music.c).
+    #
+    # The next one is about Autosave in config.ini. The state it loads at the
+    # start is from the last time the program was closed, and it holds the save
+    # files of that time. After a crash they are older than those on the disk.
+    #
+    # The rest lets the keyboard play while player 1's controller is missing.
+    # The choice of a controller is kept, and with the controller switched off
+    # no key did anything. A device without a known layout does not count as
+    # one: some keyboards have a "joystick" for their volume keys.
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/desktop/host_main.c
+"per scan line\\n\"
+  \"NoSpriteLimits = 1"
+"per scan line\\n\"
+  \"NoSpriteLimits = 0"
+"    if (paced_realtime) {
+      bool keep_debt = game->keep_pacing_debt && game->keep_pacing_debt();
+      snes_host_clock_simulation_done_from_start(&video_clock, guest_start,
+                                      MonotonicSeconds(), keep_debt,
+                                      RtlLastFramePeriods());
+    }"
+"    static unsigned pictures_left_out;
+    bool catching_up = false;
+    if (paced_realtime) {
+      bool keep_debt = game->keep_pacing_debt && game->keep_pacing_debt();
+      snes_host_clock_simulation_done_from_start(&video_clock, guest_start,
+                                      MonotonicSeconds(), keep_debt,
+                                      RtlLastFramePeriods());
+      catching_up = keep_debt && pictures_left_out < 3 &&
+          snes_host_clock_simulation_due(&video_clock, MonotonicSeconds());
+    }"
+"    if (!g_snes->disableRender &&
+        (!paced_custom ||"
+"    pictures_left_out = catching_up ? pictures_left_out + 1 : 0;
+    if (!g_snes->disableRender && !catching_up &&
+        (!paced_custom ||"
+"  RtlRenderAudio(samples, frames, 2);
+  const int volume"
+"  RtlRenderAudio(samples, frames, 2);
+  extern void MilCapture_Sound(const int16_t *samples, int count);
+  MilCapture_Sound(samples, frames);
+  const int volume"
+"    const bool pause_audio = g_paused || lua_bridge_paused();"
+"    extern bool MilMusic_Plays(void);
+    const bool pause_audio = (g_paused && !MilMusic_Plays()) || lua_bridge_paused();"
+"  if (g_config.autosave && !g_netplay_session)
+    HandleCommand(kKeys_Load + 0, true);"
+"  if (g_config.autosave && !g_netplay_session) {
+    HandleCommand(kKeys_Load + 0, true);
+    if (!game->sram_read_allowed || game->sram_read_allowed()) RtlReadSram();
+  }"
+"static bool KeyIsPadControl(int key) {"
+"static bool KeyboardPlaysFirst(void) {
+  if (g_config.player_src[0] != 2) return g_config.player_src[0] == 1;
+  for (int seat = 1; seat < kSnesHostPadSeats; ++seat)
+    if (g_config.player_src[seat] == 1) return false;
+  return g_gamepad[0].joystick_id == -1 || g_gamepad[0].raw_joystick;
+}
+
+static bool KeyIsPadControl(int key) {"
+"  if (g_config.player_src[0] != 1 || sc <= SDL_SCANCODE_UNKNOWN"
+"  if (!KeyboardPlaysFirst() || sc <= SDL_SCANCODE_UNKNOWN"
+"  uint32 p1 = g_config.player_src[0] == 1
+"
+"  uint32 p1 = KeyboardPlaysFirst()
+")
+    # Six frames of sound wait for the speakers instead of four (100 ms, not
+    # 67), so that a short delay passes unheard. A guest snapshot is now 1.25 MB,
+    # above the 1 MB ceiling that run-ahead sized its rollback buffer from.
+    # In a Nuzlocke run no state can be loaded; the rewind below asks as well.
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/common_rtl.c
+"#define RTL_AUDIO_TARGET_MS (2136.0 *"
+"#define RTL_AUDIO_TARGET_MS (3204.0 *"
+"  size_t base=(1u << 20)+sizeof(uint32)+sizeof(RtlRollbackResidue);"
+"  size_t base=(2u << 20)+sizeof(uint32)+sizeof(RtlRollbackResidue);"
+"bool RtlLoadSnapshot(const char *filename) {
+"
+"bool RtlLoadSnapshot(const char *filename) {
+  extern bool MilRun_MayGoBack(void);
+  if (!MilRun_MayGoBack()) return false;
+")
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/snes_rewind.c
+"    if (s_count < 2) return 0;         /* nothing to go back to */
+"
+"    if (s_count < 2) return 0;         /* nothing to go back to */
+    extern bool MilRun_MayGoBack(void);
+    if (!MilRun_MayGoBack()) return 0;
+")
+    # A second window made the first one as small as itself, and once the player
+    # had closed it, it never came back.
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/desktop/secondary_views.c
+"      arrange(primary, view->window, w, h);"
+"      (void)arrange;"
+"  int closed = view->closed;
+  destroy(view);
+  view->closed = closed;"
+"  destroy(view);")
+    # The line below the list of sections is wider than the menu.
+    mil_correct_source(${target} ${RECOMP_UI_ROOT}/src/common/recomp_runtime_ui.c
+"UP/DOWN SELECT  LEFT/RIGHT CHANGE  ENTER ACCEPT"
+"UP/DOWN SELECT  ENTER OPEN  ESC BACK")
+endfunction()
+
+# On Android the launcher only knows SDL2. With SDL3 it asked for desktop OpenGL, looked for its pictures and fonts in
+# the wrong folder, and on a small screen it was larger than the screen, which cannot be scrolled. A finger could only
+# move its lists by their bars.
+function(mil_correct_launcher target)
+    mil_correct_source(${target} ${RECOMP_UI_ROOT}/src/common/backends/imgui/launcher_imgui.cpp
+"    const char* base = SDL_AndroidGetInternalStoragePath();"
+"    const char* base = std::getenv(\"SNESRECOMP_DATA_DIR\");"
+"#include \"imgui_impl_opengl3.h\""
+"#include \"imgui_impl_opengl3.h\"
+#include \"imgui_internal.h\"
+
+static void mil_swipe() {
+    static ImGuiWindow* window = nullptr;
+    const ImGuiContext& g = *ImGui::GetCurrentContext();
+    if (ImGui::IsMouseClicked(0))
+        for (window = g.HoveredWindow; window && window->ScrollMax.y <= 0;) window = window->ParentWindow;
+    if (!ImGui::IsMouseDown(0)) window = nullptr;
+    if (!window || g.ActiveId == ImGui::GetWindowScrollbarID(window, ImGuiAxis_Y)) return;
+    const ImVec2 way = ImGui::GetMouseDragDelta(0, g.IO.DisplaySize.y * .02f);
+    if (std::abs(way.y) <= std::abs(way.x)) return;
+    ImGui::ClearActiveID();
+    ImGui::SetScrollY(window, window->Scroll.y - g.IO.MouseDelta.y);
+}"
+"        if (!provider_job_pending()) card_manager_ui::draw(m);"
+"        if (!provider_job_pending()) card_manager_ui::draw(m);
+        mil_swipe();")
+    mil_correct_source(${target} ${RECOMP_UI_ROOT}/src/common/launcher_platform_sdl3.c
+"    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);"
+"    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);"
+"        SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;"
+"        SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN | SDL_WINDOW_HIGH_PIXEL_DENSITY;"
+"    forced = forced_display_scale();"
+"    const float fit = SDL_min((float)p->pixel_w / 820, (float)p->pixel_h / 600);
+    if (s > fit) s = SDL_max(fit, 1.0f);
+    forced = forced_display_scale();")
+endfunction()
+
+# Corrections to the setup wizard host:
+# - The first start showed "2. 2. Generate C sources": the launcher counts the
+#   steps itself.
+# - On Linux the setup program loads the build tools' env.sh, which is written
+#   for bash, with /bin/sh. Where that is dash (Ubuntu, Debian), env.sh failed
+#   to locate its compiler. Prefer /bin/bash (or /usr/bin/bash), clear BASH_ENV
+#   and CDPATH so user startup scripts cannot pollute JSON progress, and append
+#   ~/.cargo/bin for GUI launches in a source checkout.
+# - If the Linux package was unpacked without symbolic links (for example on an
+#   exFAT/FAT drive or by an unpacker that writes link targets as small text
+#   stubs), report that directly instead of offering an 800 MB download or
+#   failing inside CMake.
+# - A binary compiled with SNESRECOMP_HAS_GENERATED_CODE already carries the
+#   recompiled game; keeping generated C outside src/gen must not lock Play
+#   behind Setup required.
+# - A failed configure or a moved folder leaves a stale CMakeCache.txt behind.
+#   Require cmake_install.cmake and a matching build-directory header in
+#   CMakeCache.txt, and clear stale cache files before reconfiguring.
+function(mil_correct_setup target)
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/host/snesrecomp_codegen_host.c
+[=[static int resolve_tools(char* why, size_t why_cap) {
+    activate_toolchain();]=]
+[=[static int broken_pack_links(const char* root, char* why, size_t why_cap) {
+#if !defined(_WIN32) && !defined(__APPLE__)
+    char real_cc[1400];
+    if (!root || !root[0] || !join_path(real_cc, sizeof(real_cc), root, "bin/clang-22") ||
+        !path_is_file(real_cc))
+        return 0;
+    static const char* const kLinks[] = {
+        "bin/clang", "bin/clang++", "python/bin/python3", "lib/libxml2.so.2"
+    };
+    for (size_t i = 0; i < sizeof(kLinks) / sizeof(kLinks[0]); ++i) {
+        char link_path[1400];
+        struct stat st;
+        if (!join_path(link_path, sizeof(link_path), root, kLinks[i]) ||
+            stat(link_path, &st) != 0 || st.st_size < 1024) {
+            if (why && why_cap)
+                snprintf(why, why_cap,
+                         "The build tools' links are missing or broken (toolchain/%s). "
+                         "Unpack the zip on a Linux drive (not exFAT or FAT) with Files or unzip.",
+                         kLinks[i]);
+            return 1;
+        }
+    }
+#else
+    (void)root; (void)why; (void)why_cap;
+#endif
+    return 0;
+}
+
+static int resolve_tools(char* why, size_t why_cap) {
+    activate_toolchain();
+    if (broken_pack_links(g_toolchain_root, why, why_cap))
+        return 0;]=]
+[=[static int host_toolchain_is_ready(void) {
+    char why[256];
+    return resolve_tools(why, sizeof(why));
+}
+
+/* download: 0 = cache or zip_path only, 1 = download if missing, 2 = update. */
+static int host_ensure_toolchain_with_progress(
+    int download, const char* zip_path, char* err_msg, size_t err_cap,
+    RecompLauncherCPrepareProgressFn on_progress, void* progress_ctx) {
+    char why[256];
+    const int force = (download == 2);
+    if (!force && resolve_tools(why, sizeof(why)))
+        return 1;]=]
+[=[static int host_toolchain_is_ready(void) {
+    char why[256];
+    if (resolve_tools(why, sizeof(why))) return 1;
+    return broken_pack_links(g_toolchain_root, NULL, 0);
+}
+
+/* download: 0 = cache or zip_path only, 1 = download if missing, 2 = update. */
+static int host_ensure_toolchain_with_progress(
+    int download, const char* zip_path, char* err_msg, size_t err_cap,
+    RecompLauncherCPrepareProgressFn on_progress, void* progress_ctx) {
+    char why[256];
+    const int force = (download == 2);
+    if (!force && resolve_tools(why, sizeof(why)))
+        return 1;
+    if (!force && broken_pack_links(g_toolchain_root, err_msg, err_cap))
+        return 0;]=]
+[=[    static char script[] =
+        "if [ -n \"$0\" ] && [ -f \"$0/env.sh\" ]; then . \"$0/env.sh\"; fi; exec \"$@\"";
+    if (argc_in + 5 > cap_out) return 0;
+    int n = 0;
+    argv_out[n++] = "/bin/sh";]=]
+[=[    static char script[] =
+        "unset BASH_ENV ENV CDPATH; "
+        "if [ -n \"$0\" ] && [ -f \"$0/env.sh\" ]; then . \"$0/env.sh\"; fi; "
+        "if [ -d \"$HOME/.cargo/bin\" ]; then PATH=\"$PATH:$HOME/.cargo/bin\"; export PATH; fi; "
+        "exec \"$@\"";
+    if (argc_in + 5 > cap_out) return 0;
+    unsetenv("BASH_ENV");
+    unsetenv("ENV");
+    unsetenv("CDPATH");
+    int n = 0;
+    argv_out[n++] = access("/bin/bash", X_OK) == 0 ? "/bin/bash"
+                  : access("/usr/bin/bash", X_OK) == 0 ? "/usr/bin/bash"
+                  : "/bin/sh";]=]
+[=[int snesrecomp_codegen_host_sources_missing(
+    const SnesrecompCodegenHostConfig* cfg) {
+    if (!cfg || !cfg->cmake_target || !cfg->exe_basename)
+        return 0;]=]
+[=[int snesrecomp_codegen_host_sources_missing(
+    const SnesrecompCodegenHostConfig* cfg) {
+#if defined(SNESRECOMP_HAS_GENERATED_CODE) && SNESRECOMP_HAS_GENERATED_CODE
+    (void)cfg;
+    return 0;
+#endif
+    if (!cfg || !cfg->cmake_target || !cfg->exe_basename)
+        return 0;]=]
+[=[static int build_dir_is_configured(void) {
+    char cache[1400];
+    return join_path(cache, sizeof(cache), g_build_dir, "CMakeCache.txt") &&
+           path_is_file(cache);
+}]=]
+[=[static int build_dir_is_configured(void) {
+    char path[1400], buf[2048];
+    if (!join_path(path, sizeof(path), g_build_dir, "cmake_install.cmake") ||
+        !path_is_file(path) ||
+        !join_path(path, sizeof(path), g_build_dir, "CMakeCache.txt"))
+        return 0;
+    FILE* f = fopen(path, "rb");
+    if (!f) return 0;
+    size_t n = fread(buf, 1, sizeof(buf) - 1, f);
+    fclose(f);
+    buf[n] = '\0';
+    const char* key = "# For build in directory: ";
+    const char* p = strstr(buf, key);
+    if (!p) return 0;
+    p += strlen(key);
+    size_t len = strcspn(p, "\r\n");
+    return len == strlen(g_build_dir) && strncmp(p, g_build_dir, len) == 0;
+}]=]
+[=[static int run_cmake_configure_posix(RecompLauncherCPrepareProgressFn on_progress,
+                                     void* progress_ctx, char* err_msg,
+                                     size_t err_cap) {
+    fix_future_mtimes_posix();]=]
+[=[static int run_cmake_configure_posix(RecompLauncherCPrepareProgressFn on_progress,
+                                     void* progress_ctx, char* err_msg,
+                                     size_t err_cap) {
+    {
+        char stale[1400];
+        if (join_path(stale, sizeof(stale), g_build_dir, "CMakeCache.txt"))
+            remove(stale);
+        if (join_path(stale, sizeof(stale), g_build_dir, "CMakeFiles"))
+            rmtree_path(stale);
+    }
+    fix_future_mtimes_posix();]=]
+"prepare_section_title = \"2. Generate"
+"prepare_section_title = \"Generate")
+endfunction()

@@ -1,0 +1,990 @@
+# Messages, by number and piece. | parts lines, {words} are filled in by the game. See ../README.md.
+
+3000.0 Appraiser: Welcome.
+3000.1 I appraise items at 10 Macca apiece.
+3001.0 What shall I appraise?
+3002.0 Come again!
+3003.0 You're short of Macca.
+3003.1 I can't appraise it.
+3004.0 You have nothing to appraise.
+3005.0 Type
+3006.0 Attack
+3007.0 Accuracy
+3008.0 Hits
+3009.0 Appraisal
+300A.0 Added damage
+300B.0 When equipped
+300C.0 Strength
+300D.0 Wisdom
+300E.0 Magic
+300F.0 Vitality
+3010.0 Speed
+3011.0 Luck
+3012.0 Defense
+3013.0 Evasion
+3014.0 Affinity
+3015.0 Usable
+3016.0 Target
+3017.0 Spell type
+3018.0 MP cost
+3019.0 No status change
+301A.0 None
+301B.0 Power
+301C.0 Normal
+301D.0 Resists fire
+301E.0 Resists ice
+301F.0 Resists electricity
+3020.0 Resists force
+3021.0 Resists nerve attacks
+3022.0 Resists physical attacks
+3023.0 Resists electricity and force
+3024.0 Resists fire and ice
+3025.0 Reflects nerve attacks
+3026.0 Reflects physical attacks
+3027.0 Fire attacks heal
+3028.0 Electric attacks heal
+3029.0 Guards with evil power
+302A.0 Guards with holy power
+302B.0 Guards against all attacks
+302C.0 Sword
+302D.0 Staff
+302E.0 Whip
+302F.0 Hammer
+3030.0 Spear
+3031.0 Thrown
+3032.0 Axe
+3033.0 Scythe
+3034.0 Gun
+3035.0 Ammo
+3036.0 Fused sword
+3037.0 Head
+3038.0 Body
+3039.0 Hands
+303A.0 Feet
+303B.0 Attack item
+303C.0 Defense item
+303D.0 Recovery item
+303E.0 Special item
+303F.0 Fire
+3040.0 Ice
+3041.0 Electric
+3042.0 Force
+3043.0 Nerve
+3044.0 Almighty
+3045.0 Bind
+3046.0 Death
+3047.0 Expel
+3048.0 Attack support
+3049.0 Defense
+304A.0 Recovery
+304B.0 Special
+304C.0 Mind
+304D.0 Any time
+304E.0 Outside battle
+304F.0 Outside battle, 3D
+3050.0 Outside battle, 2D
+3051.0 In battle
+3052.0 Whole party
+3053.0 Party
+3054.0 Members
+3055.0 Members in bad status
+3056.0 Players
+3057.0 Enemies
+3058.0 1
+3059.0 2
+305A.0 0-1
+305B.0 0-1
+305C.0 1-2
+305D.0 2-3
+305E.0 0-2
+305F.0 1-3
+3060.0 2-4
+3061.0 3-5
+3062.0 3-6
+3063.0 4-6
+3064.0 5-7
+3065.0 2-7
+3066.0 0-7
+3067.0 All enemies
+3068.0 Electricity puts all enemies in SHOCK. They cannot fight for 1 turn.
+3069.0 Ice puts all enemies in FREEZE. They cannot fight for 1 turn.
+306A.0 Fire damages all enemies.
+306B.0 Used on an enemy, it causes the bad status SLEEP.
+306C.0 Sends 1 enemy flying.
+306D.0 No effect in boss battles.
+306E.0 Curses 2 enemies to death.
+306F.0 No effect in boss battles.
+3070.0 Kills an undead enemy in one blow.
+3071.0 No effect in boss battles.
+3072.0 Curses several enemies to death.
+3073.0 No effect in boss battles.
+3074.0 Works as an attack on every enemy.
+3075.0 Used on an enemy, it causes the bad status POISON.
+3076.0 Restores a little HP.
+3077.0 Restores all HP.
+3078.0 Cures the bad status STONE.
+3079.0 No effect on any bad status but STONE.
+307A.0 Cures the bad status PARALYZE.
+307B.0 No effect on any bad status but PARALYZE.
+307C.0 Cures the bad status POISON.
+307D.0 No effect on any bad status but POISON.
+307E.0 Cures DEAD and DYING. Restores 1/4 of max HP.
+307F.0 Prevents energy drain once.
+3080.0 Those of LAW cannot use it.
+3081.0 When the COMP's user is dead, another player can summon 1 demon.
+3082.0 Demons appear less often.
+3083.0 No effect on demons of a higher level than you.
+3084.0 For 1 turn, turns every attack by DARK demons back on them.
+3085.0 No effect in boss battles.
+3086.0 Restores some HP and MP.
+3087.0 Restores 1/4 of max HP.
+3088.0 For when you are tired. Restores HP.
+3089.0 Take care not to drink too much!
+308A.0 Restores all HP and MP, and cures bad status.
+308B.0 Cannot cure DEAD, DYING or UNDEAD.
+308C.0 Cures DEAD and DYING. Restores 1/8 of max HP.
+308D.0 Cures DEAD and DYING. Restores all HP.
+308E.0 Raises Luck by 1. Restores all HP.
+308F.0 Raises Vitality by 1. Restores all HP.
+3090.0 Raises Wisdom by 1. Restores all HP.
+3091.0 Raises Strength by 1. Restores all HP.
+3092.0 Raises Speed by 1. Restores all HP.
+3093.0 Raises Magic by 1. Restores all HP.
+3094.0 Casts 1 of 4 healing spells, once.
+3095.0 Restores HP and cures bad status for all in the party who are of CHAOS.
+3096.0 Those not of CHAOS take damage if they use it.
+3097.0 Restores HP and cures bad status for all in the party who are of LAW.
+3098.0 Those not of LAW take damage if they use it.
+3099.0 Takes your place when your HP reaches 0.
+309A.0 Those of LAW cannot use it.
+309B.0 Prevents energy drain once, or takes your place when your HP reaches 0.
+309C.0 Only those of LAW can use it.
+309D.0 1 chance in 4 to turn all enemies into Slimes.
+309E.0 For when you are tired. Restores a lot of HP.
+309F.0 Take great care not to drink too much!
+30A0.0 Damage zones in dungeons do not hurt you.
+30A1.0 The effect ends at the next full moon.
+30A2.0 Casts 1 of 4 attack spells, once.
+30A3.0 Blocks any one enemy attack.
+30A4.0 Until the next full moon, enemies you meet do not notice you.
+30A5.0 No effect in boss battles.
+30A6.0 Calls 1 of the demons stored in Devil Analyze.
+30A7.0 Sometimes a different demon comes.
+30A8.0 Maps places within 2 squares of you that you have not entered yet.
+30A9.0 Damage zones on this floor do not hurt you.
+30AA.0 The effect ends when you go to another floor.
+30AB.0 A silver card. It lets you play Code Breaker.
+30AC.0 Lowers the enemy's attack.
+30AD.0 Lowers the enemy's defense.
+30AE.0 Lowers the enemy's accuracy.
+30AF.0 Makes enemies leave the battle.
+30B0.0 Cancels the effect of every ...kaja spell.
+30B1.0 Restores abilities lowered in battle.
+30B2.0 Blocks enemy spells and special attacks for 1 turn.
+30B3.0 Raises the attack of all allies.
+30B4.0 Raises the defense of all allies.
+30B5.0 Raises the accuracy of all allies.
+30B6.0 Raises the spell power of all allies.
+30B7.0 Protects allies from energy drain.
+30B8.0 Reflects enemy attack spells.
+30B9.0 Reflects enemy direct attacks.
+30BA.0 Restores a little HP to 1 ally.
+30BB.0 Restores HP to 1 ally.
+30BC.0 Restores all HP to 1 ally.
+30BD.0 Restores a little HP to all allies.
+30BE.0 Restores HP to all allies.
+30BF.0 Restores all HP to all allies.
+30C0.0 Cures 1 ally's bad status.
+30C1.0 Cures all allies' bad status.
+30C2.0 Cures 1 ally's POISON.
+30C3.0 Cures 1 ally's PARALYZE.
+30C4.0 Cures 1 ally's STONE.
+30C5.0 Cures 1 ally's DEAD.
+30C6.0 Cures 1 ally's DEAD and restores all HP.
+30C7.0 Restores all HP to all allies. The caster dies.
+30C8.0 Shows the map within 3 squares until the next new moon.
+30C9.0 Escapes from a dungeon to where you entered.
+30CA.0 Returns you to the Terminal where you last saved.
+30CB.0 Always escapes from battle. No effect in boss battles.
+30CC.0 Keeps low-level demons from appearing.
+30CD.0 Summons 1 ally from the COMP without spending Macca.
+30CE.0 Makes a dead member fight.
+30CF.0 Fortune-teller: I shall drive off your doubts and cares and guide you to the right path.
+30D0.0 If you wish to be led to the right path, make an offering of 100 Macca.
+30D1.0 If you have no Macca, it cannot be helped.
+30D2.0 When doubt and care trouble you, come to me.
+30D3.0 Hm... Hmmmm... The path you should take is...
+30D4.0 You should try a Virtual Battle.
+30D5.0 Take a walk through the town.
+30D6.0 Go to the Colosseum and fight.
+30D7.0 Hm! Madam is calling for you, it seems.
+30D8.0 Set foot in the slums.
+30D9.0 Go to the area that is frozen over.
+30DA.0 Walk the streets of Holy Town.
+30DB.0 Go to the Center at once.
+30DC.0 You must have business in Factory.
+30DD.0 To beautiful Arcadia...
+30DE.0 Valhalla Area should bring you luck.
+30DF.0 Go to the filthy streets of Valhalla.
+30E0.0 There is a woman you must save.
+30E1.0 Go to the place once called Shinjuku.
+30E2.0 The signs say Roppongi.
+30E3.0 Go to the mansion where demons gather.
+30E4.0 It seems you must go to the shrines.
+30E5.0 There is something in the Great Cathedral.
+30E6.0 Go to the rock door in the underground world.
+30E7.0 It seems you must go to the demon world.
+30E8.0 Open the way to the demon world, in the world underground.
+30E9.0 You have something to do in the demon world, it seems... More than that I cannot tell...
+30EA.0 Go on beyond Yesod.
+30EB.0 Go to the town of Hod.
+30EC.0 Go to the town of Netzach.
+30ED.0 The gate. You must open the gate.
+30EE.0 The signs say Tiferet brings luck.
+30EF.0 Go on into the depths of the demon world.
+30F0.0 It is next to the town of Tiferet.
+30F1.0 You must get past the fortress of Gevurah.
+30F2.0 This is... your own impure thought? I see a woman bathing...
+30F3.0 Go to the tower that stands in Chokmah.
+30F4.0 Fortune-teller: The fate you bear is too great... It is beyond my power to read now...
+30F5.0 In Eden... someone is waiting, it seems.
+30F6.0 >There is an elevator.
+30F7.0 Go up?
+30F8.0 Go down?
+30F9.0 >This Terminal cannot be used...
+30FA.0 Virtual Girl:
+30FB.0 Hiii, welcome! In virtual space, you can be a hero too!!
+30FC.0 So, what'll it be first?
+30FD.0 Which level would you like?
+30FE.0 LEVEL 1 is {number} Macca, thank you! A level like this is a cinch. Have fun!
+30FF.0 LEVEL 2 is {number} Macca, thank you! You'll be fine. Good luck!
+3100.0 LEVEL 3 is {number} Macca, thank you! ...Hmm... It may be a bit tough. Be careful, okay?
+3101.0 LEVEL 4 is {number} Macca, thank you! ...You won't really die, but don't push yourself.
+3102.0 Oh, you don't have enough money. Bring some more Macca, okay?
+3103.0 In a Virtual Battle, you fight demons in virtual space.
+3103.1 You don't die if you lose. Apart from that it's just like a real fight, so it's good training.
+3103.2 You can earn EXP in safety, but any items you use are really gone, so watch out.
+3103.3 If your HP hits 0, it's GAME OVER.
+3103.4 The goal is to beat the boss of that LEVEL... Quite a feat, if you really can... Got it?
+3104.0 Come again!
+3105.0 Well dooone! Did you have fun?
+3106.0 Stopping already?
+3107.0 Okamoto: What, stopping already?
+3108.0 You did it! Wooow, that's amazing! You beat {demon}!
+3109.0 Want to keep going?
+310A.0 Congratulations! You beat {demon}, so now you're a Virtual Master!
+310A.1 There's nothing left for you to fear! ...In virtual space, that is...
+310B.0 Next is LEVEL 2...
+310C.0 Next is LEVEL 3...
+310D.0 Next is LEVEL 4...
+310E.0 Good luck, then!
+310F.0 Okamoto: All right, that's enough.
+3110.0 So you were the true savior of us mutants all along...
+3111.0 Oh, it's {hero}! How are you?
+3111.1 Sorryyy! Mr. Okamoto told me not to let anybody play for free. And that means you too.
+3112.0 People from Valhalla are forbidden to enter the Center.
+3113.0 {zayin}: Terrible news! Valhalla has been swallowed by the Tyrant Abaddon!
+3113.1 ...It seems the Center did it. They'll stop at nothing now to complete the Thousand-Year Kingdom.
+3113.2 We can't just leave the Center to do as it likes.
+3113.3 Somebody... has to do something...
+3113.4 But where is Abaddon...? Somewhere in the underground world, maybe?
+3114.0 Voice: Hey, you. Aren't you {hero}? It's me. Me...
+3115.0 The great {demon}!
+3115.1 >{race} {demon} appeared!
+3115.2 {demon}: That was awful. I nearly got swallowed by Abaddon along with Valhalla.
+3115.3 Madam was swallowed too, mansion and all. She was good to me, but there was no time to save her...
+3115.4 ...Say, why not make me your ally? I like strong ones like you.
+3115.5 ...Ah, Madam was strong too... Come on, how about it? You won't regret making me your ally.
+3116.0 >{demon} became your ally.
+3117.0 {demon}: You're saying you can't take me as an ally...? ...Next time we meet, we may be enemies.
+3118.0 >Valhalla Area has been swallowed by the Tyrant Abaddon.
+3119.0 Newscaster: This is M.N.N., the Millennium News Network, with the latest news of Millennium.
+311A.0 An old man hard at work in Factory has donated no less than 10000 Macca to the Messian Church.
+311A.1 Mr. Takemura, aged 78, brought the church 10000 Macca, saved bit by bit over 50 years of work.
+311B.0 13 Gaians who tried to build a pagan temple in Holy Town were struck down by Temple Knights.
+311B.1 Pagans who disturb the peace of Millennium must never be forgiven.
+311C.0 Hawk, champion of the Colosseum tournament, has turned out to be {hero}, a citizen of the Center.
+311C.1 He has been issued a new ID card and now lives in the Center.
+311D.0 Here is today's demon report. No area is under a demon warning at present.
+311D.1 The danger level is 1 or below in all areas of Millennium. Let us pray to God for safety today too.
+311E.0 A man who has saved many in Millennium, and may be the Messiah, has come to Valhalla's Colosseum.
+311E.1 He is said to want a fight with {hero}, who is also rumored to be the Messiah.
+311F.0 The Messiah has appeared at last! The place: the Colosseum in Valhalla. The name: {hero}!
+311F.1 He defeated {daleth}, who had lately been calling himself the Messiah.
+311F.2 "...A false Messiah shall appear, and the true Messiah shall defeat him..." So the Church teaches.
+311F.3 {hero}, the true Messiah, has come at last...
+3120.0 Today we must bring you most regrettable news.
+3120.1 {zayin} has betrayed the Center.
+3120.2 {zayin} is spreading completely groundless rumors about the Center.
+3120.3 This is a grave betrayal. Everything he says is a lie
+3121.0 and pure nonsense. You must not believe what he says.
+3122.0 Center Bishop: The Center to {zayin}. Report to the Center at once.
+3122.1 If you do not report by the end of today, we will cut off all air to Holy Town.
+3122.2 Every human life in Holy Town will be lost, but that cannot be helped.
+3122.3 I repeat. The Center to {zayin}. Report to the Center at once...
+3123.0 >The Messian broadcasts have stopped for good.
+3124.0 Stalker: TV here frozen. Show nothing.
+3125.0 {zayin}: ...I will tell you the true aim of the Center that rules Millennium.
+3126.0 The Center says it is building a peaceful Thousand-Year Kingdom, but it is only for a chosen few.
+3127.0 Millennium was built in the first place to pick out those who may go to the Thousand-Year Kingdom.
+3128.0 Once that is done, Millennium is of no more use.
+3129.0 ...It will all be destroyed!
+312A.0 Valhalla Area was already of no more use, so the Tyrant Abaddon swallowed it, and it is gone.
+312B.0 The fate of Valhalla Area will be the fate of every area tomorrow...
+312C.0 {zayin}: ...The Center calls it Factory, but in truth it is a prison camp!
+312D.0 Everyone put in there is made to work until they die.
+312E.0 Unless something is done, there will only be more victims...
+312F.0 {zayin}: Listen to me! The Center had Abaddon swallow Valhalla! And why!?
+312F.1 Because Valhalla was of no more use to the Center!
+312F.2 This concerns you too! The fate of Valhalla will be the fate of Holy Town tomorrow!
+312F.3 The Center is only using the other areas of Millennium!
+312F.4 The only ones who can live in the true Thousand-Year Kingdom... are the people of the Center!
+3130.0 Oh, {hero}. Were you listening? I've decided to stand up to the Center.
+3130.1 I'll tell everyone what the Center is after and make it change its ways.
+3130.2 The Center is wrong now. If this goes on, nearly everyone in Millennium will be abandoned...
+3131.0 {zayin}: ...Factory makes all our goods... Its people are worked to death. Let's help them!
+3131.1 Let's liberate the prison camp that goes by the name of Factory!
+3132.0 ...{hero}, you heard me. I'm going to Factory.
+3132.1 If you have a heart, lend me your strength. To save the people of Factory!
+3133.0 {zayin}: The Council of Elders has finally laid its hands on Holy Town.
+3133.1 They say they'll wipe out a whole area just to be rid of me.
+3133.2 I'll go to the Center. And I'll fight the Council of Elders.
+3133.3 To end the Center's rule over Millennium and its misguided plan for a Thousand-Year Kingdom...
+3133.4 Farewell, everyone...
+3134.0 Voice: Stay back! Do not come near me!
+3134.1 Mutant: Go away! Leave quietly, or you will pay for it!
+3135.0 Voice: ...Wait! ...You are not the ones who seek my life, it seems...
+3135.1 ...Humans, come to the underground world... Will you hear a request of mine?
+3136.0 Ah, you will hear me, {hero}... I am...
+3137.0 Hiruko... My request is this.
+3138.0 Hiruko:
+3139.0 ...Bring back Lord Masakado. Taira no Masakado, guardian of Tokyo, was torn into 6 pieces.
+3139.1 A quarrel among the gods of Yamato made a victim of him.
+3139.2 ...Since Okuninushi of Izumo ceded the land, the Amatsukami had ruled Yamato above the Kunitsukami.
+3139.3 But at the century's end demons came to Yamato too. In the chaos, the Kunitsukami saw their chance.
+3139.4 A chance to overturn the lowly rank of earth gods they had so long put up with.
+3139.5 ...And so the Kunitsukami were to seal away the Amatsukami and take back the land of Yamato.
+3139.6 But the demons made use of the Kunitsukami's dearest wish.
+3139.7 Lord Masakado was torn apart, and the Kunitsukami too were sealed in shrines here underground.
+3139.8 ...But before they were sealed, the Kunitsukami had secretly gathered the pieces of his body.
+3139.9 Each of the sealed Kunitsukami holds a part of his body.
+3139.10 Until the Kunitsukami are unsealed and Lord Masakado revived, Tokyo will know no peace.
+3139.11 ...Nor can I atone for my own crime. I betrayed the Amatsukami and gave the demons their opening...
+3139.12 Will you hear my story once more?
+313A.0 Then will you free the Kunitsukami from their seals and bring back Lord Masakado?
+313B.0 Ohh, you will? I have no power. Do it in my place, without fail. I beg you...
+313C.0 You refuse, you say...? But the time will surely come when you need Lord Masakado's power...
+313D.0 I see... You will not hear me...
+313E.0 Hiruko: To revive Lord Masakado, his mitama is needed too. I have it. It must be put into his body.
+313E.1 You have done well to gather his body. Now, let me put in the mitama.
+313F.0 Hiruko: Lord Masakado has revived...
+313F.1 Lord Masakado: Ohh, strength fills every corner of my body.
+313F.2 ...Hiruko? Is it you who brought me back to life?
+313F.3 Hiruko: My lord, it was the work of {hero}, who stands here before you.
+313F.4 Lord Masakado: I see. {hero}, you have my thanks.
+313F.5 ...Now, Hiruko. We must make haste, must we not?
+313F.6 Hiruko: Let us go to the sealed rock door at once.
+3140.0 Hiruko: Lord Masakado must be revived soon.
+3141.0 Hiruko: You have gathered Lord Masakado's body. Next, it must be joined together.
+3142.0 Mutant elder:
+3143.0 ...This underground world was once the city of Tokyo.
+3143.1 But one great disaster followed another. The city was destroyed and sank deep into the earth.
+3143.2 On top of it they built this thing called Millennium, and the old city was shut in underground.
+3143.3 The Center would not allow us mutants to stay in Millennium, and drove us out.
+3143.4 We barely escaped to the underground world... And we have lived on, kept far from the light.
+3143.5 ...We need nothing, we wish for nothing. Only to have the light once more...
+3143.6 I have let my complaints run on. You were good to hear me out to the end.
+3144.0 ...What? A great tower has appeared on the surface?
+3144.1 I think that is the tail of the Tyrant Moloch. Moloch himself should be in the demon world.
+3144.2 Take this. It is used to go to the demon world.
+3144.3 >The elder handed you the {item}.
+3144.4 Mutant elder: They say there are 7 Pillars in all. With just 1 you can do nothing.
+3144.5 Then I shall entrust it to you...
+3145.0 Will we never live on the surface again...?
+3146.0 Mekata: ...It has been a long time, {hero}... It's me... Though I suppose you don't remember me.
+3146.1 I have heard all about you. Your power is even greater than I thought. Has your memory come back?
+3146.2 It seems the time has come to tell you the truth about yourself.
+3146.3 ...But first, I have a request.
+3146.4 Do you remember the woman who came from the Center to see you? She is a prisoner in Factory now.
+3146.5 Won't you rescue her? She went out to look for a missing boy, and the Center calls it desertion.
+3146.6 Please, {hero}. Rescue her. Then I will tell you everything...
+3146.7 To get to where she is, you have to go through the underground world.
+3146.8 Ask the man in the westernmost street of the passage from Valhalla to the Center. He should know.
+3146.9 Please. You are the only one I can count on.
+3147.0 To get to where she is, you have to go through the underground world.
+3147.1 Ask the man in the westernmost street of the passage from Valhalla to the Center. He should know.
+3147.2 Please. You are the only one I can count on.
+3148.0 Mekata: Hurry and rescue {heroine}. Please.
+3149.0 Mekata: Ohh... {hero}? You came all the way into {demon}'s belly?
+3149.1 I never thought the Center, no, the Council of Elders, would have {demon} swallow Valhalla.
+3149.2 They didn't want us to meet. They knew I was hiding in Valhalla, but they could not find me.
+3149.3 And the Center had no more need to make use of Valhalla.
+3149.4 So they had the Tyrant {demon} swallow it.
+3149.5 That way they could be rid of me, a nuisance, and a used-up area, both at once.
+3149.6 But if there are two of you, then you rescued {heroine} from the prison camp for me.
+3149.7 Then I will tell you the truth too.
+314A.0 Mekata:
+314B.0 {hero}, in short, you are a human the Center made to be its savior.
+314B.1 After the Great Destruction, the world lay in ruins.
+314B.2 To save the people, the Messian Church set out to build a Thousand-Year Kingdom: TOKYO Millennium.
+314B.3 Then they waited for the savior to appear. But the savior they longed for... never came.
+314B.4 So the Center's Council of Elders tried to make the savior they wanted with their own hands.
+314B.5 And that, {hero}, is you.
+314B.6 At the same time, four others were made with biotechnology, to be around you.
+314B.7 {beth} was your partner.
+314B.8 {gimmel} was the Messiah of a virtual world, a test of the Thousand-Year Kingdom.
+314B.9 {daleth} was the Anti-Messiah, to be defeated and so add to the savior's charisma.
+314B.10 And {zayin} was to keep watch over you...
+314B.11 But you alone are different.
+314B.12 A human egg was strengthened in the bio-lab, then moved into the body of a fine young woman.
+314B.13 That is how you were born.
+314B.14 You were soon parted from the woman who bore you, and in one day grew more than ten years...
+314C.0 Do you want to hear my story again?
+314D.0 {heroine}: ...Y-you can't mean... No... That can't be...
+314D.1 Mekata: ...Yes. {heroine}'s child is {hero}.
+314D.2 {heroine}: ......
+314E.0 Mekata: I too followed the Center's orders without a single doubt, but...
+314E.1 this Messiah Project was more than I could stand...
+314E.2 Making a savior to suit themselves, ...using my daughter for the project, all of it.
+314E.3 With Hanada's help I erased your memory, set off a bomb scare in the Center, and escaped.
+314E.4 {heroine}...
+314E.5 I wanted to take you too, but there was no time to erase the Temple Knight memories they gave you.
+314E.6 But you went out to look for {hero} yourself. That, even I had not expected.
+314E.7 Now, everything the Tyrant {demon} swallowed will soon vanish.
+314E.8 It seems this is the end for me as well. You two, hurry and get away.
+314E.9 Take the {item}. It will give {demon} a solid body. Defeat him and escape.
+314E.10 >You got the {item}.
+314E.11 Mekata: Farewell, my finest work, Prototype 1... Farewell, my dearest daughter...
+314F.0 {heroine}: Wait! Tell me more! You, my father...? {hero}, my child...? What does it all mean!?
+3150.0 Tell me more! Don't just disappear on me! ...You coward!!
+3151.0 {demon}: Not that way! Right. Go right.
+3152.0 {demon}: The scent is coming from the left.
+3153.0 {demon}: Go forward, then right.
+3154.0 {demon}: Go right, to the stairs at the back. The scent is coming from the floor below.
+3155.0 It seems someone was trying to open the way to the demon world here.
+3155.1 Use the four dolls to open the way to the demon world?
+3156.0 Use the {item}?
+3157.0 You set down the {item}.
+3158.0 The way to the demon world failed to open, it seems...
+3159.0 The way to the demon world is open.
+315A.0 Go to the demon world?
+315B.0 Leave the demon world and return to Millennium?
+315C.0 There is no going back to Millennium now.
+315D.0 Petersen: ...Did you come here from the world of the living? Then do you know where my beloved is?
+315D.1 ...My beloved, Siren, was carried off to the world of the living by someone.
+315D.2 They must mean to use her song to control people as they please.
+315D.3 ...In truth, her song made a captive of me too, at first. But in time we came to love each other.
+315D.4 We were together for so long.
+315D.5 I am only a spirit now. There is nothing I can do. It is so sad... so bitter...
+315E.0 Please, take me to her. I beg you.
+315E.1 >Take Petersen to Siren?
+315F.0 Petersen: You will take me? Thank you.
+315F.1 There is nothing I can do, but I will come with you.
+3160.0 Petersen: Of course. I am sorry to have asked the impossible...
+3161.0 Petersen: Please, take me to Siren soon...
+3162.0 Petersen: Thank you. Because of you, we are happy together. She is singing a song of joy.
+3163.0 >Set is sealed and asleep.
+3164.0 >Set's body is stirring faintly.
+3165.0 >Set has already flown away.
+3166.0 Gomory: We have to seal Set. Are you going to get in my way!?
+3167.0 Gomory: You let Set get away... Now Satan will be revived.
+3168.0 Louis Cyphre: I could not prevent Set's awakening... So Satan will be revived after all...
+3169.0 >Set is about to awaken...!
+316A.0 >Set flew away...
+316B.0 Arcadia citizen: I came from Arcadia Area in search of the spell of immortality.
+316B.1 Could it be here? If we had it, Arcadia would become a true ideal world.
+316C.0 Arcadia citizen: Where am I? I've come to a strange place. It's as if my body were gone.
+316D.0 Junk shop: ...Hold on. Since you came all this way, I'll give you something good. Keep coming back.
+316E.0 >The {item}
+316F.0 began to shine.
+316F.1 Set down the {item}?
+3170.0 was set down.
+3171.0 You used nothing.
+3172.0 >There is an altar stone here...
+3173.0 rests on it.
+3174.0 >Go to the demon world?
+3175.0 >The {item} began to shine.
+3175.1 {hero} and the others set down the {item}.
+3177.0 Crowley:
+3178.0 A FULL MOON, the perfect night for a sabbath, and Lucifer has forbidden me to hold one.
+3178.1 Uoooh, I'm all pent up! I'll make a blood offering of you!
+3179.0 ...Gaah... I thought in the demon world I could have all the sabbaths I wanted...
+317A.0 >Crowley is gone...
+317B.0 >The gate of Tiferet. It has 2 keyholes.
+317C.0 You put the {item} in the keyhole.
+317D.0 The gate of Tiferet opened.
+317E.0 You do not have the other key.
+317F.0 >The gate of Tiferet is shut.
+3180.0 >
+3181.0 Enter Tiferet?
+3182.0 >Leave Tiferet?
+3183.0 Gomory: Hmm, so you are {hero}.
+3183.1 No wonder Lord Lucifer has his suspicions.
+3183.2 I am Gomory. I serve the Great Tyrant, Lord Lucifer.
+3183.3 By Lord Lucifer's command, I am to take you to Keter Castle. Now, come along.
+3184.0 Louis Cyphre: {hero}, I have come today to bid you farewell.
+3184.1 This is where we part forever.
+3184.2 Because I am going to take your life!
+3185.0 {demon}: Ho ho ho ho! So you came strolling right up to me.
+3185.1 Lord Lucifer has thought far too highly of this brat.
+3185.2 You could never be Satan. Still less the Messiah.
+3185.3 You are only a foolish human.
+3185.4 I shall give you a death fit for a foolish child of man!
+3186.0 It seems you were no mere child of man.
+3186.1 Satan or Messiah, I do not care which.
+3186.2 With that power, give me back my true form... Ishtar, fair goddess of rich harvests...
+3187.0 Louis Cyphre: Are you all right, {hero}?
+3187.1 Astaroth... To think he would take my shape.
+3187.2 I did tell him that cheap tricks would not work on you.
+3187.3 Still, to defeat even Astaroth. You are strong. I want that power of yours more than ever.
+3187.4 Come with me, toward the chaos that will bring a new rebirth.
+3188.0 I see!
+3189.0 Then I will be waiting at Keter Castle. Come soon.
+318A.0 Heh heh, so our paths were never to meet. A pity.
+318A.1 I did not want you for an enemy... The next time we meet will be your last.
+318B.0 {zayin}: {hero}, you met the Great Tyrant Lucifer. You heard what he had to say.
+318B.1 You haven't accepted Lucifer's offer, have you?
+318B.2 He wants to stop a peaceful world from being born. So he means to destroy Millennium first.
+318B.3 The Council of Elders did go too far, but people were able to survive because of Millennium.
+318B.4 I can't let him destroy Millennium. There have been more than enough victims already.
+318C.0 {hero}, won't you help me?
+318C.1 Let's defeat Lucifer, rebuild Millennium, and make a true Thousand-Year Kingdom, at peace for all.
+318C.2 Help me! {hero}!
+318D.0 You'll lend me your strength! Thank you! Let's build a new, true Thousand-Year Kingdom.
+318E.0 But Lucifer means to destroy Millennium completely.
+318E.1 It seems he is going to awaken Set, who sleeps in Tiferet in the demon world.
+318E.2 I can't leave Eden. It is still unfinished.
+318F.0 I'm sorry to ask, but will you go to where Set is?
+318F.1 Find out what Lucifer's minions are plotting...
+3190.0 {zayin}: {hero}...
+3191.0 {zayin}: ...I see. So Set has revived... Set... revived...
+3191.1 I feel as if I'm about to remember something... Set may be flying here, to me...
+3192.0 Let us fight together to win true peace! {hero}!
+3193.0 And {hero}! It seems you too are on the side of the destruction Lucifer is plotting.
+3194.0 ...It seems you two are not people who can stay in Eden. A pity. Then you will have to leave.
+3194.1 Like Adam and Eve of old, you will be driven out of Paradise. Farewell! {hero}!
+3195.0 >{hero} and the others
+3196.0 were thrown out of the Center!
+3197.0 {zayin}: {hero}, I finally know who I am.
+3197.1 Why I was born into this world, what I am to do, and where I am going.
+3197.2 Now I take back my true form. Look, my... my lost half has come to me.
+3198.0 {demon}: I am Satan. I was sent into this world to judge men and demons.
+3199.0 You who defile Paradise! Fall!
+319A.0 To the bottom of the abyss!
+319B.0 were cast down into the underground world!
+319C.0 STEVEN: So Satan appears, and at once he treats you badly. But you have no time to rest.
+319D.0 On Lucifer's orders, Moloch has filled Kuzuryu with energy. Now it is about to go on a rampage.
+319E.0 Please get rid of Kuzuryu. If you don't, there will be terrible trouble.
+319F.0 Look. He is on the move already, it seems.
+31A0.0 And inside the Ark, you see, there is... the Megido Ark.
+31A0.1 The Megido Ark is a powerful light of energy. If it is fired, everything on the surface will vanish.
+31A0.2 Satan will do it without a moment's doubt... It is the will of the one God. No one will stop him.
+31A1.0 Gomory: Satan has revived at last. Lord Lucifer is waiting. Come to Keter Castle, quickly.
+31A2.0 Lend your strength to my judgment. Let us bring divine punishment on the Tyrant Lucifer.
+31A3.0 >{race} {demon} became your ally.
+31A4.0 If you have no room for allies, part with one and come back here. Do not forget. Be sure of it.
+31A5.0 I have waited for you, {hero}. Let us go, for the sake of a new world!
+31A6.0 Cherubim: The gate of Eden opens only to the chosen. We can tell who is chosen.
+31A6.1 Thou art...
+31A7.0 not one of the chosen. Thou mayest not enter Paradise.
+31A8.0 Ohh, truly one of the chosen. Come, enter Paradise.
+31A8.1 >Thanks to the Houri's Hagoromo, you got past the Cherubim's check.
+31A9.0 Cherubim: Welcome, chosen one. The paradise of Eden awaits thee always.
+31AA.0 Cherubim: ...Thou art {hero}. Long hast thou deceived us.
+31AA.1 But no more. We will not be fooled again. Never shalt thou enter Paradise.
+31AB.0 Gabriel: Now, go to {zayin}, quickly. He is waiting for you.
+31AC.0 Gabriel: This is no place for the likes of you.
+31AC.1 ...{zayin} is to the south. Go and see him.
+31AD.0 Gabriel: This place is still unfinished. You cannot go in.
+31AE.0 ...If you want {zayin}, he is to the south. Go and see him.
+31AF.0 >Go inside?
+31B0.0 {demon}: So you have beaten all of the Twelve Divine Generals under me.
+31B0.1 But by Lord Lucifer's command, you shall not pass!
+31B1.0 {demon}: So you are {hero}.
+31B1.1 By Lord Lucifer's command, I will test your strength!
+31B2.0 {demon}: Lord Lucifer told me to let no one pass who could not beat me. You won. You may pass.
+31B2.1 Now go. Go to Lord Lucifer.
+31B3.0 That I, the Wisdom King {demon}... should lose to a mere human and his familiars...
+31B3.1 ...Lord Lucifer... Long may you reign...
+31B4.0 {demon}: {race} {demon} is here! On my name as one of the Twelve, you shall not pass!
+31B5.0 {demon}: {hero}! {race} {demon} will test your strength!
+31B6.0 {demon}: You win. You are as strong as they say. Now, you may pass.
+31B7.0 ...{race} {demon}... falls... here...
+31B8.0 {demon}: I am Dainichi Nyorai. To all who pray to me, be they good or evil, I grant salvation.
+31B9.0 Art thou a tool of the one God, who hunts the strange and saves only the chosen? Take my light!
+31BA.0 Thou hast killed beyond number, and yet it seems thou canst receive my salvation.
+31BA.1 Know thine own evil deeds, and forget them not.
+31BB.0 {demon}: I am with thee now.
+31BC.0 {demon}: {hero}, is it? Forget not the karma of all thy killing.
+31BD.0 {beth}: Why are you here, {hero}? Y-you can't be...
+31BD.1 Oh, thank goodness. You are not dead.
+31BD.2 But I am dead, so I can't help you anymore... ...No, there is one thing I can still do.
+31BD.3 I give you the last of my strength...
+31BE.0 ...Now I can never see you again.
+31BE.1 But I'm glad I could see you once more, and help you once more.
+31BE.2 Goodbye... {hero}...
+31BF.0 Man's spirit: Only after I died did I see how sinful I was. I came to repent before {demon}.
+31C0.0 Man's spirit: They say {demon} saves even the wicked. I'm so grateful.
+31C1.0 {demon}'s spirit: You! {hero}!
+31C1.1 Because of you, I couldn't go to the Center.
+31C2.0 Gaian's spirit: I was struck down by the Center's Temple Knights.
+31C2.1 They wanted to wipe the Gaian faith off the face of the earth.
+31C3.0 's spirit: The Gaians used demons to lay waste to all of Millennium.
+31C3.1 The church in Holy Town was attacked too. I grieve more for the church than for my own life.
+31C4.0 Ozawa: I ruled Shinjuku in peace after the Great Destruction. Then came a wicked demon user.
+31C4.1 They broke the peace and took my life.
+31C4.2 And when I fell down here... even my old henchmen shut me out.
+31C5.0 Ozawa's thug A: We did just what Ozawa said, then a missile came and kaboom. What a mess.
+31C5.1 Ozawa's thug B: That Ozawa went and lived on without us. It pissed me off, so I don't talk to him.
+31C5.2 And he's an old geezer. We got nothin' to talk about.
+31C5.3 Fat man: I'm hungry...
+31C6.0 Gotou: My plan was perfect. It was so close to success... And two strange people made it fail!
+31C7.0 {demon}: {hero}, hear me. Let me regain my true form in this place. I beg you.
+31C7.1 >Do as {demon} asks?
+31C8.0 {demon}: A-at last! My true form returns to me! Ho ho ho ho ho!
+31C9.0 {demon2}: Free at last! I am the Majin {demon2}. {hero}, thank you!
+31CA.0 >{demon2} went away.
+31CA.1 {demon}: ...I am the {race} {demon}.
+31CA.2 Long ago the one God took my freedom from me and fused me with {demon2}.
+31CA.3 And so I was debased into the form of the Tyrant Astaroth.
+31CA.4 At last I have my true form back.
+31CA.5 {hero}, I can never thank you enough. Truly, thank you.
+31CB.0 >{demon}'s radiance filled the bodies of {hero} and the others with strength.
+31CC.0 {demon}: In truth I would like to stay and make the demon world rich... But for now I follow you.
+31CD.0 {demon}: Why, {hero}. How good of you to come.
+31CD.1 The seas of the demon world too are growing rich again.
+31CE.0 >A Houri is bathing.
+31CF.0 Take the Houri's {item}?
+31D0.0 You got the {item}.
+31D1.0 >The Houri is looking for her Hagoromo.
+31D2.0 Houri: Ah, what you have there is my Hagoromo. Please give it back.
+31D2.1 >Give the Hagoromo back to the Houri?
+31D3.0 Houri: Oh, thank you. It went missing while I was bathing, and I was at my wits' end.
+31D4.0 Houri: Thank you so much for giving it back. I am sure something good will come to you.
+31D4.1 Goodbye, then...
+31D5.0 Houri: No... How cruel. Without it I cannot leave this place.
+31D6.0 >The Houri is gone.
+31D7.0 {demon}: Welcome to my Tower of Chokmah. So you are {hero}. You are quite strong, it seems.
+31D7.1 But are you a human fit to set foot in the Tower of Chokmah, the source of intellect?
+31D7.2 If you are truly a man of intellect, you will be able to do as I say.
+31D7.3 First, to celebrate your coming this far, I shall give you 999999 Macca.
+31D8.0 >Accept 999999 Macca from {demon}?
+31D9.0 {demon}: I see, money does not interest you. Then I shall raise your level by 10.
+31DA.0 >Do as {demon} says?
+31DB.0 {demon}: I see. When you are that strong, raising your level does not interest you either.
+31DB.1 Then I shall give you the whole world. Satan and Lucifer will both kneel before you.
+31DC.0 You did well not to be tempted. Then I shall fight you!
+31DD.0 >{demon}'s magic made {hero} nod!
+31DE.0 {heroine}: No! {hero}! Don't fall for {demon}'s temptation!
+31DE.1 >{hero} came to his senses just in time!
+31DF.0 {demon}: Fwahahahaha! You fell right into my trap! Fools, begone from this world!
+31E0.0 ......
+31E1.0 {demon}'s voice echoes inside {hero}'s head!
+31E1.1 {demon}: A wretch like you is not even worth keeping alive! Die!
+31E2.0 {demon}: {hero}, child of man. I will test whether you may pass through here.
+31E2.1 {hero}, is your Wisdom 15 or more?
+31E3.0 {demon}: {hero}, have you raised your Wisdom a little? Is it 15 or more?
+31E4.0 Your Wisdom is indeed 15 or more.
+31E5.0 Liar! Fool! If you want to pass with no more Wisdom than that, beat me first!
+31E6.0 Then I will let you pass. Beyond the wall is the land of Keter.
+31E6.1 There stands Keter Castle, where the Great Tyrant Lucifer dwells.
+31E7.0 {demon}: Then raise your Wisdom and come again.
+31E8.0 {demon}: My Tower of Chokmah, is it? For now, I shall go along with you.
+31E9.0 {demon}: {hero}, I am glad to see you well. Are you going to Keter Castle?
+31EA.0 >Go to the land of Keter?
+31EB.0 {demon}: What a sorry state that man is in. He cannot even talk to me. Come back another time.
+31EC.0 Demon-world man: This is the Tower of Chokmah. Its master is the magnificent Lord Mara.
+31ED.0 >Mara's magic
+31EE.0 keeps it shut.
+31EF.0 is already gone.
+31F0.0 Woman: Factory is the area that produces everything Millennium needs.
+31F1.0 Woman: Crowds of people were brought to Factory by force and made to work.
+31F2.0 Man: Work is my joy. Work is my reason to live.
+31F3.0 ...Can it be that you see the watchtower?
+31F4.0 So you do see it...
+31F5.0 You... You're not very bright, are you?
+31F6.0 Man: So you can see that watchtower.
+31F6.1 Everyone here works because the singing that comes from that tower controls them.
+31F7.0 Man: The singing from the watchtower has stopped. Now everyone is free.
+31F7.1 To work or not to work, that is for each of us to decide.
+31F8.0 Man: Work was hard today... I'll do my best tomorrow too...
+31F9.0 Man: Why were we doing such hard work for nothing?
+31FA.0 Blessed are those who work. To those who work hard, God holds out His saving hand.
+31FB.0 You must not stop working. If no one worked, everyone in Millennium would be in trouble.
+31FC.0 The Center Bishop governs Millennium truly splendidly.
+31FC.1 I have heard, though, that there are people who give the Center Bishop advice...
+31FD.0 I have heard that Macca is money made by demons.
+31FD.1 I think it is wrong to use such money in Millennium, the kingdom of God.
+31FE.0 ...I can't trust anyone anymore... The only thing I can trust is Macca.
+31FF.0 Our daughter is an excellent girl. She even became a Temple Knight.
+3200.0 {heroine} was such a good girl. Why did she leave the Center without permission?
+3201.0 {heroine}: Father? Mother? Don't you know me?
+3201.1 What's wrong with you two? Come on! Answer me!
+3202.0 {heroine}: You're both acting strange. Have you forgotten me? That can't... ...I can't believe it.
+3203.0 The explosion we had a while ago was nothing very serious.
+3203.1 But it cut the communication lines inside the Center, so for a time there was great confusion.
+3204.0 One of the five finest Temple Knights might be the Messiah.
+3204.1 That is what people used to say...
+3205.0 They say that of the five Temple Knights, it was {daleth} who was the true savior...
+3206.0 I hear that the savior has come to Valhalla.
+3207.0 Is the true savior {hero}, or is it {daleth}?
+3207.1 That, I suppose, only God knows...
+3208.0 Defend the Center! Drive out the demons!
+3209.0 The Messiah has come at last. O Messiah {hero}, save us!
+320A.0 ...
+320B.0 The teachings of God are always right.
+320B.1 Those to whom they look wrong have something wrong in their own hearts.
+320C.0 I cannot go to Eden yet.
+320C.1 It must be because my deeds are not pleasing to God.
+320D.0 I cannot board the Ark. But God will save me someday.
+320E.0 All who believe in God will surely be saved.
+320E.1 The day of salvation is near. Come, let us pray together.
+320F.0 Why can't I go to Eden? Can even God make mistakes?
+3210.0 Why can't I board the Ark!? This is absurd! ...That Ark must be a fake!
+3211.0 God never holds out His saving hand to those who do not serve Him.
+3211.1 You must never, at any time, forget to serve God with all your heart.
+3212.0 I have done a great deal in the service of God.
+3212.1 It's about time He held out His saving hand to me...
+3213.0 I thought we'd be saved if we served God!
+3213.1 If they won't let me board the Ark, I'm done believing in the Messian Church!
+3214.0 Elf: This is Tiferet, the liveliest place in the demon world.
+3215.0 Elf: I saw Set fly off. Where could he have gone?
+3216.0 Elf: To think that Kuzuryu would move... What will become of the demon world?
+3217.0 Demon-world woman: The mountains of the demon world have started moving lately. See? Over there.
+3217.1 I heard that's the body of Kuzuryu.
+3218.0 Demon-world woman: Did you see Set fly away?
+3218.1 He flew as if somebody had called him, didn't he?
+3219.0 Demon-world woman: So those moving mountains really were Kuzuryu.
+321A.0 Dryad: Welcome to the town of Tiferet.
+321B.0 Dryad: It looks like Abaddon is gone. Now Tiferet will be lively again.
+321C.0 Demon-world woman: Tiferet is a word that means beauty. The perfect place for a beauty like me.
+321D.0 Demon-world woman: Kuzuryu on the move. We haven't had anything this big in ages.
+321E.0 But space is warped at the entrance to the Beriah Corridor, so nobody can get in...
+321F.0 And the gate to the Yetzirah Corridor is shut, so nobody can get in there either...
+3220.0 What on earth is going on?
+3221.0 Elf: Set, next to the town... No one knows how long he has been sealed...
+3222.0 Elf: Set's seal has been broken...
+3223.0 {demon}: That earthquake... So Kuzuryu is rising at last!
+3223.1 Curse you, Lucifer. Even after death you had a move ready.
+3223.2 Ohh! {hero}, look at this! Kuzuryu, in the underground world!
+3224.0 {demon}: Eden is in danger. We must go back at once.
+3225.0 {demon}: ...Are you two all right?
+3225.1 This is the control room of the Ark. Eden is a part of the Ark, and...
+3226.0 No, there is no time to explain. Kuzuryu has begun to destroy Millennium. The Ark must take off now.
+3227.0 {demon}: Are you surprised? The Ark is now in space, far above Millennium.
+3227.1 The Ark has left your mother planet.
+3227.2 On board are the people chosen to build a new world.
+3227.3 The Ark has one more duty. The true Great Destruction, done for the sake of rebirth... the Erase.
+3227.4 A powerful light of energy, the Megido Ark, will bathe the surface and wipe out all that is evil.
+3227.5 Man has made many mistakes. The ruined world of today is the result.
+3227.6 If all the survivors tried to build a new world, they would only repeat those mistakes...
+3227.7 Better humans, who understand the truth, are chosen to bear the new world. All else is Erased.
+3227.8 This is the judgment I carry out by command of the one God.
+3227.9 ...Now, I fire the Megido Ark and carry out the Erase!
+3228.0 >The Erase by the Megido Ark is carried out.
+3229.0 {demon}: The Erase is over.
+322A.0 {demon}: That earthquake was Kuzuryu awakening.
+322A.1 But if all 9 heads were to move, the surface and the demon world would both be destroyed.
+322A.2 So I will move just 1 head and have it destroy Millennium.
+322B.0 {demon}: Now Millennium will be destroyed... Oh, ohh! Satan, so you had built an Ark!
+322C.0 {demon}: He must mean to escape in the Ark with the chosen humans, then lay waste to the surface.
+322C.1 I will not let you, Satan. We must board the Ark at once.
+322D.0 >{demon} warped {hero} and the others away.
+322E.0 {demon}: ...We are here. That warp used too much of my strength. Forgive me, I must rest a little.
+322F.0 >{demon} returned to the COMP.
+3230.0 STEVEN: Kuzuryu has risen at last.
+3231.0 All goes to plan even after his death. That's Great Tyrant Lucifer... But there's no time for that.
+3231.1 If you don't want to die, you'll have to defeat Kuzuryu.
+3232.0 Well, do your best.
+3233.0 Now, off you go.
+3234.0 STEVEN: Well done! {hero}!
+3234.1 I was right to pick you and give you the Demon Summoning Program.
+3235.0 But Satan may be a step ahead. Look. He had a means of escape ready.
+3236.0 STEVEN: Satan had the Center build an Ark. Eden is inside it too.
+3236.1 The Ark has flown off with the people chosen to build a new world...
+3237.0 The surface, Millennium, the underground, the demon world. The one God has abandoned them all...
+3237.1 {hero}, I will give you one last chance. Come to a Terminal, any one will do.
+3238.0 ...But this is not the end. Lucifer may not be the only one who wants to destroy this world.
+3238.1 Go to Eden. If you don't hurry, it will be too late to undo.
+3239.0 Mutant: Look at that mountain.
+323A.0 They say that mountain is the body of Kuzuryu, who holds up the world. It appeared all of a sudden.
+323B.0 Mutant: Kuzuryu started to move and went off somewhere.
+323C.0 >The gate of Eden will not open anymore.
+323D.0 {demon}: Only humans able to live in the new world may board the Ark. Why art thou here?
+323D.1 We chose better humans, who revere and obey God, and will not wreck the new world with violence.
+323D.2 Thou dost only destroy and kill, and fuse demons by heathen arts. No such sinner boards the Ark!
+323E.0 {demon}: So thou hast come...
+323E.1 Born of a shallow attempt to make a savior, against God's law of life... Thou child of demons.
+323E.2 To twist God-made life is the height of arrogance. {demon}, highest king of life, forgives it not!
+323F.0 {demon}: Born against God's will, a summoner of demons, ever at war. Truly a child of demons.
+323F.1 Child of demons, dost thou heed demon voices, lead a demon horde, and raise a demon blade to me?
+323F.2 Begone!
+3240.0 >{demon} has already been defeated...
+3241.0 Voice: {hero}, enter.
+3242.0 Lucifer: Satan is beyond this door. No one but me can open it. Stand back a little.
+3243.0 Lucifer: Now the door will open.
+3244.0 >{hero} heard Lucifer's voice inside his head.
+3244.1 Lucifer's voice: No one but me can open this door. Summon me.
+3245.0 Satan: {hero}, false savior. So you have come this far at last.
+3245.1 But here you will meet your end.
+3245.2 Be glad the Megido Ark will not burn your corpse. Or would you rather perish with the world?
+3245.3 Lucifer: Satan!
+3245.4 I will not let you fire the Megido Ark! You shall not wipe out everything to make an ideal world!
+3245.5 Satan: Lucifer, God charged you with the true Great Destruction by Kuzuryu. What are you doing?
+3245.6 To think you would sink to being a servant of humans, of all things.
+3245.7 Lucifer: I destroy to free demons and humans from the one God's rule, and bring forth a new world!
+3245.8 I once gave humans wisdom so that they might rule themselves. And the surface became their land.
+3245.9 Satan: And what came of it? Imperfect humans, given wisdom, lived for violence and destruction.
+3245.10 Was that what you were after, Lucifer?
+3245.11 Lucifer: A mere tool of the one God could never understand what I think.
+3246.0 Satan: {hero}, like you, I am a human made according to the Center's plan.
+3246.1 Why was I, who was {zayin},
+3246.2 better than {beth},
+3246.3 better than {gimmel},
+3246.4 better than {daleth},
+3246.5 and better than you?
+3247.0 {zayin}: ...God had abandoned TOKYO Millennium.
+3247.1 He knew that an ideal world could never be as long as the humans of today were in it.
+3247.2 So though Messians and angels tried to build the Thousand-Year Kingdom, God sent no savior.
+3247.3 The Council of Elders tried to make the savior who never came. That was the Messiah Project...
+3247.4 The project's fifth human, {zayin}, that is, me, was meant to have the finest abilities of all.
+3247.5 Because I was a soul sent by God.
+3247.6 Not the savior, but an incarnation of Satan, the judge. TOKYO Millennium, archangels, men, demons...
+3247.7 God sent me to judge them all.
+3247.8 And to judge the human who defies God most strongly... {hero}.
+3247.9 I'm truly sorry that I have to judge you. I wanted you to go to the new world... But it's too late.
+3247.10 ...Goodbye... {hero}...
+3248.0 Satan: ...Now, {hero}, take God's judgment, and fall into hell for all eternity!
+3249.0 Satan: ...You withstood even God's judgment... Wh-what will you do now...? Where will you go...?
+324A.0 Voice: Well done, Satan. Bring {hero} with thee and come before me.
+324B.0 Voice: {hero}, thou hast fought well.
+324C.0 Voice: {heroine}, thou hast fought well.
+324D.0 Voice: All your battles have served my own work.
+324E.0 Voice: Who is it!? Who has defeated Satan? Come before me and show thyself.
+324F.0 Voice: Ye who defeated my servant Satan...
+3250.0 Voice: who defeated Tzabaoth, Shaddai and Elohim, the parts of my own spirit...
+3251.0 Voice: who made sport of lives beyond counting, ye accursed ones...
+3252.0 >Go to the one who is speaking?
+3253.0 YHVH: Praise my name. Praise my name, full of glory and without equal.
+3254.0 {hero}. {heroine}.
+3254.1 At last ye show yourselves before me, accursed children of man.
+3254.2 {hero}, thou art a wicked human, made in defiance of my law of life.
+3254.3 {heroine}, thou art the one who gave her own body to make a wicked human.
+3254.4 Ye both broke my law of life. For your sins on the way here, ten thousand deaths cannot atone.
+3254.5 I will give you death, torment you in hell, and curse and punish you to the last of your rebirths.
+3255.0 Now, be struck by my thunder and fall into hell! Burn in everlasting fire!
+3255.1 Demons! And humans who joined hands with demons!
+3256.0 YHVH's voice: Accursed ones, ye have committed the greatest sin at last. To destroy me, the Creator.
+3256.1 Now that ye have destroyed me, the father of all things, ye have nothing to lean on or cling to.
+3256.2 Ye have slain even Lucifer, king of the demon world. What will ye do, all alone?
+3257.0 Lucifer.
+3257.1 At last thou comest before me, with {hero} and {heroine} beside thee.
+3257.2 Against my command, thou didst not work the Great Destruction, but had Kuzuryu ruin only Millennium.
+3257.3 It seems not a shred is left of the pride thou hadst as an archangel.
+3257.4 Lucifer: Archangel? What pride is there in being God's slave? I do what I want to do.
+3257.5 Do you still think anyone will obey if you command it in God's name? Your age is over.
+3257.6 God's cycle of making, destroying and remaking is over. A future without God may be only Chaos.
+3257.7 But true rebirth lies within it! We will beat you, step over your corpse, and go on to the unknown!
+3257.8 YHVH: Demon or human, ye are only things made by my hand.
+3257.9 Your blades cannot so much as scratch me.
+3258.0 YHVH's voice: Ye have won. A Creator beaten by His own creations shall simply fade away.
+3258.1 I could not bear to watch the world that moved under my law fall into confusion.
+3258.2 Who will rule that new but troubled world? Lucifer?
+3258.3 Will {hero} and {heroine} be worshiped as its saviors?
+3259.0 {hero}, {heroine}. Ye have done well to come to me. Ye are the true saviors.
+3259.1 And Satan.
+3259.2 Thou hast done my judgment well. The world lit by Megido shall fill with my servants and thrive.
+325A.0 Satan: ...Lord, my judgment is not yet over. The last to be judged is...
+325A.1 the one and highest God, my Creator, Y H V H.
+325A.2 YHVH: Satan, thou who judgest! Wouldst thou judge even me? Thou, a created thing!
+325B.0 YHVH's voice: To think that I am judged by my own creation.
+325B.1 Ye have left my hands. Without the help of my unseen hand, can ye find the path to take?
+325C.0 Remember this. Man is not strong enough to live with nothing to lean on or cling to.
+325C.1 Each time man seeks salvation in me, the great will of the universe shall bring me forth again...
+325D.0 Bartender: Welcome.
+325E.0 What can I do for you?
+325F.0 What will you drink?
+3260.0 >There are no other customers.
+3261.0 >Talk to whom?
+3262.0 Come again.
+3263.0 Working man: I dig up parts of old machines that are buried on B3 here.
+3263.1 But now there's demons down there. I can't work, and I don't know what to do.
+3264.0 Working woman: Here in Factory, the west farm raises Deminandi for food.
+3264.1 But lately those Nandi have been going wild. It's dangerous.
+3265.0 Drunk worker: Did a real good day's work again today. I'm a model worker, I am.
+3266.0 Shady man: Everybody who works in this area looks happy. Do they like working that much...?
+3267.0 Working man: Now that you've beaten {demon} for us, I can go back to my work site.
+3268.0 Working woman: {demon} is a Demonoid, made from Nandi for food.
+3269.0 Working man: From now on I'll work all my life, for {hero} and for everybody.
+326A.0 Working woman: So you're the Messiah, {hero}... It's like a dream to meet you...
+326B.0 Drunk worker: Y'know, there ain't no worker fine ash me. I'm real sherious, I am.
+326B.1 Don' look at women or gamblin', hardly ever touch a drop... 'Cause I'm alwaysh workin'.
+326C.0 Working man: At the site I worked on the other day, I dug up a sign that said "Akihabara".
+326D.0 Drunk worker: They say there'sh an underground world or somethin' down under here.
+326D.1 But we dig all these holes and it never turns up. I bet it's all jus' a lie,
+326E.0 that's what.
+326F.0 ...
+326F.1 Damn it, my head hurts again. Guess I ain't had enough to drink yet...
+3270.0 Shady man: I hear a woman escaped from the prison camp here.
+3270.1 They say she came from the Center. But how did she come to her senses... Oops. I'd better shut up.
+3271.0 Shady man: It's no use asking about Factory in Factory.
+3271.1 Everyone here is being controlled... Oops, I almost said it again.
+3272.0 Working man: Plenty are leaving Factory, but I'm staying here.
+3272.1 If Factory stopped running, nobody in Millennium could live.
+3272.2 ...Besides, I don't mind working all that much...
+3273.0 Bartender: Welcome.
+3274.0 How may I serve you?
+3275.0 This is what we have. What would you like?
+3276.0 >There are no other customers.
+3277.0 >Talk to whom?
+3278.0 We hope to see you again...
+3279.0 Demon-world man: Siren lived with her lover in the southeast, but she was carried off.
+327A.0 Demon-world man: Siren came back, and she's living with her lover again.
+327B.0 Skeleton man: I met a weird guy over in the east. Dunno where he came from, though.
+327C.0 Louis Cyphre: Fancy meeting you here, {hero}. You did well to get to the demon world.
+327C.1 ...But you came here by the back door, so to speak.
+327C.2 Well, do your best to come in by the front next time.
+327D.0 Demon-world woman: East is the entrance to the Beriah Corridor. It goes to Chesed and Gevurah.
+327D.1 A bit past it, turn south for the Yetzirah Corridor. It leads to Hod, Netzach and Yesod.
+327E.0 Demon-world man: Tiferet is in the middle of the demon world. Roads from all over meet here.
+327E.1 But lately the roads are blocked, by Lucifer's command... Why?
+327F.0 Skeleton man: There was a weird woman at the entrance to the Beriah Corridor.
+3280.0 Louis Cyphre: You came here from Yesod on your own, it seems. Impressive, impressive.
+3281.0 Skeleton man: Is it true Set's body moved? He's been sealed for ages. Did you see it?
+3282.0 Shady man: When Set flew off, it seems he woke up Abaddon.
+3282.1 He'd been resting for a while, after swallowing Millennium's Valhalla Area.
+3283.0 Demon-world man: Unless something's done about Abaddon, no one can use the Beriah Corridor.
+3284.0 Skeleton man: What? Louis Cyphre was Lucifer? ...Keep it down. Everyone in the demon world knows.
+3284.1 He likes to slip out of his castle in secret. It's good manners to act like you don't notice.
+3285.0 Demon-world woman: Did you see the moving mountain? It's Kuzuryu. Its 9 bodies hold up the world.
+3285.1 If the mountain moves, will Kuzuryu wake? Well, it's only 1 head so far, so not for a while yet.
+3286.0 Demon-world woman: Everyone says Set moved. I didn't see it myself.
+3286.1 They say even Lord Lucifer fears Set's revival. And Kuzuryu's mountain is moving. I'm worried.
+3287.0 Skeleton man: Set's been revived. What's Lord Lucifer going to do?
+3288.0 Demon-world woman: See, Set revived, just like I said. But where did he fly off to?
+3289.0 Demon-world man: Set flew off toward Malkuth.
+328A.0 Demon-world man: Abaddon is gone, they say. He turned all he swallowed to nothing. Now he's nothing.
+328A.1 So now we can enter the Beriah Corridor, and get to Gevurah and Chesed.
+328B.0 Demon-world man: Kuzuryu went off toward Malkuth. Will it destroy the human world?
+328C.0 Zombie: Us in the demon world got off safe. Guess we got Lord Lucifer to thank for that.
+328D.0 Demon-world woman: See, Kuzuryu started moving, just like I was afraid it would.
+328D.1 If all 9 heads had moved at once, the demon world wouldn't have stood a chance.
+328E.0 >Before you is a space with nothing in it...
+328F.0 It's about to suck you in!
+328F.1 Let yourself be sucked in?
+3290.0 Voice: You came all this way for nothing. My body is here, and yet it is not here.
+3290.1 It is in another dimension, you might say. It has no substance.
+3290.2 So you cannot defeat me. Give up, and be quick about it.
+3290.3 Be good and let me absorb you. Wahahahahaha...
+3291.0 >{hero} used the {item}.
+3292.0 Voice: Hm? Wh-what did you do?
+3292.1 M-my body!
+3293.0 {demon}: So you gave my body substance. But you will soon be sorry. You'll wish you never had.
+3294.0 ...So it was you who defeated Michael... Michael said he would make me an angel again...
+3294.1 ...So I did as he said and swallowed Valhalla...
+3295.0 Madam: ...Who is it? Is someone there? Alfred? ...Oh, it's you... Hawk... {hero}...
+3295.1 Did Abaddon swallow you too? Even the great Madam, ruler of Valhalla, is finished now, isn't she?
+3295.2 ...I took the area the Center gave me, made it a place of freedom, and gathered many people...
+3295.3 The Center let Valhalla thrive only to use it, to choose people for the Thousand-Year Kingdom...
+3295.4 I was only ever a hired Madam for the Center... for the Elders. No more use, and look at me now...
+3295.5 ...If my life alone had been enough, I would have liked the people of Valhalla to be spared...

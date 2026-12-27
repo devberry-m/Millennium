@@ -1,0 +1,981 @@
+# Messages, by number and piece. | parts lines, {words} are filled in by the game. See ../README.md.
+
+2000.0 Clerk: Welcome to the House of Fortune, the casino.
+2000.1 Change your Macca into coins at the cashier inside, and enjoy yourself.
+2001.0 Okamoto: {hero}!! If you've got time to play around here, get back to the gym!!
+2002.0 Man: We look forward to your next visit. May fortune smile on you.
+2003.0 Bunny: Hello! This is the cashier.
+2004.0 The casino runs on coins. Of the Macca you have, every
+2005.0 1
+2006.0 10
+2007.0 0 will get you one
+2008.0 Dark
+2009.0 Gold
+200A.0 Coin. I'll change them for you.
+200A.1 When you've won more coins, trade them for lovely items.
+200A.2 I'll look after the coins you win right here.
+200B.0 You can only use coins in here, so keep that in mind.
+200C.0 What will it be?
+200D.0 One coin costs
+200E.0 0 Macca!
+200E.1 How many do you want?
+200F.0 {number} coins, right?
+2010.0 Oh, you don't have enough Macca.
+2011.0 You can't hold that many.
+2011.1 999999 coins is the limit.
+2012.0 You can change up to 50000 coins at a time.
+2013.0 You're trading coins for an item, then.
+2013.1 Which one?
+2014.0 Oh, you don't have enough coins.
+2015.0 You can't carry any more items.
+2016.0 Right now you
+2017.0 have {coins} coins. Come again!
+2018.0 Bunny: Welcome to the dizzying world of luck! This slot machine is a little tricky!
+2019.0 What will it be?
+201A.0 Which machine will you play?
+201B.0 You have {coins} coins. I'll look after them here. Come again!
+201C.0 Super 27 costs 1 coin a game. This slot has a HOLD game and a BONUS game.
+201C.1 In a HOLD game you can hold the reels you want to keep. From the left, stop them with Y, B and A.
+201C.2 But you can't HOLD twice in a row. When two symbols match, those are the ones to hold.
+201C.3 The rest is up to your own wits!
+201C.4 Line up symbols on the center line and you win. Then you can choose a BONUS game.
+201C.5 BONUS costs 5 coins a game and plays 27 lines. Top, middle or bottom, any line wins.
+201C.6 But you can't HOLD in it.
+201C.7 The six symbols other than the one that won you the BONUS become Challenge Symbols.
+201C.8 Their lights come on below the reels, and go out one by one as you win with them.
+201C.9 It ends when all Challenge Symbols are out, the WIN coins are gone, or you win 1000 coins.
+201C.10 The JP symbol wins on any line, even without BONUS. What it pays is random. Look forward to it!
+201C.11 If you don't want the BONUS, press Down to TAKE SCORE! To stop partway, press L.
+201C.12 Press R to start. LET'S TRY!!
+201D.0 Bunny: Welcome! These are shiny new machines.
+201E.0 Now, what will it be?
+201F.0 Take any machine you like.
+2020.0 All done? I'll keep your {coins} coins. You can use them whenever you come.
+2021.0 Lucky Symbol costs 1 coin a game. This slot is a new machine with a Numbers Game.
+2021.1 Get three or more of the same symbol in the center windows to win. And with four "7"s...
+2021.2 A jackpot of up to 10000!!
+2021.3 Let me explain the Numbers Game!
+2021.4 When number symbols from 1 to 3 land in the 12 windows, their total sets off all sorts of features!
+2021.5 0, 1 and 2 are misses. 3 is RAISE: the Lucky Symbol odds go up, from 2 to 5 times.
+2021.6 4 and 5 are HOLD: keep up to three reels for the next play. From the left: X, Y, B and A.
+2021.7 6 is the DOUBLE light. Your next win pays double.
+2021.8 7 and 8 are Lucky Symbol. The symbols then in the center windows light up.
+2021.9 Win with a lit symbol, and it pays at the odds you got with RAISE.
+2021.10 After a big win of 100 or more, all the symbol lights go out.
+2021.11 9 to 12 win you 5 to 100 coins.
+2021.12 Press L when you want to stop. Now press R to start! Good luck!
+2022.0 Sybil: Welcome. Please enjoy yourself to the full.
+2023.0 Now, what would you like to do?
+2024.0 Which machine would you like?
+2025.0 You have {coins} coins left. We will keep them safe for you. Please come again.
+2026.0 Star & Joker is a slot with 9 reels and 8 lines. A game costs 1 to 8 coins.
+2026.1 It has an Any Game and a Star Game.
+2026.2 Three of the same symbol on any of the 8 lines wins. You play as many lines as you bet coins.
+2026.3 Press A to bet more coins and B to bet fewer. Press R to start.
+2026.4 Press SELECT to bet 8 coins at once.
+2026.5 In the Any Game you win with four or more "7" or BAR on the 9 reels, or five or more of the others.
+2026.6 In the Star Game, four or more star symbols on the 9 reels let you play various features.
+2026.7 Star Games are all replays, so they cost no coins.
+2026.8 4 stars: Star Hold. The stars stay, and the other reels spin.
+2026.9 5 stars: "7" Hold. The "7"s stay, and the other reels spin.
+2026.10 6 stars: Center Joker. The middle reel turns into a joker.
+2026.11 A joker stands for anything. With the same symbol on both sides, it counts as three in a row.
+2026.12 7 stars: Cross Joker. The top, bottom, left and right reels turn into jokers.
+2026.13 8 stars: Corner Joker. The four corner reels turn into jokers.
+2026.14 Any symbol but a star between two jokers counts as three in a row.
+2026.15 When you want to stop, press L.
+2026.16 Press R to start. Please take your time and enjoy it.
+2027.0 Rolly: Yeah! It's Keeno time! Play it yesterday, it's Keeno. Today, still Keeno! Idiots! Laugh here!
+2028.0 Yeah, what'll you do?
+2029.0 It's written KENO, but say Keeno! Want to say Kenno? Suit yourself. See you!
+202A.0 In KENO, 16 numbers out of 1 to 64 are drawn each play. You bet on which they'll be.
+202A.1 You can pick anywhere from 1 to 16 numbers. It's up to you!
+202A.2 Go to NO.SEL and press A. A cursor comes up on the number board, and you can pick.
+202A.3 Press A to pick a number, and it gets an X. Press B to cancel and clear the X.
+202A.4 As you pick, the odds show on the right. "1 X4" means one hit pays 4 times your coins.
+202A.5 When you've picked, press X to BET. A adds 1 coin, and X adds 10.
+202A.6 B takes off 1, and Y takes off 10. You can bet up to 100 coins!
+202A.7 ERASE clears all the X marks. Use it to pick again from scratch.
+202A.8 RESULT shows past draws. Red comes up a lot, blue a little, green is normal. Look before you pick!
+202A.9 Once you've bet, press R to start! To quit, press L. The top prize is 999999 coins!
+202B.0 Dealer: This is baccarat, the KING OF GAMES. Even the great HAMAKOU is a patron of ours.
+202C.0 What would you like to do?
+202D.0 You now have {coins} coins. Please come again.
+202E.0 Baccarat uses the cards A, 2 to 10, J, Q and K. A counts as 1, and 10, J, Q and K as 0.
+202E.1 It is BANKER against PLAYER. You bet on which of them will win.
+202E.2 Each draws up to three cards, and their totals are compared.
+202E.3 A total of 9 is the best. The closer to 9, the stronger the hand.
+202E.4 10 counts as 0, 11 as 1, 12 as 2, 13 as 3, and so on.
+202E.5 Each is first dealt two cards. The rules decide on the third, so as to give the best odds.
+202E.6 PLAYER goes first. With 5 or less he draws a third card. With 6 or more he does not.
+202E.7 BANKER draws with 2 or less, looks at PLAYER's third card with 3 to 6, and stands with 7.
+202E.8 8 or 9 with two cards is a NATURAL. Then neither draws, and the two cards decide.
+202E.9 Choose your side with Up and Down. A and X raise your bet, B and Y lower it.
+202E.10 You may bet on TIE along with BANKER or PLAYER, but not on BANKER and PLAYER together.
+202E.11 When your bet is set, press R to start, and R again to go on. To stop, press L.
+202E.12 BANKER has a slight edge. If you bet on BANKER and win, we take five percent.
+202E.13 If they tie, your coins are returned. Coins you bet on TIE then pay 9 times.
+202E.14 RESULT shows the results so far. Following them as you guess is the joy of baccarat.
+202E.15 Now, please enjoy yourself.
+202F.0 Hunter Hiroshi: I've been waiting for you! It's Big & Small, for a BIG Hunter Chance!!
+2030.0 Hunter Chance! What will you do?
+2031.0 That was Big & Small, your Hunter Chance!! See you tomorrow!
+2032.0 The rules are simple. 10 coins a play. A number from 0 to 9 is drawn. Guess if it's BIG or SMALL.
+2032.1 5 to 9 is BIG. 0 to 4 is SMALL.
+2032.2 Each time you're right, your coins double. Keep it up, and they double again and again!!
+2032.3 ...But if you miss, you lose them all, so watch out...
+2032.4 There are plenty of fine prizes too. Now, do your best. Hunter Chance!!
+2033.0 Nandi: Namaste! I am Nandi, come from India. If we meet before, long time no see! Happy!
+2033.1 Code Breaker, you play it. You only guess number. Now it has hint. Easy!
+2034.0 What you do?
+2035.0 You come again. Bring {item}. Namaste!
+2036.0 One time, one {item}. Nandi take numbers from 1 to
+2037.0 5, make a 3
+2038.0 7, make a 4
+2039.0 8, make a 5
+203A.0 digit number, and put it in ANSWER.
+203A.1 R to start. Up and Down change number, Left and Right move, A to decide. Then H and B come in JUDGE.
+203A.2 H is hit: number and place are right. B is blow: number right, place wrong. All H, big win!
+203B.0 HINT show if number is there or not.
+203B.1 Double circle: number goes there. Circle: number is somewhere. X: number is not there.
+203B.2 Use HINT well, and guess.
+203C.0 Oh! Here is no HINT. Look only at H and B in JUDGE, think, and guess.
+203D.0 Guess fast, you get good thing. Do your best!
+203E.0 You have no {item}. No Code Breaker for you.
+203F.0 Clerk: Welcome.
+2040.0 >It is frozen over. You can go no further in.
+2041.0 TONY: Hi! Are you in the groove? OK! OK! Request some feel-good music!
+2042.0 Which one will you request!?
+2043.0 OK! OK! LET'S GO to the next music! OK!?
+2044.0 OK! OK! Come again! BYE BYE!
+2045.0 NOW PLAYING MUSIC
+2046.0 >Everyone is dancing wildly.
+2047.0 >{demon} is dancing.
+2048.0 >{demon} and {demon2} are dancing.
+2049.0 Woman: I really am the best! See this dance, with Magic 9! I'll be the star of the next rave, too!
+2049.1 I can't wait for the night of the full moon.
+204A.0 Man: The full moon is out! On full moon night we have the Moonlight Rave. LET'S DANCE!
+204A.1 First, the dance contest! Starting with entry number 1.
+204A.2 LET'S DANCE!
+204B.0 Man: Now, anyone is welcome to jump in! A fine item is waiting for you! Any takers!?
+204B.1 >Will you jump in?
+204C.0 Yes! You there!! LET'S DANCE!
+204D.0 >{hero} danced wildly!
+204E.0 The man who jumped in from the crowd! Congratulations!
+204F.0 {item}
+2050.0 is your prize! CONGRATULATIONS!
+2051.0 5000 Macca
+2052.0 >
+2053.0 obtained.
+2054.0 Entry number...
+2055.0 1
+2056.0 2
+2057.0 4
+2058.0 6
+2059.0 - the lady here! Congratulations!
+205A.0 ...And now, the winner! The winner is.........
+205B.0 Louis Cyphre: Ah, we meet again, {hero}. I did not expect that it would be here.
+205B.1 I am most honored that you accepted my invitation... What? Gomory brought you by force?
+205B.2 She was not rough with you, I trust... No matter. You could not have refused in any case.
+205B.3 An invitation from the Great Tyrant {demon}...
+205C.0 {demon}: ...from me, is not one you can refuse.
+205C.1 Now then, {hero}.
+205C.2 The impudent angels built Millennium in the belief that they were obeying the will of God.
+205C.3 It went against His will. God would judge it in time without my hand, so I looked on.
+205C.4 But who was it that defeated those angels? You did, {hero}. Who are you?
+205C.5 You even defeated the false one God, whom the angels God had forsaken made from their own thoughts.
+205C.6 Are you Satan, sent here as the one who judges? I had you come so that I could find out.
+205C.7 ...Fortunately, it seems that you are not Satan.
+205D.0 But I have found several signs that Satan will appear. One is that Set is about to awaken.
+205D.1 Set is one half of Satan, who was once defeated. God has kept him sealed.
+205D.2 If Set awakens, Satan will appear before long.
+205D.3 And if Satan appears, he will erase all things from this world as his judgment.
+205D.4 Not only you humans. We who live in the demon world and are called demons will be erased as well.
+205D.5 I am the king of the demon world.
+205D.6 I cannot do nothing and wait for death. I will challenge Satan to the final battle.
+205D.7 And I must win, whatever it takes. I may need your strength, too.
+205D.8 But first, let me test whether you have the strength that I need.
+205D.9 {hero}.
+205D.10 If you have the will and the strength to fight Satan, meet me again here in my Keter Castle.
+205D.11 I shall wait. Come on your own feet...
+205E.0 {demon}: So you have come...
+205E.1 But how weak humans are. You came here without choosing between me and Satan.
+205E.2 Neither Michael's apostle nor Satan's tool, a mere human comes to defeat the Great {race} {demon}.
+205E.3 Your strength is fearsome. But you forget yourself, the truth and fear, and only give in to battle.
+205E.4 The Great {race} {demon} shall teach you! True fear!
+205F.0 {demon}: So you can defeat me now... But remember this. Humans are not strong enough to live alone.
+205F.1 ...I had Moloch gather living MAG. Its energy will awaken Kuzuryu, the demon world's mountains.
+205F.2 The one God ordered me to use Kuzuryu for the true Great Destruction. I pretended to obey...
+205F.3 The true Great Destruction would be a disaster for the demon world as well.
+205F.4 I meant to use Kuzuryu's power not for the Great Destruction, but for the demon world...
+205F.5 When the one God learned of my revolt, He had Gabriel prepare a new tool for the Great Destruction.
+205F.6 Its secret lies in Eden...
+205F.7 ...Kuzuryu will soon awaken and destroy Millennium.
+205F.8 {hero}... If you are human enough to defeat me, then bury Kuzuryu and Eden as you did me...
+205F.9 That is fate...
+205F.10 But do not forget...
+205F.11 When humans flourish, the Great Destruction will come again... It will be repeated once more...
+2060.0 {daleth}: {hero}, it's not over just because you beat {demon}. {demon} has set Kuzuryu moving.
+2060.1 Unless you beat Kuzuryu, the demon world, the surface and the underground will all be destroyed.
+2060.2 I've come on behalf of the people of the underground world. Please! Defeat Kuzuryu!
+2060.3 Hurry to the south of the underground world! You're the only one we can count on...
+2061.0 {demon}: So you have come, Satan. To judge even the Great {race} {demon}.
+2061.1 But is it right for you to aid those sinful humans there?
+2061.2 Satan: I will not hear that from you, who fell from archangel. Will you defy God's will to the end?
+2061.3 {demon}: If God's will is to erase all on the surface and tame humans like sheep, I cannot obey.
+2061.4 Satan... {hero}... There is nothing more to say.
+2061.5 You have lived this long only because the Great {race} {demon} let you. Learn it well!
+2062.0 {demon}: ...With me gone, your scheme can come true... Satan...
+2062.1 {hero}... See well with your own eyes what your deeds have brought about...
+2063.0 So you came all the way here on your own feet, as I told you.
+2063.1 It means that you have the strength I need.
+2064.0 {hero}, it seems that Satan's return is indeed near.
+2064.1 If Satan appears on the surface and carries out God's judgment... everything there will vanish.
+2064.2 I saw Satan standing in Eden.
+2065.0 Then... {hero}, let us go together. On the road to our final battle!
+2066.0 >{demon} became your ally.
+2067.0 ...You do not seem to be ready yet. Hurry. There is no time.
+2069.0 >{demon} is no longer here...
+206A.0 I have waited long for you.
+206B.0 Right gate spirit:
+206C.0 Left gate spirit:
+206D.0 Both gate spirits:
+206E.0 This is Keter Castle,
+206F.0 where Lord {demon} dwells.
+2070.0 Lord {demon} has ordered us to let no one through.
+2071.0 Lord {demon} has ordered us to let no one through but those of Chaos.
+2072.0 Does Lord {demon} say that this one may pass?
+2073.0 Lord {demon} does not allow this one to pass.
+2074.0 By order of Lord {demon}, you may not pass the gate.
+2075.0 >{item} began to shine.
+2076.0 Whoa! That light!
+2077.0 S-so bright!
+2078.0 ...............
+2078.1 >The light of {item} falls on the gate, and it begins to open...
+2079.0 Its light spent, {item} crumbles into scraps of metal.
+207A.0 Satan: Curse you, {demon}! Did you think that this could stop me!
+207B.0 >Satan's power forces the gate open...
+207C.0 Lord {demon} allows this one to pass.
+207D.0 By order of Lord {demon}, you are allowed to pass the gate. We shall now open it.
+207E.0 >Enter Keter Castle?
+207F.0 Welcome to Keter Castle.
+2080.0 Keter Castle bids you welcome.
+2081.0 >Return to the Tower of Chokmah?
+2082.0 {demon}: We meet for the first time. I am {demon}, who serves close at Lord Lucifer's side.
+2082.1 I see to various matters for Lord Lucifer. Making Macca is one of them.
+2082.2 I ask you to remember me.
+2083.0 {demon}: So you are back. Has your level gone up a little, I wonder? Let me see...
+2084.0 Oh! What strength! I must inform Lord Lucifer at once!
+2085.0 You are quite strong for a human, to be sure. But this will not satisfy Lord Lucifer.
+2086.0 Oh, you are quite strong. Lord Lucifer should be satisfied, too.
+2087.0 {demon}: ...Who is there?
+2087.1 Did you set foot in here knowing that this is the chamber of the Great Tyrant {demon}!?
+2088.0 ...You! You are {hero}!
+2088.1 Why are you here! Have you come to be killed by Lord Lucifer!
+2088.2 ...No, there is no need to trouble Lord Lucifer. I will kill you with my own hands!
+2089.0 ...So I am the one to be killed... I took you a little too lightly...
+208A.0 ...Are you the {hero} that Lord Lucifer spoke of?
+208A.1 You cannot be an ordinary man, to have come this far.
+208A.2 Well? Will you not show {demon} more of your power?
+208B.0 Oh? A fine attitude. Then I shall not hold back. Come at me with all you have!
+208C.0 ...I see why Lord Lucifer took notice of you... You have won. My body will be lost for now...
+208C.1 When I have made my body anew, I shall lend you my power... Meet me at the Cathedral of Shadows...
+208D.0 Ha ha ha ha! So you do value your life. Then begone at once.
+208E.0 ...Are you the {hero} whom Lord Lucifer favors? I too will lend you my power.
+208E.1 But not for nothing. We meet next at the Cathedral of Shadows. Until then!
+208F.0 Man in wheelchair: Hello. I'm no demon. I entered this virtual space of Virtual Battle to meet you.
+208F.1 My name is... Let's say STEVEN.
+208F.2 The truth is, I have something to give you.
+208F.3 It's something that I made... The Demon Summoning Program.
+2090.0 Before long, something will happen that floods this "TOKYO Millennium" with hordes of demons.
+2090.1 Millennium has long kept demons from appearing, but it can't any more.
+2090.2 There is no longer any way to stop demons from coming into this world.
+2090.3 Unless humans learn to use the power of demons, they won't survive.
+2090.4 To prepare for that time, I want to give this to those who have the power to use demons.
+2090.5 I don't know who you are. Nor do I care to know.
+2090.6 I give you this program only because you seem to be one with power.
+2090.7 Do you understand what I'm saying?
+2091.0 Good, good. You're quick to understand.
+2091.1 I'll transfer the Demon Summoning Program to your Arm Terminal. Take good care of it.
+2091.2 >{hero} obtained the Demon Summoning Program.
+2091.3 STEVEN: I expect much of you. We'll meet again in the virtual space of Virtual Battle.
+2091.4 Pleased to meet you. Until next time.
+2092.0 >...Something passed by over there...
+2093.0 STEVEN:
+2094.0 Hello. Are you going to the Virtual Battler and training hard? Good, good.
+2094.1 Is the Summoning Program running as it should? I'm sure that it is, but...
+2094.2 I have something for you today, too. It's Devil Analyze.
+2094.3 From now on it records the data of demons you meet. I think you'll find it useful.
+2094.4 >{hero} obtained Devil Analyze.
+2095.0 I look forward to our next meeting.
+2096.0 I see that you're still alive. Very good.
+2096.1 By now you must feel that you can't keep enough allies in stock.
+2096.2 So I'll give you a new version of the Summoning Program, which holds up to 9 allies.
+2096.3 I managed to make the ally data smaller.
+2096.4 That is how more allies fit into the same memory.
+2096.5 >{hero}'s ally stock is now 9.
+2097.0 It seems the ally data can be made smaller still. Look forward to it.
+2098.0 We meet again.
+2098.1 Your level has gone up quite a bit, too.
+2098.2 Today I'll unlock another function of your arm terminal.
+2098.3 It's Analyze, which tells you all about items and magic. No more appraisers... Well, not quite.
+2098.4 I think you'll get a lot of use out of it.
+2098.5 >{hero} obtained the Analyze function.
+2099.0 Until next time.
+209A.0 It's done at last. The latest Demon Summoning Program, with the ally data made smaller still.
+209A.1 With this you can have up to 12 demons as allies.
+209A.2 >{hero}'s ally stock is now 12.
+209B.0 The truth is, I won't be able to see you for a while. It's a pity, but it can't be helped.
+209B.1 Let's meet again, somewhere, someday.
+209C.0 Bartender: Welcome...
+209D.0 ...What do you want?
+209E.0 What will you drink?
+209F.0 >There are no other customers.
+20A0.0 >Who will you talk to?
+20A1.0 Thanks...
+20A2.0 Shabby man: The moment this place got safe, they all came crowding in. What a calculating lot.
+20A3.0 Warrior: I came to this town to make it big. Are you one of those, too?
+20A4.0 Shady man: You're the one who got rid of King Frost? Could it be that you're the Messiah?
+20A5.0 Drunk: Oh yeah, I saw him! I saw the Messiah! ...Hic
+20A5.1 I tell you, the way he beat the demons and saved everyone! It gave me the shivers.
+20A5.2 And that Messiah's name was... {daleth}, or something like that?
+20A6.0 Blond man: Hello...... Is this the first time... that we meet?
+20A6.1 My name is Louis Cyphre. Pleased to meet you...
+20A7.0 Louis Cyphre: I know about you, {hero}. It seems that you are doing great things.
+20A7.1 I came to see Millennium, which they say the Messians built...
+20A7.2 But the Center, where you live, checks everyone strictly. I could not get in there.
+20A8.0 Shabby man: They say you're the Messiah? Then save a poor man like me.
+20A9.0 Warrior: I came here all right, but I'm not getting anywhere... Maybe I'll quit being a warrior...
+20AA.0 Shady man: There's good money to be made in the underground world, but...
+20AA.1 The Stalkers won't let anyone use the passage in the Great Cathedral. I can't get at it, damn it.
+20AB.0 Drunk: These days... urp, they're all a bunch of hopeless trash... Hic
+20AB.1 Trash that's no use in Millennium should go off underground, I say.
+20AC.0 Shabby man: Valhalla Area is gone, you say? That's a relief.
+20AC.1 See, I ran away from there without paying my casino debts.
+20AD.0 Louis Cyphre: But to have Abaddon swallow Valhalla... They do terrible things.
+20AD.1 I believe that Abaddon was in the underground world...?
+20AE.0 Shady man: We've had too many earthquakes lately. It's not normal.
+20AE.1 The Stalkers are finally out of the Great Cathedral, and now it's too risky to go underground.
+20AF.0 Junk dealer: They say a man called Hanada was collecting dolls to get to the demon world.
+20AF.1 But he took the Dancing Doll for the Sleeping Doll, so it failed.
+20B0.0 Shabby man: Did you see the street TV?
+20B0.1 That {zayin} had a lot to say. So the Center really was an awful place.
+20B1.0 Warrior: To hell with the Center! I'm with {zayin}.
+20B2.0 Shady man: They say strange waves fill Factory, and they drive you mad if your Wisdom is below 10.
+20B3.0 Drunk: Would you trust that {zayin}? ...Hic. He was the Center's tool to begin with!
+20B4.0 Drunk: Hey! I've got a good story!
+20B4.1 First, buy your old uncle a glass of Miracle Tonic.
+20B5.0 Thank you kindly. Then I'll tell you the story.
+20B5.1 It's not waves but a song that fills Factory... Siren's song, which steals the hearer's heart.
+20B5.2 Siren lived happily with her lover in the demon world, but was torn away and brought to Factory.
+20B5.3 Ever since, her song has filled Factory, and the people there have lived under its control.
+20B5.4 But Siren doesn't mean to control them. She only sings because she is so sad.
+20B5.5 Poor Siren. I guess all she can do is go on singing...
+20B6.0 What a cheapskate... Can't even buy a man one drink.
+20B7.0 Drunk: You don't have to buy me a drink. I'll pay for it with my own Macca.
+20B8.0 Shabby man: Damn it all! After Valhalla, now we'll be wiped out! What on earth can we do...
+20B9.0 Warrior: I want {zayin} to fight the Center head-on, but everyone's lives are at stake...
+20BA.0 Shady man: They all talked big, but when it comes down to it, they value their own lives.
+20BB.0 Louis Cyphre: At last... They are cornered, and will show their true nature...
+20BB.1 The Council of Elders, who have pulled the Center's strings.
+20BC.0 Shabby man: Let's just forget it. Taking on the Center was hopeless from the start.
+20BD.0 Warrior: In the end, I couldn't do a thing... I'm a failure as a warrior.
+20BE.0 Shabby man: Maybe it's the relief that we were saved, but I feel drained somehow these days.
+20BF.0 Shady man: I think it's that huge tower that's draining our strength.
+20C0.0 Drunk: That tower is the tail of Moloch, in the demon world. That's what Louis Cyphre said.
+20C1.0 Drunk: I can't... drink any more...... Let it be over......
+20C2.0 Bartender: Welcome.
+20C3.0 May I help you?
+20C4.0 Which would you like to order?
+20C5.0 >There are no other customers.
+20C6.0 >Who will you talk to?
+20C7.0 Thank you very much.
+20C8.0 Ah, {hero}, it is good to have you back. Let us do our best for Millennium.
+20C8.1 By the way, do you remember the passcode for the stairs up to the 21st floor? It is 5261.
+20C9.0 Center citizen: I'm so happy to be in the Center. No hardship and no demons. It's wonderful.
+20CA.0 Oh yes, people have begun to live in Holy Town, it seems. I wouldn't want to live in such a place.
+20CB.0 Elegant man: Let me tell you about the four entrances to the Center.
+20CB.1 The north one leads to Valhalla, the east one to Arcadia, the west one to Holy Town,
+20CB.2 and the south one to Factory.
+20CC.0 Shady man: I hear that Basilisk is spreading poison gas all over Holy Town.
+20CD.0 I hear that you defeated King Frost. Well done, {hero}.
+20CE.0 Factory is an important area. It produces the things that Millennium needs.
+20CF.0 We Temple Knights are always ready to fight demons... even when we are drinking at a BAR.
+20D0.0 It is terrible! They say a false Messiah has appeared! When the Center has demons to deal with!
+20D1.0 Shady man: Demons in the Center... I can't believe it. I don't want to get killed by them.
+20D2.0 To think that you are the Messiah! I am deeply moved!!
+20D3.0 Center citizen: The false Messiah is gone, but demons still appear. What will become of us?
+20D4.0 Elegant man: Now, everyone! Let us all drink a toast to the Messiah, who has come at last!
+20D4.1 With the Messiah here, we have nothing to fear from demons!
+20D5.0 Shady man: The Messiah and the Center are both on their strings. No one understands a thing.
+20D6.0 We will never forgive the traitor {zayin}.
+20D6.1 But he knows the passcode, 5261, so he has gone up to the 21st floor.
+20D7.0 Shady man: It only came to this because the Council of Elders did just as they pleased.
+20D8.0 Shady man: {zayin} has gone up to a floor that's even above the Center.
+20D8.1 It looks like he means to rule the Center.
+20D8.2 The passcode he used to get in was... 347... What was the last number?
+20D9.0 Bartender: Do come in, if you please.
+20DA.0 Tell me what you want, if you please.
+20DB.0 Now, now, place your order, if you please.
+20DC.0 >There are no other customers.
+20DD.0 >Who will you talk to?
+20DE.0 Come again, if you please.
+20DF.0 Elder dwarf: The weapons buried around here are our treasure.
+20DF.1 They say someone meant to start a revolt long ago, and the weapons he gathered got buried.
+20E0.0 Boss dwarf: They say demons sealed the gods of Yamato all over this underground world.
+20E1.0 Kobold: I hear Lord Masakado, who guarded Tokyo long ago, was cut to pieces.
+20E2.0 Kobold: In the west dungeon a guy called {daleth} ran away with a woman chasing him.
+20E2.1 So popular with women. I envy him.
+20E3.0 Boss dwarf: I heard something new lately.
+20E3.1 It seems the sealed gods of Yamato and Lord Masakado, cut to pieces, are connected somehow.
+20E4.0 Kobold: Ah! That woman! She's the one who was chasing {daleth}!
+20E4.1 ...Huh, so she's already found another.
+20E5.0 Louis Cyphre: {hero}, Abaddon is not in the underground world.
+20E5.1 It did what the Center said and swallowed Valhalla, but then, it seems, they betrayed it.
+20E5.2 By now it must be in the demon world.
+20E6.0 Boss dwarf: So Lord Masakado has come back to life...
+20E6.1 Then... I wonder if he'd send me home to the demon world...
+20E7.0 Kobold: We're safe now. With Lord Masakado back, no great disaster will hit Tokyo... I think.
+20E8.0 Kobold: Hey, you two! Always so close. How nice for you!
+20E9.0 Kobold: Even I have heard how you get to the demon world.
+20E9.1 Let's see, you gather seven Pillars, and...
+20E9.2 ...gather them... and one is... I think... mutant... elder... ...No good, I forgot.
+20EA.0 Kobold: Wow, so you went from the underground world to the demon world...
+20EB.0 Kobold: Lately I feel kind of lonely on my own... Damn! I'll drown my sorrows again tonight!
+20EC.0 Elder dwarf: My, what a terrible earthquake. I thought the underground world was done for.
+20ED.0 Boss dwarf: The way it shook, I thought it was the end of the whole world.
+20EE.0 Kobold: That was no mere earthquake. I bet Kuzuryu moved.
+20EF.0 Kobold: If that quake had smashed Millennium, the sun would be shining here again.
+20F0.0 Man: They say the Stalkers are still on the rampage here and there.
+20F1.0 Man: They said on the air that {zayin} has betrayed the Center.
+20F2.0 Man: Hijacking the Messian Church's broadcast! That {zayin} is really something.
+20F3.0 Man: Did you see the Messian Church's broadcast!? How can they get away with such madness!!
+20F4.0 Man: It seems they couldn't stop the air that comes in here, but what will they do next...
+20F5.0 Man: Is that strange tower the Center's work, too?
+20F6.0 Man: It was after that tower came... that the strength left my body... I noticed... too late......
+20F7.0 Man: There used to be someone around here who said he was going to the demon world.
+20F7.1 He talked about the Great Cathedral being a good place, and about dolls. I didn't get it.
+20F8.0 Man: I met that guy again, the one who said he was going to the demon world... He looked tired.
+20F9.0 Man: {zayin} is amazing, to fight the Center face to face.
+20F9.1 The people here don't trust the Center, so {zayin} has a lot of friends.
+20FA.0 Man: Those Center bastards. What a dirty trick...
+20FA.1 With the lives of everyone in Holy Town held hostage, {zayin} can't do a thing...
+20FB.0 Man: The Center has been quiet since {zayin} went there... What on earth happened...?
+20FC.0 Man: Damn it... I've got no strength in my body... Like this... I can't go anywhere...
+20FD.0 You got rid of the demons for us, and so people gathered again and a town was born.
+20FD.1 Now we can spread the Messian faith among them. Thank you very much.
+20FE.0 If it is also God's will that we breathe our last here... then it cannot be helped.
+20FF.0 At all times... you must not forget to pray to God.
+2100.0 ...You must not give in to your suffering... At all times... pray to God...
+2101.0 ...Soon... the day will come... when we see God......
+2102.0 Man: The Center built the Great Cathedral to draw people to Holy Town here, but the town failed.
+2102.1 Why did it fail, you ask?
+2102.2 Because the people went to Valhalla, which has the Colosseum and the casino.
+2103.0 Man: Holy Town here... may soon be gone.
+2104.0 Man: Even a town like this got saved, it seems...
+2104.1 ...Emergency? Nothing has changed here. Why not go and look around the Great Cathedral?
+2105.0 Man: A tower rose next to the Great Cathedral... Now more and more people go weak and collapse...
+2106.0 Man: It's over... for Holy Town......
+2107.0 Old man: So you're the Messiah? I hear you're doing great things.
+2108.0 Now you're going to get rid of the false Messiah in Valhalla, I hear.
+2109.0 Old man: You're the Messiah, right? Then hurry and make {zayin} turn himself in to the Center.
+210A.0 Old man: Did {zayin} go to the Center? Are we saved?
+210B.0 Old man: These days I just can't find any strength in my body...
+210C.0 Woman: The Messiah saved my sister in Valhalla.
+210D.0 Woman: Is it true that Abaddon swallowed Valhalla?
+210D.1 My sister is in Valhalla. I'm so worried about her...
+210E.0 Woman: To stop the air here... So it was true that the Center does cruel things...
+210F.0 Woman: It seems that I was saved... but my sister can't be alive any more...
+2110.0 Woman: You, the Messiah? Don't lie. Lord {daleth} is the Messiah.
+2111.0 Lord {daleth} has gone to Valhalla.
+2112.0 Woman: To think that Lord {daleth} was a false Messiah...
+2113.0 Voice: Damn it, failed again!
+2114.0 Voice: Argh! That's it, I quit!
+2115.0 Man: ...Hm? What? You want to know what I'm doing?
+2116.0 Man: Oh, it's you. Did you come to ask again how to get to the demon world?
+2117.0 No. I won't tell you.
+2118.0 I am a man of high ambition, out to reach the demon world. ...I haven't made it yet, though.
+2118.1 Do you want to know how to get there, too?
+2119.0 Then I'll tell you.
+2119.1 Gather four dolls of strange power, and set them where this world and the demon world are close.
+2119.2 Then a way into the demon world will open.
+211A.0 But of the four, I could only get one... And so,
+211A.1 this {item} that I have...
+211A.2 How about it? Do you want it?
+211B.0 What, you don't want to hear it?
+211C.0 Then it's yours.
+211C.1 >Obtained {item}.
+211C.2 I hand on to you my ambition to reach the demon world. Well, do your best.
+211D.0 Do your best, and get to the demon world soon.
+211E.0 Then you can't have it.
+211F.0 Welcome to the land of Yesod. This is what you call the demon world. There is a town to the west.
+2120.0 It's rare for people to come from Malkuth... Oh, Malkuth is the world of you humans.
+2121.0 What have you come here for?
+2122.0 Elf: What you see to the east is Moloch. He gathers MAG inside his body and burns it.
+2123.0 Elf: So Moloch was gathering energy to move Kuzuryu.
+2124.0 With the Terminal Stone you can fly to any place you've been. It can record your progress, too.
+2124.1 You have nothing as good as this in Malkuth... in the kingdom of humans, do you?
+2125.0 D-don't lie to me.
+2126.0 Yes, yes, I thought so.
+2127.0 Go east from here, and you'll find the entrance to the Yetzirah Corridor.
+2127.1 It leads to Netzach, Hod and Tiferet.
+2128.0 They say Tiferet is a nice place. But its gate is shut. I hear it takes two keys to open it.
+2129.0 The gate of Tiferet is open, you say?
+212A.0 This is Keter Castle, the castle of Lord Lucifer, king of the demon world.
+212B.0 Lies! Lord Lucifer would never be bested by the likes of you.
+212C.0 Are you going out, Lord Lucifer? Please take care.
+212D.0 Woman: You're not thinking of beating Lord Lucifer, are you? You can't. You'd better give it up.
+212E.0 Woman: You mean to have Lord Lucifer as your ally? How bold of you...
+212F.0 Woman: ...You beat Lord Lucifer? So now you fancy yourself an archangel, do you?
+2130.0 Woman: Farewell, Lord Lucifer. We pray for your victory.
+2131.0 In this castle are Lord Lucifuge and others in whom Lord Lucifer puts deep trust.
+2132.0 If you mean to go further into the castle, you will never return alive.
+2133.0 A curse on the foolish humans who laid hands on Lord Lucifer!
+2134.0 Fairy: Oh, I haven't seen you before. Did you run away from Millennium, too?
+2135.0 Fairy: {daleth} is working for us fairies.
+2136.0 Goblin: Puck's not a bad guy, but his pranks go a bit too far, and it bothers everyone.
+2136.1 You watch out for him, too.
+2137.0 Goblin: Are you looking for Puck? I hear he often plays in the east dungeon.
+2138.0 Goblin: {daleth} is usually gentle, but sometimes he fights to protect the fairies.
+2139.0 Elf: This is the underground world.
+2139.1 Fairies and Jirae from the demon world live here, and humans who fled from the surface.
+213A.0 Elf: {daleth} has helped every one of us.
+213A.1 Maybe... {daleth} is our savior.
+213B.0 Dryad: You know, this is just between us.
+213B.1 Annwn, who sells medicine, seems to have fallen for {daleth}, who came from the surface.
+213C.0 Dryad: Annwn lives happily with {daleth}. And so all's well that ends well.
+213D.0 Dryad: {daleth} is often away lately, so Annwn seems a little lonely...
+213E.0 I came to this land to spread God's teachings, but nobody will listen to me.
+213E.1 They all worship the heathen gods who are sealed in this land.
+213E.2 But one day I shall build a Messian Church here.
+213F.0 Goblin: They say Lord Masakado sleeps all over this underground world, cut to pieces.
+213F.1 Some say that he could smash Millennium if he came back to life. What do you think?
+2140.0 Goblin: You two brought Lord Masakado back to life? Wow, that's amazing.
+2141.0 Kobold: You're the kind who fights, right? ...No need to say it, I can tell by your looks.
+2141.1 Then do you know the old man at the smithy?
+2141.2 He reworks the weapons we dig up, and makes new ones, too. He's good at it.
+2141.3 Well, you lose nothing by meeting him.
+2142.0 Kobold: Leave by the exit on this floor and go east, and there's a huge hole, right?
+2142.1 That's where we dig for weapons.
+2142.2 ...This is a secret, but people even come from the surface to buy them.
+2143.0 Kobold: So many earthquakes lately, our weapon digging is held up. I can't bear it without a drink.
+2144.0 Worker: Damn, those Jirae work us so hard, I'm worn out.
+2145.0 Worker: The truth is, I learned a certain secret, and had to run away from the Center.
+2145.1 The secret is 0920. Work out the rest for yourself.
+2146.0 Brownie: Through that exit you can get to the community where the humans gather.
+2146.1 They look pretty good for humans. Sorry to say it, but you're no match for them.
+2146.2 But for all their good looks, it seems they ran away from the surface.
+2147.0 Gaian: In the underground world, we of the Gaian faith are not finished yet... It's true!
+2148.0 Mutant: ...What did you come here for?
+2148.1 This is no place for normal humans like you. Get out at once.
+2149.0 Mutant: ...We mutants were persecuted on the surface, and in the end banished underground.
+214A.0 Mutant: They say Lord Masakado has the power to go even to the demon world.
+214A.1 ...There are no dreams or hopes here. I'd rather he took me along to the demon world.
+214B.0 Mutant: I've made up my mind.
+214B.1 I won't rely on Lord Masakado. I'll do my best here in the underground world.
+214C.0 Mutant: The Center banished us from Millennium because of our strange forms.
+214C.1 We had lost our homes. There was no way to live but to flee underground...
+214C.2 This grudge... We will never forget it, until the day Millennium falls...
+214D.0 Mutant: The Center has fallen...
+214D.1 But Millennium is still there above our heads, robbing us of the light.
+214E.0 Mutant: What do you want? Our lord's heart will never open to the likes of you.
+214F.0 Mutant: That woman... With beauty like hers, our lord's heart might open...
+2150.0 Mutant: Lord Hiruko knew a secret about Lord Masakado, and was hunted for it.
+2151.0 Gaian: The gods of Yamato are sealed here in the underground world.
+2151.1 We Gaians, along with the people of the underground world, await the return of these gods...
+2152.0 {daleth}: ...So you've come, {hero}.
+2152.1 I'll pay you back here for what happened in the Colosseum!
+2153.0 {daleth}: Damn, I won't forget this! I'm not giving up yet!
+2154.0 >{daleth} dropped something as he left.
+2154.1 Obtained {item}.
+2155.0 Zombie man: This is Netzach, ruled by the very great Lord Crowley. You didn't know? Bumpkin.
+2156.0 Zombie man: Lord Crowley's dead? It can't be!? But he's the one who brought me back to life!
+2156.1 If Lord Crowley dies, I die, too.
+2157.0 Over there is Yesod. You can see Moloch. It seems he's there on Lucifer's orders.
+2157.1 They say he sticks his tail out into Malkuth and gathers MAG.
+2158.0 Moloch's flames have stopped... It seems he'll never move again.
+2159.0 Woman: You'll hardly find a human with magic as strong as Crowley's.
+215A.0 Woman: No wonder Crowley's magic was so strong. He was {demon}, no longer human.
+215B.0 Fairy: You know, Crowley
+215C.0 wants to hold a sabbath.
+215C.1 But a sabbath in the demon world is a bit odd, isn't it?
+215D.0 wanted to hold a sabbath.
+215D.1 But he only called it a sabbath. Really...
+215D.2 he meant to have a dirty party, and Lord Lucifer got angry with him, they say.
+215E.0 Speaking of the sabbath, it's held on the night of the full moon, right?
+215F.0 Oh, it's terrible. Atavaka, the Great Marshal of the Wisdom Kings, marched into Gevurah here.
+215F.1 And with the Twelve Divine Generals, lent by Yakushi Nyorai! Gevurah is an iron fortress now.
+215F.2 ...Between us, they say each General has a weak spot. But they'll kill you before you hit it.
+2160.0 You beat Atavaka and the Twelve Divine Generals? Now that's something, too!
+2161.0 Skeleton man: Atavaka marched in here, and so we got thrown out.
+2161.1 We can't get into the Atziluth Corridor, so we can't go on to Binah or Chokmah.
+2162.0 Skeleton man: With Atavaka's lot gone, we can get to Binah. You can see something good there.
+2162.1 What can you see, you ask? Heh heh heh heh... It's a secret.
+2163.0 Dryad: What do they mean to do, guarding Gevurah like this? Now nobody can get through.
+2164.0 Dryad: Ahh, I got thrown out, and had an awful time.
+2165.0 Elf: This is the sea of Binah.
+2166.0 Lady {demon} has come back, and I feel as if everything has changed.
+2167.0 Binah is the sea of harvests. But the one fit to rule over the harvest is not here now.
+2168.0 How I envy you, to have Lady {demon} as your ally.
+2169.0 Lady {demon} is the one who is fit to rule Binah.
+216A.0 Dryad: You can't get to Lord Lucifer's Keter Castle from here. You must climb the Tower of Chokmah.
+216B.0 Lady {demon} may be back,
+216C.0 but with Set back as well, what on earth will become of us?
+216D.0 Fairy: The sea of Binah was the source of life in the demon world, and now...
+216E.0 Demon child: Yay! I was just born from the sea! Now I'm going to be a fine demon!
+216F.0 I hear a heavenly maiden comes to bathe in the sea here. That skeleton in Gevurah wants to see it.
+2170.0 You took Houri's {item}! Are you sure you should do that?
+2171.0 So you gave Houri's {item} back. I'm glad.
+2172.0 Dryad: Shall I tell you about Houri's {item}?
+2173.0 Then give me 20000 Macca.
+2174.0 They say Houri's {item} has the power to make even your alignment look different.
+2175.0 Oh, really. Well then, bye-bye.
+2176.0 What, you don't have the Macca? Then I'm done with you. Bye-bye.
+2177.0 This is the temple of Chesed. Lost souls gather here for salvation. Dainichi Nyorai saves them all.
+2178.0 Dainichi Nyorai cannot have passed away. He is surely only hidden from us for a while.
+2179.0 Dainichi Nyorai holds out a saving hand even to the wicked.
+217A.0 However violently the mountains may move, I only serve Dainichi Nyorai.
+217B.0 Man: If I'd been a bit stronger, I'd have joined Haneda Gym and become a warrior.
+217C.0 Haneda Gym...? It's right there, to the east of town.
+217D.0 But I'm glad I didn't join. It's a run-down pauper gym now. If I went, it'd be to Okamoto Gym.
+217D.1 The new champion {hero} is strong, all right. But I won't lose to him at dancing.
+217E.0 Woman: Ahahahaha! This is fun!
+217E.1 Getting out of the slums was just the thing! I had a hard time coming out from northwest Valhalla.
+217E.2 Next I want to go to the Colosseum.
+217F.0 Woman: What are you looking at! You can't help being charmed, but... if you're here, dance!
+2180.0 Woman: Ahh, dancing feels so good!
+2181.0 Woman: I'll dance some more! Moloch's tail? What's that!?
+2182.0 Woman: More! More! I'll dance till I die! Kuzuryu? What Kuzuryu? Hah! Who cares about that!
+2183.0 Woman: I heard a rumor that there'll be a rave party here on the night of the full moon.
+2184.0 Woman: They say there's a dance contest at the next rave party, too. I'll be in it for sure.
+2184.1 First place gets {item}, they say.
+2185.0 Woman: I wonder when the next rave is.
+2186.0 Man: Once a drunk in a BAR told me to gather the Pillars. I wonder what he meant.
+2186.1 That drunk claimed to be a messenger from Jupiter.
+2187.0 Woman: I got tired of the DISCO in Valhalla, so I came here!
+2188.0 Woman: It seems Moloch's tail is coming up from under the ground.
+2189.0 Welcome... In the virtual space, you too can... Oh, but I'm not at work today.
+218A.0 They say a strange man in a wheelchair shows up in the virtual space. But no program has him in it.
+218B.0 Woman: You're happy when you dance. I don't get people who go to Chesed for salvation.
+218C.0 Undead: They say Gevurah's been made a fortress. All the Twelve Divine Generals are there.
+218D.0 Thriller: Hoo! I hate fighting. I love the hearts of children!
+218E.0 Bartender: Welcome...
+218F.0 What can I do for you...?
+2190.0 Here is the menu...
+2191.0 >There are no other customers.
+2192.0 >Who will you talk to?
+2193.0 Do come again...
+2194.0 Demon-world man: Are you human? Welcome to the demon world. Do you want to hear about it?
+2195.0 The demon world has nine lands, joined to each other by three corridors.
+2195.1 Yesod here is the entrance to the demon world. It leads to Malkuth... the world of you humans.
+2195.2 And the Yetzirah Corridor joins Yesod to Hod, Netzach and Tiferet.
+2195.3 From Tiferet runs the Beriah Corridor, which leads to Gevurah and Chesed.
+2195.4 Beyond Gevurah, the Atziluth Corridor leads to Binah and Chokmah. And beyond them is Keter.
+2196.0 And I was going to tell you for free...
+2197.0 Skeleton man: Hecate is in the Yetzirah Corridor. You can't go any further.
+2198.0 Demon-world woman: The light of the moon powers Hecate up and makes her invincible.
+2199.0 Demon-world woman: Lord Lucifer will rise up for the sake of the demon world.
+219A.0 Zombie: They say Set, who was sealed in Tiferet, is coming back.
+219B.0 Demon-world man: Even if Set comes back, we have Lord Lucifer.
+219C.0 Demon-world man: You beat Lord Lucifer? Ha ha ha, don't be silly. Ha ha ha.
+219D.0 Zombie: Set has come back! The rumor was true!
+219E.0 Demon-world woman: This must be the end of the demon world, too! I'll drown my sorrows!
+219F.0 Demon-world woman: They say Abaddon made a deal with Michael and swallowed part of the human world.
+21A0.0 Demon-world man: So it was Lord Lucifer who set Kuzuryu moving... He has made his gamble...
+21A1.0 >"From here on is the land of Fairy King Oberon. Obey the king's orders."
+21A2.0 ...is what it says.
+21A3.0 >"Town of the Jirae. Hard workers most welcome."
+21A4.0 >"Mutant Community. No humans from the surface."
+21A5.0 {demon}: ...It is over. All of it. With God gone, I, His servant, have nowhere to go... But you do.
+21A5.1 Now, go to Eden.
+21A6.0 {demon}: Now, hurry to Eden... ...Go to Eden.
+21A7.0 Have you heard? They say the Ark is coming down to the surface.
+21A8.0 Satan: {hero}... {heroine}...
+21A8.1 Everyone in Eden is waiting. Go. My task is over... I shall return to the earth...
+21A9.0 Farewell, true savior {hero}... Farewell, new Holy Mother {heroine}...
+21AA.0 {heroine}: {hero}, for the sake of Satan... of {zayin}, too, we have to go.
+21AA.1 To the new, ideal world that we will build.
+21AB.0 Mutant: Hey, did you see! Light is shining into the underground world! Go out and look!
+21AC.0 {demon}: Well done, {hero}, {heroine}. The one who debased us as demons,
+21AC.1 the one God, is gone. We are evil beings no more. We can live freely in this world.
+21AC.2 The mutants have been freed, too. The downtrodden have at last gained the light.
+21AC.3 In the eyes of the mutants, you must be the true saviors.
+21AC.4 In this chaos peace is lost, but freedom is won. The freedom to seek peace as well, of course.
+21AC.5 Now, let us go. To a world where no one rules any more.
+21AD.0 {heroine}: Now, let's go. We chose to go forward together with Lucifer.
+21AE.0 Mutant elder: {hero}, you two saved us mutants when we were about to be destroyed.
+21AE.1 Thank you so much. You saved us, the downtrodden. You are the true saviors.
+21AF.0 Mutant: If they'd fired the Megido Ark, the surface and the underground world would both be gone.
+21AF.1 And you stopped it. I don't know how to thank you...
+21B0.0 Mutant: Thanks to you, the days of fighting seem to be over for now. Thank you so much.
+21B1.0 Mutant: Now we too can see the light of day.
+21B2.0 {daleth}: {hero}, thanks to you, the fairies who live in the underground world were saved.
+21B2.1 You are the true savior.
+21B2.2 Annwn: {hero}... Th-thank you so much.
+21B3.0 Old man: That was a terrible earthquake just now.
+21B3.1 Someone saw great lightning high up in the sky afterward. I couldn't see it... Must be my age.
+21B4.0 {heroine}: We have nothing left to rely on or cling to now.
+21B4.1 ...But you have me. And I have you.
+21B4.2 Now, let's go. We'll build our world with our own hands.
+21B5.0 Man: We are closed for today. We look forward to your next visit.
+21B6.0 The path ahead of you two... Great hopes, but a steep road. So it says.
+21B7.0 Weapon shop: If weapons still sell, it means the world is still a dangerous place.
+21B8.0 Armor shop: Oh my, with that amazing gear you have on, I could never ask you to buy my cheap stuff.
+21B9.0 Junk shop: Sold out for today. Go home.
+21BA.0 Bartender: We're closing up for today. Sorry.
+21BB.0 Will you go on playing?
+21BC.0 Then turn the POWER OFF, and have a good rest.
+21BD.0 Take care that no demon takes over your body while you rest...
+21BE.0 STEVEN: How are things? Is anything troubling you, {hero}?
+21BE.1 If so, let me help you. I'll take you from this Ark to wherever you want to go.
+21BE.2 But only until you're done there. Then you'll come back here.
+21BF.0 Where do you want to go?
+21C0.0 Voice: I have caught up with you at last, Lord Lucifer.
+21C1.0 Gomory: It was a great deal of trouble.
+21C1.1 Lucifuge and I have arranged things so that you can use this place.
+21C1.2 But it is not perfect. Once you are done there, you will come back here...
+21C2.0 Gomory: You have worked hard, Lord Lucifer.
+21C3.0 Where will you go?
+21C4.0 STEVEN: I'm glad you came. This is my hideout, so to speak, in a virtual space inside the network.
+21C4.1 From here I'll send you to the Terminals inside the Ark.
+21C5.0 STEVEN's voice: Now, off you go.
+21C6.0 STEVEN: Hello, it's been a while. Come to think of it, we've never met outside the virtual space.
+21C6.1 This Terminal Stone can record and transfer you in the demon world. I'll make it work for you, too.
+21C6.2 Wait outside.
+21C7.0 Man: Long ago, three men
+21C8.0 appeared here from nowhere. This is the place, they say.
+21C8.1 The three men raced through Tokyo after the destruction and went off somewhere, they say.
+21C9.0 came here from Kongou Shinkai, they say. From here you can now go to Kongou Shinkai.
+21C9.1 Will you go to Kongou Shinkai?
+21CA.0 Then go! To Kongou Shinkai!
+21CB.0 >You are back in the underground world.
+21CC.0 En no Ozuno:
+21CD.0 Welcome to Kongou Shinkai. I am En no Ozuno.
+21CD.1 You have come all this way. Stay as long as you like.
+21CD.2 I shall be here. When you wish to return to your own world, or need anything else, come to me.
+21CE.0 Do you need something?
+21CF.0 You are going home, then. Farewell.
+21D0.0 Voice: Record your progress?
+21D1.0 Izanami: Welcome, {hero}, {heroine}.
+21D1.1 I hear that you helped my child Hiruko in the underground world. Thank you.
+21D1.2 {hero}, {heroine}.
+21D1.3 To look at you is like seeing Izanagi and me in the days when we were happy.
+21D2.0 Hiruko: {hero}? I owe it to you that I can be here. Let me thank you once more.
+21D3.0 {demon}: {hero}, a great demon is sealed here in Kongou Shinkai by En no Ozuno's spiritual power.
+21D4.0 {demon}: In thanks for breaking my seal, I shall follow you, once I have been made by fusion.
+21D5.0 >The Fiend did not appear...
+21D6.0 Man: You can't get through here.
+21D7.0 Man: Old man Mekata told me about you. I'll let you through here.
+21D7.1 I'll tell you the passcodes you need up ahead. They're 1213, 1834 and 9192.
+21D7.2 I don't know which one goes where, but the codes themselves should be right.
+21D8.0 I was told to let you through. {zayin} went in, too.
+21D9.0 Elder: The Council of Elders is wrong! They promise God's Thousand-Year Kingdom and lasting peace.
+21D9.1 But what they really built is a world that robs people of freedom and rules them! It defies God...
+21DA.0 Voice: Who is it that would pass here? Thou who wouldst pass, hear my words.
+21DB.0 And answer.
+21DC.0 Thy mother is possessed by a demon and suffers. She begs thee to let her die in peace.
+21DD.0 Wilt thou deal thy mother the final blow?
+21DE.0 Thou hast 100000 Macca to buy a costly weapon. But before thine eyes are many starving people.
+21DF.0 Wilt thou give that Macca for the people?
+21E0.0 An innocent girl is held captive. But thou hast a promise to keep, and no time to save her.
+21E1.0 Wilt thou save the girl even so?
+21E2.0 Thou hast beaten a hated foe. He has lost the will to fight, and begs for his life.
+21E3.0 Wilt thou deal that foe the final blow?
+21E4.0 Thou hast met a band of strangers. Each side glares at the other, and neither will give way.
+21E5.0 Wilt thou attack before they do?
+21E6.0 A friend who shared thy road has fallen in battle. Thou hast no strength to spare for the body.
+21E7.0 Wilt thou leave thy dead friend there?
+21E8.0 Oh, thy soul is very near to God. Thy soul shall be praised by God.
+21E9.0 Thou art one who fights for God and for men. Thou shalt be praised as a savior.
+21EA.0 Thou art one who relies on no one and walks thine own road.
+21EB.0 That road is long and steep, and its rewards are few indeed.
+21EC.0 Thou fightest and bringest chaos. A warrior's praise is thine, but thy bloody hands shall be cursed.
+21ED.0 Oh, God shall never let thy soul come near.
+21EE.0 >{zayin} has been turned to stone!
+21EF.0 Elder: So you came after {zayin}, {hero}.
+21F0.0 Elder: He has become a statue of stone. This is how a traitor ends!
+21F0.1 Elder: I shall bury you as well!
+21F1.0 Raphael, Uriel: Die! You failure of a savior!
+21F2.0 Elder: You dare defeat Uriel and Raphael! Unforgivable!
+21F3.0 {demon}: Now you shall face me!
+21F4.0 O... O God, save us... Bring Thy judgment on them...
+21F5.0 Elder: Oh, so they have all fallen. How pitiful... But it could not be helped.
+21F5.1 ...There is still an enemy. Be careful.
+21F6.0 The one God: Ye who have defied me! Perish, all of you!
+21F7.0 Voice of the one God: Ye who turned your blades on me... I curse and punish you to the last rebirth.
+21F8.0 >Michael, Raphael and Uriel, the archangels who ruled Millennium as its Elders, have fallen.
+21F9.0 Elder: Well done, {hero}. I am...
+21FA.0 the angel Gabriel.
+21FA.1 ...With Michael and the others I obeyed God, to save men and build the Thousand-Year Kingdom.
+21FA.2 I, at least, meant to follow the will of God.
+21FA.3 ...But the Millennium that we made became a thing that rules over humans.
+21FA.4 God's words were that once the Thousand-Year Kingdom was made, a savior would come to lead men...
+21FA.5 But none came to Millennium.
+21FA.6 The archangels could not wait for the savior, and tried to make one themselves.
+21FA.7 And so their deeds strayed from the will of God...
+21FA.8 God forsook the archangels.
+21FA.9 And He told me to part from Michael and the others, and to walk the true path...
+21FA.10 Thanks to you, {zayin} is himself again. He is in the Center's control room...
+21FB.0 {zayin}: Thank you, {hero}...
+21FB.1 Because you defeated Michael and the others, I was set free, too.
+21FB.2 With the Council of Elders gone, no one rules us. But no one runs Millennium as a whole, either.
+21FB.3 What will become of Millennium now? I'm worried...
+21FC.0 Voice:
+21FD.0 Emergency! Violent shifts of energy detected in Holy Town!
+21FE.0 Emergency...
+21FE.1 {zayin}: What on earth has happened?
+21FE.2 My body hasn't fully recovered. I still can't move well.
+21FE.3 Will you go to Holy Town and look into it for me? Please...
+21FF.0 FATMAN:
+2200.0 Isn't there anyone up for a challenge? Oh, you there, young one. How about some Russian Roulette?
+2201.0 What'll it be?
+2202.0 We need one more for the game. Isn't there anyone who'll play against this youngster?
+2203.0 Voice: I'll play.
+2204.0 Oh, if it isn't Lucky Khan! His luck is something fierce. This'll be worth seeing.
+2205.0 Voice: That one's demon is mine.
+2206.0 That voice! It's Mister DNA. He's quite a gambler. Don't let him fleece you.
+2207.0 Voice: Your ally is mine... My ally is mine...
+2208.0 Timing X... So you're alive. And mean as ever. All right, give it a go.
+2209.0 Voice: Should you be wasting your time in a place like this, {hero}?
+220A.0 You know each other? That doesn't mean I'll go easy on you.
+220A.1 {daleth}: So we face each other again. Sorry, but I need a strong ally. To protect Annwn, too.
+220B.0 If you live, let's meet again. Heh heh heh.
+220C.0 You put up one of your allies, and so does your opponent. The allies take your place, see.
+220C.1 One bullet goes in a six-shooter. You take turns pulling the trigger. Whose ally dies first loses.
+220C.2 The winner gets the other's ally. Dead, of course. Well? Getting scared?
+220C.3 Anyway, just give it a try. Do it once, and you're hooked.
+220D.0 {demon}: Are you the human whom Lord Lucifer spoke of?
+220D.1 I do not know how strong you are, but you are only human.
+220D.2 You cannot be much, but Lord Lucifer said to hold nothing back. I shall fight in earnest for once!
+220E.0 And you call yourself human? What strength. I was in no position to hold back...
+220F.0 >There is a magic box.
+220F.1 Open it?
+2210.0 Obtained the gem {item}.
+2211.0 There was no gem in the box.
+2212.0 {demon}: Hey, hey, big brother. That pretty {item}... Won't you give it to me?
+2213.0 Yay! Thank you!
+2214.0 Waah! You're mean! You're mean!
+2215.0 You won't do what I ask you,
+2216.0 huh.
+2217.0 Then...
+2217.1 won't you please die?
+2218.0 Man: So Gabriel brought me all the way here.
+2219.0 I was thinking that Millennium itself was wrong, and then I heard the words of God.
+2219.1 We who heard God's true words were chosen, so that we can build a new world.
+221A.0 Woman: Everyone gathered here heard the true words of God, whatever their birth or class.
+221B.0 Old man: To choose a man with so few years left... I'll work to build the new world till I die.
+221C.0 Worker: I heard God's voice, an angel came, and now I'm in Eden. I'll work for the new world.
+221D.0 Woman: Me, in Eden? I just can't believe it.
+221E.0 Warrior: Fighting is all I can do. And yet I heard God's voice, and here I am in Eden.
+221E.1 I don't know what I can do for the new world, but I guess this is what they call fate.
+221F.0 Man: Now I know why Gabriel brought me here.
+221F.1 I was one of the humans who are destined to live in the new world.
+2220.0 >{demon}, who was turned to stone, is no longer here.
+2221.0 >There is a stone statue in the shape of the Kunitsukami {demon}.
+2222.0 Hiruko's voice: Turn him back from stone.
+2222.1 >
+2223.0 Turn {demon} back from stone?
+2224.0 As for {item}, {hero}
+2225.0 used it.
+2226.0 did not have it.
+2227.0 {hero} had an ally chant Petradi.
+2228.0 >{demon} turned back from stone.
+2229.0 {demon}: Thank you for freeing me from the stone.
+2229.1 But I have only just been turned back, and my body does not move well.
+222A.0 {demon}: Did you hear about it from Hiruko? I see. Then I shall give you {item}.
+222B.0 {demon}: Leave at once! Or I'll send you on a date with Yomotsu-Shikome in the land of Yomi!
+222B.1 >Do you withdraw quietly?
+222C.0 {demon}: Then you shall not leave here alive!
+222D.0 {demon}: You defeated him? Well done.
+222E.0 {demon}:
+222F.0 So you heard about it from Hiruko. Then you know what to do with this.
+2230.0 >{demon} is not here.
+2231.0 {demon}: I won't give you this! I won't give it to anyone! Never!
+2232.0 {demon}: Gwaaaah...
+2233.0 I... What on earth have I been doing...?
+2234.0 I see. So this is what you want.
+2235.0 >The entrance to the shrine is closed.
+2236.0 Hiruko's voice: Go into that shrine.
+2237.0 >Go into the shrine?
+2238.0 {demon}: Oh, you there, help me.
+2238.1 I am lost and cannot get out. Take me with you, I beg you.
+2239.0 ...I see. You have as many allies as you can hold. Then go and part with some of them.
+223A.0 >{demon} became your ally.
+223B.0 {demon}: You! Who are you? Do you approach me knowing that I am {demon}?
+223B.1 ...It seems that you are not one of the wicked.
+223B.2 The truth is that I was shut in here, and at a loss. ...You will help me? I am grateful.
+223C.0 Then go and part with some of your allies.
+223D.0 {demon}: Ah, I am saved. Then let me give you this.
+223E.0 {demon}: So we are outside. I am grateful. You have my thanks.
+223E.1 Now I shall hand you this. A fearsome power will be yours.
+223F.0 Master: What! You have every part of Lord Masakado's body! You must let me fuse them.
+223F.1 To revive Lord Masakado by fusion... It is all a Master could wish for. I beg you, please.
+223F.2 >Fuse the parts of Lord Masakado's body?
+2240.0 Master: Go and part with some of your allies. Or will you fuse the ones you have?
+2241.0 I am Taira no Masakado...
+2242.0 >{hero} obtained {item}.
+2242.1 Master: Hmm, Lord Masakado's body is made, but something still seems to be missing.
+2243.0 >The rock door is firmly shut.
+2244.0 Hiruko: My lord, please open this.
+2244.1 Lord Masakado: Very well, Hiruko.
+2245.0 Lord Masakado: My work is done, it seems. That was a little hard on me, having only just revived.
+2245.1 But I wish to thank {hero} once more for bringing back my body.
+2245.2 I shall grant you two things.
+2245.3 >Obtained {item}
+2246.0 and {item}.
+2246.1 Lord Masakado: Now I shall take my rest for a while. Farewell.
+2247.0 Hiruko: The Amatsukami are sealed behind the rock door. Go quickly.
+2248.0 Hiruko: Will you go in through the rock door?
+2249.0 >Go in through the rock door?
+224A.0 {demon}: Hiruko...
+224A.1 Hiruko: {demon}... You do indeed shine. Without light, this world is darkness...
+224A.2 {demon}: Hiruko, you have suffered, too... And yet you asked them to break even our seals.
+224A.3 {hero}, {heroine}. To me it is you who are shining now.
+224A.4 I thank you once more.
+224A.5 Now, Hiruko, let us go together to Kongou Shinkai, to heal our wounded bodies...
+224B.0 {demon}: ...You humans there, listen.
+224B.1 Why was I, the chief of the gods of Yamato, bound by a seal?
+224B.2 The Kunitsukami, who should obey us, rebelled. With Hebrew gods and demons they sealed us away.
+224B.3 ...But the Kunitsukami could not take our place, either...
+224B.4 They were sealed just as we were. They had only been used as tools by the Hebrew gods.
+224B.5 We share the land of Yamato. It was no time for Amatsukami and Kunitsukami to feud...
+224B.6 ...How foolish we were.
+224C.0 {demon}: Will you break my seal? What are you, child of man, to have such power?
+224C.1 That power is no less than that of my brother Susanoo.
+224C.2 {hero}, I thank you.
+224D.0 >The seal on {demon} is already broken.
+224E.0 >{demon} is sealed here.
+224E.1 Break the seal on {demon}?
+224F.0 {demon}: So you broke my seal? I thank you.
+224F.1 By the way, is my sister Amaterasu free yet? If not, go quickly and release her from her bonds.
+2250.0 {demon}: Damn them!! I'll show them, whoever tricked and sealed me! Out of my way!!
+2251.0 >{demon} ran off...
+2252.0 {demon}: To think they used our feud with the Kunitsukami... Thank you for breaking my seal.
+2252.1 In return I shall tell you one thing. Gods whose seals you break can then be made by fusion.
+2253.0 {demon}: Ah, I am much obliged. My strength was no use, and I let them seal me. What a disgrace.
+2254.0 >There is no one here...
+2255.0 >{demon} is no longer here.
+2256.0 >Obtained {item}.
+2257.0 {demon}:
+2258.0 Temple Knight: No entry here.
+2259.0 Temple Knight: We have heard from the Center. Please go through.
+225A.0 >There was an earthquake!
+225B.0 Demon-world dweller:
+225C.0 >There is a stone of a strange shape...
+225D.0 ...
+225E.0 Messian:
+225F.0 Messian
+2260.0 {leader} took damage.
+2261.0 {leader} fell asleep.
+2262.0 {leader}'s magic was sealed.
+2263.0 {leader} was poisoned.
+2264.0 >A stone of records. Record your progress?
+2265.0 Arcadia citizen:
+2266.0 King Muscle:
+2267.0 >You feel the presence of a demon of unspeakable terror...
+2267.1 Will you stay here?
+2268.0 Will you really stay?
+2269.0 >All of {hero}'s abilities went up by 1.
+226A.0 >Open the door and go outside?
+226B.0 >
+226C.0 Temple Knight:

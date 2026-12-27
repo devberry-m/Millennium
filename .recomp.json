@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "millennium",
+  "system": "SNES",
+  "type": "recomp",
+  "toolchain": "snesrecomp",
+  "status": "exploring",
+  "project": "millennium",
+  "original": {
+    "region": "JPN",
+    "sha1": "c87207bb39edee9009a97d6cb0a8026df668d6b8"
+  }
+}

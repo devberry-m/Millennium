@@ -1,0 +1,23 @@
+# Messages, by number and piece. | parts lines, {words} are filled in by the game. See ../README.md.
+
+1000.0 Man: At last I can do all the research I want. Don't get in my way. Kuhihihihihi!
+1001.0 Man: Hey! You can't come in here! My master gets mad if I let people in. Go home, go home.
+1002.0 Hanada: You! This is the lab of the great genius Doctor Hanada! Keep out! I'm at a crucial point!
+1002.1 What? You came to take me back!? A great genius like me must be left free to do his research!
+1002.2 The Center and that old hag Madam don't understand that at all, so I do my research alone!!
+1002.3 And I made a tunnel to the demon world! No more tedious ways! I can call up all the demons I want!
+1002.4 First, gather the following items.
+1003.0 To start, the {item}.
+1004.0 Next, the {item}.
+1005.0 Then, the {item}.
+1006.0 And last, the {item}.
+1007.0 Put these 4, full of spirit power, where our world and the demon world are close. The gate opens.
+1007.1 Behold!!
+1008.0 Hanada: Now, {demon}! Kill these people who get in my way...
+1009.0 Wh-wh-wh...
+100A.0 N-n-no... ...It's not me... you should... kill...
+100B.0 >The 4 dolls Hanada used are here.
+100C.0 {item}...
+100D.0 obtained.
+100E.0 >Here is the exit from the demon world that Hanada opened. It seems to be one-way.
+100E.1 ...Demons are coming out!

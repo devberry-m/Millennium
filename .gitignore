@@ -1,0 +1,46 @@
+# ROMs, saves and anything derived from them. Never commit these.
+roms/
+extracted/
+local_hints/
+hd/
+hints/
+*.sfc
+*.SFC
+*.smc
+*.SMC
+*.srm
+*.spc
+*.sav
+*.zip
+/src/gen/
+/src/gen.cfg/
+gen/
+/recomp/funcs.h
+
+# The framework, fetched at the commits in framework_pins.txt
+/snesrecomp/
+/recomp-ui/
+
+# Build trees and packages
+/build/
+/build-*/
+/dist/
+*.apk
+*.keystore
+*.jks
+
+# Written by the launcher or runtime; may name paths on this machine
+/rom.cfg
+/rom_probe.json
+/config.ini
+/input.ini
+/keybinds.ini
+/state.toml
+/saves/
+/captures/
+/recomp/profiles/
+
+__pycache__/
+*.pyc
+.DS_Store
+/last_run_report.json

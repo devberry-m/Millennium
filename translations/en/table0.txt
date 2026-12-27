@@ -1,0 +1,1270 @@
+# Messages, by number and piece. | parts lines, {words} are filled in by the game. See ../README.md.
+
+0000.0 What will you do?
+0001.0 You are in no state to use the computer.
+0002.0 The computer can't be used here.
+0003.0 Summon whom?
+0004.0 Summon to where?
+0005.0 Swap with whom?
+0006.0 Can't be swapped.
+0007.0 Not enough money.
+0008.0 Can't be summoned. The alignment differs.
+0009.0 NO DATA
+000A.0 Return whom?
+000B.0 There are no allies to return.
+000C.0 Dismiss whom?
+000D.0 Dismiss {demon}?
+000E.0 Change places
+000F.0 Look at which item?
+0010.0 Whose magic?
+0011.0 Use which spell?
+0012.0 Use it on whom?
+0013.0 Rearrange whose magic?
+0014.0 Use which item?
+0015.0 Rearrange
+0016.0 Sort
+0017.0 Sorting done
+0018.0 Discard which item?
+0019.0 Discard {item}?
+001A.0 Whose equipment?
+001B.0 View whose status?
+001C.0 Wait a moment, if you please!
+001D.0 {demon} left reluctantly.
+001E.0 Is that all right?
+001F.0 Transfer to where?
+0020.0 Now transferring!
+0021.0 There is no room for more items.
+0022.0 There are no items.
+0023.0 There are no items to equip.
+0024.0 Nothing is equipped.
+0025.0 Voice: Please select a floor.
+0026.0 Go up the stairs?
+0027.0 Go down the stairs?
+0028.0 There is no magic you can use.
+0029.0 >It is locked. Open it?
+002A.0 {leader} used {item} and opened the door.
+002B.0 You don't have the right key.
+002C.0 We will check your ID card. Insert your ID card?
+002D.0 ID card confirmed. The door will open.
+002E.0 You don't have the right ID card.
+002F.0 Entry check will now begin.
+0030.0 Entry check complete. The door will open.
+0031.0 Entry check complete. You lack {stat}. The door cannot be opened.
+0032.0 Entry check complete. Your alignment is wrong. The door cannot be opened.
+0033.0 Voice: Please enter the ID code.
+0034.0 ID code confirmed. The door will open.
+0035.0 The ID code is wrong.
+0036.0 Enter it again?
+0037.0 Strength
+0038.0 Wisdom
+0039.0 Magic
+003A.0 Vitality
+003B.0 Speed
+003C.0 Luck
+003D.0 No more entries are allowed. The door cannot be opened.
+003E.0 There is no room for more allies. Dismiss one?
+003F.0 You gave up on gaining an ally.
+0040.0 Words don't seem to get through.
+0041.0 It's no use. There's no talking to them!
+0042.0 Suddenly they attacked!
+0043.0 {hero} is in no state to talk.
+0044.0 What do you want to do?
+0045.0 Save to which file?
+0046.0 Load which file?
+0047.0 The old data will be lost. Is that all right?
+0048.0 The old data will be lost. Is that all right?
+0049.0 Computer running
+004A.0 Computer running
+004B.0 Computer running
+004C.0 TMTS: This is the {terminal} Terminal.
+004C.1 How may we help you?
+004D.0 We look forward to serving you again.
+004E.0 Voice: This is the {terminal} communication Terminal.
+004E.1 How may we help you?
+004F.0 We look forward to serving you again.
+0050.0 >The {terminal} Terminal Stone is here.
+0050.1 What will you do?
+0051.0 ...
+0053.0 Now, which is the first?
+0054.0 Which is the second?
+0055.0 Then who is the third?
+0056.0 Which is the first sword?
+0057.0 Then what is the second?
+0058.0 With which ally shall I fuse it?
+0059.0 Shall I fuse them?
+005A.0 Then I shall fuse them.
+005B.0 A pity... At your level you could not control it.
+005C.0 The alignment differs. Is that all right?
+005D.0 You already have the same ally, it seems.
+005E.0 I'm {race} {demon}!
+005E.1 Pleased to meet you!
+005F.0 I am {race} {demon}.
+005F.1 I shall lend you my strength!
+0060.0 Iii'm {race}... {demon}...
+0060.1 Pleeeased to meet youuu...
+0061.0 M-me... {race}... {demon}
+0061.1 M-me... ally... p-pleased... meet you...
+0062.0 I am {race} {demon}.
+0062.1 Pleased to meet you.
+0063.0 Look at which?
+0064.0 Oh no! There's been an accident!
+0065.0 Forgive me. This is not the demon we meant to make.
+0066.0 This is {item}.
+0066.1 Take it with you...
+0067.0 You have no room for more items...
+0068.0 You have too few allies, it seems.
+0069.0 You have too few swords for this fusion.
+006A.0 The elevator is not running...
+006B.0 Someone here is drunk...
+006B.1 I can't serve them.
+006C.0 Analyze which demon?
+006D.0 There is no demon to analyze.
+006E.0 No magic.
+006F.0 {who} learned {skill}.
+0070.0 It can't be used here.
+0071.0 No destination is registered.
+0072.0 Auto-recover?
+0073.0 That can't be the right name.
+0074.0 This ally can't be dismissed.
+0075.0 Can't be removed. There is no room for more items.
+0076.0 Not enough Macca.
+0077.0 Disposed of {demon}'s corpse.
+0078.0 It is cursed and can't be removed.
+0079.0 Nothing in particular.
+007A.0 Not enough MP.
+007B.0 In no state to use magic.
+007C.0 Discard {item}?
+007D.0 DEAD
+007E.0 UNDEAD
+007F.0 STONE
+0080.0 PARALYZE
+0081.0 FLY
+0082.0 BAT
+0083.0 CHARM
+0084.0 FREEZE
+0085.0 SHOCK
+0086.0 SLEEP
+0087.0 BIND
+0088.0 PANIC
+0089.0 HAPPY
+008A.0 POISON
+008B.0 CLOSE
+008C.0 CURSE
+008D.0 Weapon shop: Welcome.
+008E.0 What will you be buying?
+008F.0 You've got nothing I can buy.
+008F.1 Bring me some goods, will you?
+0090.0 Got something to sell me?
+0091.0 >Hear about which item?
+0092.0 As for this... {about}
+0093.0 Much obliged. Come again.
+0094.0 Is that all you're buying?
+0095.0 Is that all you're selling?
+0096.0 Armor shop: Oh my, welcome.
+0097.0 And what will you be buying, hmm?
+0098.0 You don't have a thing I can buy.
+0098.1 Do bring me some goods.
+0099.0 And what will you sell me, hmm?
+009A.0 Thank you. Do come again.
+009B.0 Is that all you'll buy, hmm?
+009C.0 Is that all you'll sell, hmm?
+009D.0 Junk shop: You a customer?
+009E.0 What're you buying?
+009F.0 You've got nothing I'd buy.
+009F.1 Bring some goods.
+00A0.0 What're you selling me?
+00A1.0 Thanks as always.
+00A2.0 That what you're buying?
+00A3.0 That what you're selling?
+00A4.0 Researcher: Please have a look at what we have developed.
+00A5.0 What may we let you have?
+00A6.0 You have no goods we can buy.
+00A6.1 Please bring some goods.
+00A7.0 What will you sell us?
+00A8.0 Thank you very much.
+00A9.0 Will that be all?
+00AA.0 Is that all you wish to sell?
+00AB.0 Armor shop: Welcome.
+00AC.0 Which will you buy?
+00AD.0 You have nothing I can buy.
+00AD.1 Bring some goods.
+00AE.0 What will you sell?
+00AF.0 Thank you.
+00B0.0 Is that what you're buying?
+00B1.0 Is that what you're selling?
+00B2.0 Annwn the druggist: Oh, w-welcome.
+00B3.0 Wh-what would you like to buy?
+00B4.0 There's nothing I can buy from you.
+00B4.1 Please bring some goods.
+00B5.0 Wh-what will you sell me?
+00B6.0 Th-thank you very much.
+00B7.0 I-is that all you're buying?
+00B8.0 I-is that all you're selling?
+00B9.0 Weapon shop: Superb blades, every one of them.
+00BA.0 Which will you buy?
+00BB.0 You have no goods I can buy.
+00BB.1 Please bring some goods.
+00BC.0 Which will you sell me?
+00BD.0 Thank you very much. Please come again.
+00BE.0 Is that all you're buying?
+00BF.0 Is that all you're selling?
+00C0.0 Armor shop: Stops any attack, it does.
+00C1.0 Which is it you are buying?
+00C2.0 You have no goods I can buy, you don't.
+00C2.1 Please bring some goods.
+00C3.0 What is it you are selling me?
+00C4.0 I thank you very much, I do.
+00C5.0 Will that be all?
+00C6.0 Will that be all?
+00C7.0 Weapon shop: Got good weapons here.
+00C8.0 They're all good weapons.
+00C9.0 You've got nothing I can buy.
+00C9.1 Bring me something good.
+00CA.0 Selling me something?
+00CB.0 Thanks. See you.
+00CC.0 Is that what you're buying?
+00CD.0 Is that what you're selling?
+00CE.0 Armor shop: How about some sturdy armor?
+00CF.0 Junk shop: C'mon in, c'mon in!
+00D0.0 Now then, what're ya buyin'?
+00D1.0 Ya got nothin' I can buy.
+00D1.1 Sorry 'bout that.
+00D2.0 What're ya sellin'?
+00D3.0 Thank ya kindly!
+00D4.0 That all ya buyin'?
+00D5.0 That all ya sellin'?
+00D6.0 These goods will grant you the power of God.
+00D7.0 Which will you have?
+00D8.0 I am afraid we cannot buy anything you have.
+00D9.0 What will you sell us?
+00DA.0 Come whenever you are in need.
+00DB.0 Is that all you will buy?
+00DC.0 Is that all you will sell?
+00DD.0 These are filled with the power of Chaos.
+00DD.1 Which will it be?
+00DE.0 Which will it be?
+00DF.0 You have nothing I can buy.
+00E0.0 What will you sell?
+00E1.0 Come any time you want more.
+00E2.0 Is that all you buy?
+00E3.0 Is that all you sell?
+00E4.0 We've got all kinds of items, yep!
+00E5.0 Which one will it beee?
+00E6.0 Nothing here I can buy, nope!
+00E7.0 What are you selling meee?
+00E8.0 I'll sell to you any time, yep!
+00E9.0 Is that OK for buying?
+00EA.0 Is that OK for selling?
+00EB.0 We sell items too!
+00EC.0 Which one would you like?
+00ED.0 Is that all you're buying?
+00EE.0 You don't have anything we can buy!
+00EF.0 When you come to heal, try our items too!
+00F0.0 What will you sell us?
+00F1.0 Is that all you're selling?
+00F2.0 Bartender: Welcome.
+00F3.0 Can I help you?
+00F4.0 Your order, please.
+00F5.0 >There are no other customers.
+00F6.0 >Talk to whom?
+00F7.0 Thank you very much.
+00F8.0 Dandy man: They say someone saw a man in a wheelchair during a Virtual Battle.
+00F9.0 Old man: You're {hero}, aren't you? Should you be idling in a place like this?
+00FA.0 Crazed woman: Good luck in the final, Hawk. Win, and I'll do anything for you.
+00FB.0 Shady man: This time the final is Red Bear against {hero}. My guess is...
+00FC.0 Red Bear wins it.
+00FD.0 It could go either way.
+00FE.0 {hero} wins it.
+00FF.0 Old man: That Okamoto lives in the casino. Killer Tsune has lost his fighting heart.
+0100.0 Old man: The Cathedral of Shadows in the slums is an odd place. It wants you to bring demons.
+0101.0 Crazed woman: Congratulations, Hawk! The new champion! You're wonderful!
+0102.0 Shady man: But when will they hold it? The next tournament, I mean.
+0103.0 Dandy man: They say the man who fled from Madam's place is hiding beneath the slums.
+0104.0 Crazed woman: Did you really meet Madam? That's amazing!
+0104.1 ...Madam asked you to do something? That's even more amazing!
+0105.0 Dandy man: So many demons, even in Valhalla. It's no longer safe here either...
+0106.0 Old man: Is there no one who will get rid of all these demons...
+0107.0 Shady man: That Hanada is the reason there are more demons now, right?
+0108.0 Dandy man: What all Valhalla is watching now is...
+0108.1 The Colosseum special match! The Messiah {daleth} against Hawk, also known as {hero}!
+0109.0 Old man: That {daleth} and you... Which one is the real Messiah?
+010A.0 Crazed woman: That {daleth} says he'll beat you! You have to win, Hawk!
+010B.0 Shady man: {daleth} should be at the Colosseum already.
+010C.0 Old man: If you're the Messiah, get rid of all the demons.
+010D.0 Crazed woman: Huh, Hawk's the Messiah... I always thought you were no ordinary man.
+010E.0 Swords
+010F.0 Guns
+0110.0 Ammo
+0111.0 Armor: Head
+0112.0 Armor: Body
+0113.0 Armor: Hands
+0114.0 Armor: Feet
+0115.0 Items
+0116.0 It has an amazing effect.
+0117.0 It has a tremendous effect.
+0118.0 It's beyond belief.
+0119.0 It's a splendid thing.
+011A.0 It's a really cool thing.
+011B.0 It seems to be a healing item.
+011C.0 It must be an attack item!
+011D.0 I hope it's armor...
+011E.0 Priest: Welcome to the Messian Church.
+011F.0 What would you like to do?
+0120.0 Everyone seems to be well...
+0121.0 Everyone seems to be well...
+0122.0 Everyone is alive...
+0123.0 May God protect you.
+0124.0 No one is cursed...
+0125.0 For whom shall it be?
+0126.0 Priest: You overflow with chaos. You may not enter the Messian Church.
+0127.0 Priest: This is the Gaian Temple.
+0128.0 What do you want?
+0129.0 All of you are well.
+012A.0 All of you are well.
+012B.0 All of you are alive.
+012C.0 Let us bring chaos to this world.
+012D.0 No one is cursed.
+012E.0 Who will it be?
+012F.0 Priest: Apostle of LAW! Pawn of God!
+0130.0 ...is what I would like to say, but offer a fitting sum and I might let you in.
+0130.1 >Pay the Gaian Temple 1000 Macca?
+0131.0 If you do not mean to pay,
+0132.0 then be gone at once!
+0133.0 Owner: This is the Repair Garage, yep!
+0134.0 What can I do for youuu?
+0135.0 Everybody's OK, yep!
+0136.0 Everybody's OK, yep!
+0137.0 Everybody's OK, yep!
+0138.0 Everybody's OK, yep!
+0139.0 Thank you very muuuch!
+013A.0 Who will it beee?
+013B.0 Bunny: This is the healing spring!
+013C.0 It heals and revives those of LAW alignment, lifts their curses and more!
+013D.0 But those of CHAOS alignment can't come in!
+013E.0 It heals and revives those of CHAOS alignment, lifts their curses and more!
+013F.0 If you're of LAW alignment, it's 1000 Macca to come in!
+013F.1 >Pay 1000 Macca?
+0140.0 Bunny: Then please take your time!
+0141.0 Bunny: You can't come in without the Macca!
+0142.0 It heals, revives, lifts curses and more!
+0143.0 What would you like to do?
+0144.0 You're all well!
+0145.0 You're all well!
+0146.0 You're all alive!
+0147.0 Please come again!
+0148.0 No one is cursed!
+0149.0 Who's going in?
+014A.0 Master: Welcome to the Cathedral of Shadows, where demons gather.
+014B.0 Come again when you have more allies.
+014C.0 What is it you want?
+014D.0 First, the first demon.
+014E.0 Next, the second demon.
+014F.0 Last, the third demon.
+0150.0 Which sword will it be?
+0151.0 This is what you want, yes?
+0152.0 Then I shall perform the fusion.
+0153.0 I am {race} {demon}. Pleased to meet you!
+0154.0 The RAM cartridge will now be checked.
+0154.1 Now checking!
+0155.0 This RAM is normal.
+0156.0 An error was found.
+0157.0 Deity
+0158.0 Seraph
+0159.0 Amatsukami
+015A.0 Avian
+015B.0 Megami
+015C.0 Majin
+015D.0 Divine Beast
+015E.0 Holy Beast
+015F.0 Element
+0160.0 Destroyer
+0161.0 Dragon God
+0162.0 Earth Mother
+0163.0 Kunitsukami
+0164.0 Angel
+0165.0 Raptor Fay
+0166.0 Messian
+0167.0 Dragon King
+0168.0 Eerie Spirit
+0169.0 Beast
+016A.0 Night Spirit
+016B.0 Jirae
+016C.0 Fairy
+016D.0 Demonoid
+016E.0 Fallen Angel
+016F.0 Brute
+0170.0 Femme
+0171.0 Gaian
+0172.0 Vile God
+0173.0 Raptor
+0174.0 Machine
+0175.0 Vaccine
+0176.0 Foul Oni
+0177.0 Wild Beast
+0178.0 Wicked Tree
+0179.0 Undead
+017A.0 Tyrant
+017B.0 Evil Dragon
+017C.0 Haunt
+017D.0 Spirit
+017E.0 Foul
+017F.0 Virus
+0180.0 Warrior
+0181.0 Divine General
+0182.0 Fiend
+0183.0 >You found a box. Open it?
+0184.0 {hero} left the box alone.
+0185.0 The box was empty.
+0186.0 {hero} opened the box.
+0187.0 {leader} got {number} Macca.
+0188.0 {leader} got {number} MAG.
+0189.0 {leader} got {item}.
+018A.0 Oh no! It's a trap!! {leader} took damage.
+018B.0 Rag: Hello there. Good of you to come.
+018C.0 What can I do for you?
+018D.0 The full moon is the only time for gem hunting.
+018E.0 Ah, I see. Then which gem will you trade?
+018F.0 You have to bring me gems, you know.
+0190.0 Then I'll trade you {item} for it. All right?
+0191.0 {item}, hm?
+0192.0 Let me see the second gem?
+0193.0 Then I'll trade you {demon} for it. All right?
+0194.0 You've no room for more allies.
+0195.0 You already have the same ally, it seems.
+0196.0 Man: ...You are awake...
+0196.1 Will you become a servant of God... or a tool of the demons...
+0196.2 This will be a great gamble... with the future of all mankind at stake...
+0197.0 ...Now, name yourself, just as you will.
+0198.0 You are...
+0199.0 ...Do you name yourself {hero}?
+019A.0 {hero}... You have chosen a good name...
+019B.0 ...What is wrong? Do you still not know who you are?
+019C.0 I see... Then I will tell you the name you were given...
+019C.1 Your name is Aleph...
+019D.0 Man: ...She is... your...
+019E.0 ...Give her a name that suits her.
+019F.0 Her name is...
+01A0.0 Is {beth} right?
+01A1.0 {beth}... A good name...
+01A2.0 ...Can you not give her a name?
+01A3.0 I see... Then I will tell you the name she was given...
+01A3.1 Her name is {beth}...
+01A4.0 Man: ...He excels in intellect.
+01A5.0 ...Give him a name.
+01A6.0 His name is...
+01A7.0 Is {gimmel} right?
+01A8.0 So his name is {gimmel}...
+01A9.0 ...Can you not give him a name?
+01AA.0 I see... Then I will tell you the name he was given...
+01AB.0 His name is {gimmel}...
+01AC.0 Man: ...He is much like you... His strength, too, is almost the same...
+01AD.0 ...Can you decide what name he should bear?
+01AE.0 Will you have him bear the name {daleth}?
+01AF.0 So he bears the name {daleth}... I see...
+01B0.0 You cannot think of a name for him to bear...
+01B1.0 His name is {daleth}...
+01B2.0 Man: ...Of all of you, he is the one with the greatest power...
+01B3.0 I would like you to name him... Will you?
+01B4.0 ...{zayin}... Is {zayin} his name?
+01B5.0 So his name is {zayin}...
+01B6.0 ...I had hoped you would name him. Will you not?
+01B7.0 His name is {zayin}...
+01B8.0 Man: You are about to escape with us. We have erased your hateful memories.
+01B8.1 In truth, that is why you had such trouble recalling your own name.
+01B9.0 Other man: This is bad, Mekata. I think they're on to us.
+01B9.1 Mekata: Four of them are still left... Hmm. Then at least {hero}...
+01B9.2 All right, Hanada. Start at once.
+01B9.3 Hanada: Right, I'm throwing the switch. This will teach them. Hee hee hee hee!
+01BA.0 Woman's voice: You there, young one passing by.
+01BB.0 Over here. To your right.
+01BC.0 Over here. To your left.
+01BD.0 Stand before me and lend your ear to my voice. Then the way shall open.
+01BE.0 Woman's voice: Now, come inside.
+01BF.0 Is this your first time here? Then I shall tell your fortune for free.
+01BF.1 Hm... Hmmmm. Deep in your heart, a woman's name lies sunken.
+01BF.2 Can you recall that name?
+01C0.0 You cannot? Then I shall tell you the woman's name.
+01C0.1 Her name is...
+01C0.2 {heroine}.
+01C1.0 So you have recalled it. The woman's name is {heroine}, is it not?
+01C2.0 {heroine}. See that you never, ever forget that name.
+01C3.0 Man: There was a guy looking for you. What kind of guy, you ask...
+01C4.0 Man: ...Hey, what's wrong? You should listen when people talk to you.
+01C4.1 The guy who's looking for you... He called himself {zayin}.
+01C5.0 Man: You've got an arm terminal. You won it by fighting your way through the Colosseum, right?
+01C5.1 With that you can use the Terminals. Lucky you...
+01C5.2 The Terminal? Go outside and head east. It's right there.
+01C6.0 Voice: ...If... you are receiving... this message... this is...
+01C7.0 Voice: ...{gimmel}... This is {gimmel}... I am... in Arcadia... now...
+01C8.0 Man's voice: ...Wake up!
+01C9.0 Okamoto: Hey, how long are you going to sleep? Hawk! Get up already! Move it!
+01C9.1 ...Who'd have thought you'd fight your way to the tournament final...
+01CA.0 That day, you were wandering around the streets of Valhalla...
+01CA.1 Demons attacked you, and the way you fought was something. I saw your strength at a glance.
+01CA.2 Well, that time it was me who got you out alive. You're grateful, I hope?
+01CA.3 I had you try a Virtual Battle, and right off you got a high score without a miss. What a shock.
+01CA.4 I was the one who paid for it, too. You're grateful, I hope?
+01CA.5 You remembered nothing. I named you {hero} and made you a Colosseum fighter. It was hard work.
+01CA.6 I never had any luck with my pupils. Now it has finally turned.
+01CA.7 Win and become champion, and that bastard Haneda won't look down on me again.
+01CA.8 Whoa, I've been talking too long...
+01CA.9 ...Hey, did you get all that?
+01CB.0 Then hurry up and start today's training!
+01CC.0 Okamoto: Hey, you're back. You've been spacing out a lot lately. Remembering something?
+01CC.1 Just don't do that in the Colosseum. Leave one opening and you're finished.
+01CD.0 Okamoto: Rest is an important part of training too. Take it easy and shake off that fatigue.
+01CE.0 Voice: ...Hey, {hero}, get up.
+01CF.0 Okamoto: Sleep well?
+01D0.0 Okamoto: Hurry up and get in the Virtual Trainer.
+01D1.0 Okamoto: What? You want to go out and play?
+01D2.0 ...When you hardly even train? Don't make me laugh!
+01D3.0 Okamoto: ...Well, I guess a change of air now and then won't hurt.
+01D4.0 Okamoto: Take this. Go and polish your skills a bit on the Virtual Battler in town.
+01D4.1 >Okamoto handed you 200 Macca.
+01D5.0 Okamoto: If you've got the Macca, go to the Virtual Battler.
+01D5.1 You'll get somewhat better training there than on my trainer.
+01D6.0 Okamoto: The final is tomorrow. One more win and you're champion... Get a good rest today.
+01D7.0 Okamoto: Come on, let's get to the Colosseum.
+01D7.1 You still don't know your way around here.
+01D7.2 Same as always, go north at that bastard Haneda's gym.
+01D7.3 Listen, you're strong! You're sure to win! If you stick to what I taught you, that is.
+01D8.0 Or do you want to rest some more?
+01D9.0 Then go on ahead.
+01DA.0 Haneda: Eeek! I'm so angry!
+01DB.0 Red Bear had to lose to the likes of you, and now look how low I've sunk!
+01DC.0 If you're really the Messiah, then try and save poor fallen me!
+01DD.0 All right, Hawk, are you ready...? Now, begin!
+01DE.0 Hey, good work.
+01DF.0 Okamoto: Leaving virtual space now?
+01E0.0 Okamoto: How long are you going to loaf around!? The final is close! Get on home!
+01E1.0 Okamoto: ...Well, you know, a man needs a breather...
+01E1.1 Don't overdo the fun, and give your body a good rest.
+01E2.0 Okamoto: Hey, Hawk, I was looking for you. Time for the final... You're in good shape, right?
+01E3.0 ...How about that? See that big Colosseum to the north? Today it's all there for you...
+01E4.0 Go back and head north for the Colosseum... You're nearly champion. You can remember that, right?
+01E5.0 Okamoto: Aah, damn it! Lost all my Macca at the casino. Hawk'll have to earn me some more...
+01E5.1 ...Ah! What are you doing here...
+01E5.2 No, well, you see... I wanted to buy you a better Virtual Trainer... so, the casino...
+01E6.0 Weapon shop: Welc... Oh, it's Hawk from Okamoto Gym. Sorry, but I can't sell you anything.
+01E6.1 Sorry about that...
+01E7.0 Armor shop: Oh my, I can't sell to you. Okamoto is poor and has no money. Everybody knows it.
+01E7.1 And tell him to hurry up and pay back the 1000 Macca I lent him.
+01E8.0 Junk shop: Okamoto borrows money all over, loses it at the casino and never pays it back.
+01E8.1 So nobody sells to Okamoto anymore. You live at his place, so I can't sell to you either.
+01E9.0 Haneda: Welcome to my Haneda Gym. Why, it's the one and only fighter of Okamoto's Pauper Gym.
+01E9.1 You can't get any decent training in that poor gym, can you?
+01E9.2 Well? Won't you come over to us? Fighters like you are just my type.
+01E9.3 If you say you want to use our Virtual Trainer, I just might let you.
+01E9.4 Not for free, of course. But if you want to train, tell one of my people.
+01E9.5 Not that any amount of training will make you a match for our Red Bear. Oh ho ho ho ho!
+01EA.0 Okamoto: The champ, all thanks to the champ! The gym looks grand, and I showed that queen Haneda.
+01EA.1 And I can shop in town again. Keep on winning and earning for me.
+01EA.2 If you keep winning, Madam will call, and we'll be invited to her mansion... Heh heh heh... Madam...
+01EA.3 H-Hawk, what are you staring at? Hey, you could become a Center citizen, you know.
+01EA.4 ...Hm? Looks like you've got a visitor.
+01EB.0 Woman: Is the new champion, {hero}, here? ...That must be you.
+01EB.1 I'm {heroine}. I've come from the Center.
+01EB.2 Okamoto: And what does a girl from the Center want here?
+01EB.3 {heroine}: I've come to ask the new champion a favor.
+01EB.4 I want you to help me find someone.
+01EB.5 Half a year ago, there was an explosion at the Center.
+01EB.6 In the chaos, a little boy went missing.
+01EB.7 It seems two scientists, Mekata and Hanada, caused it. Both of them vanished at the time.
+01EB.8 I went looking for the boy right away, but there was no trace of him at all.
+01EB.9 But I did learn where one of the two, Hanada, is hiding. In Madam's mansion, here in Valhalla.
+01EB.10 They say the champion gets invited to Madam's mansion.
+01EB.11 So take me with you. I have no other way to get in. Please, take me along!
+01EC.0 R-really? Thank you, champion!
+01EC.1 Okamoto: Hey, hey, the champion's a busy man. Oh well, can't be helped.
+01ED.0 You're the only one I can turn to! Please!
+01EE.0 Okamoto: The woman's begging you. Do as she asks.
+01EF.0 {heroine}: Thank you! Thank you!
+01F0.0 >{heroine} joined you.
+01F1.0 Okamoto: Looks like another visitor.
+01F2.0 Man: You must be {hero}, the new champion. I come on behalf of Madam.
+01F2.1 Madam would very much like to meet you. Please come to her mansion.
+01F2.2 This is from Madam. It is your {item}.
+01F2.3 You may bring only one companion, I regret to say. We await you in northeast Valhalla.
+01F3.0 >You got {item}.
+01F4.0 Okamoto: What's this about? Only two can go to Madam's mansion?
+01F4.1 Well, a promise is a promise. Go on, get going, the two of you.
+01F5.0 Okamoto: The gym's gotten big, and we're done with being poor. I couldn't ask for more.
+01F5.1 But listen, {hero}. Even as champion, don't you lose your hungry spirit.
+01F5.2 You should at least pay for your own Virtual Battles.
+01F6.0 Okamoto: Valhalla used to be an area where no demons showed up...
+01F7.0 Okamoto: Hawk... no, it's {hero}, right? So you were from the Center all along?
+01F8.0 Okamoto: H-Hawk! ...No, I mean {hero}! I hear you're going to fight again!?
+01F8.1 Why, all of a sudden... If you'd just said a word to me...
+01F9.0 Okamoto: Hawk... no, {hero} is the Messiah now, huh...
+01F9.1 You've become someone way out of my reach...
+01FA.0 Warrior: I hear you're pretty strong.
+01FB.0 Warrior: So you're the champion... I want to know why you're so strong.
+01FC.0 Warrior: The former champion is now the Messiah... So if you are strong, you can be the Messiah...?
+01FD.0 Warrior: You can't beat Red Bear.
+01FE.0 Warrior: Ah, champion! I came to this gym because I look up to you.
+01FF.0 Warrior: I get to train in the gym Messiah {hero} belonged to. I'm so happy.
+0200.0 Warrior: ...I'll lose the next one anyway... I don't want to die...
+0201.0 Warrior: Haneda Gym has turned out many champions. It's the biggest gym in Valhalla.
+0202.0 Warrior: Okamoto Gym is home to {hero}, the new champion. It's the popular gym now...
+0202.1 Y-you're the new champion!
+0203.0 Warrior: Okamoto Gym was home to {hero}, who became the Messiah. It's a famous gym...
+0203.1 Y-you're the Messiah!
+0204.0 Colosseum man: Hey, Okamoto. So you've brought your fighter {hero}.
+0204.1 Try not to get beaten too easily. The crowd gets mad and starts a riot.
+0205.0 The final is a dungeon match.
+0205.1 You each go in by your own entrance, pass through the dungeon and head for the ring in the middle.
+0205.2 There are some items lying in the dungeon.
+0205.3 Find them and you'll have the edge, but we've let demons loose in there, so watch out.
+0205.4 When both fighters have stepped into the ring, the real fight begins.
+0205.5 Of course, the first to bring down the other wins.
+0205.6 Got the rules?
+0206.0 Then go on up, {hero}.
+0207.0 Okamoto: Now that we're here, I've nothing more to say! Trust in your own strength!
+0207.1 You're strong! You're going to win! Make sure you come back!
+0207.2 Now, get going!
+0208.0 Colosseum man: Hey, champion. That was a good fight the other day. Do your best next time too.
+0208.1 Did Okamoto pay you? The purse was 1000000 Macca. What? You didn't get your share?
+0208.2 ...That old man. It's the casino again, I bet...
+0209.0 Colosseum man: Ah, Messiah! To think our champion is the savior. So the strong really are right.
+020A.0 Announcer: And now, today's main event! The tournament final!
+020A.1 The fighters vying for the title of champion are...
+020A.2 Red Bear!
+020B.0 ...and {hero}!
+020C.0 READY!
+020D.0 GO!
+020E.0 {demon}: So you're...
+020F.0 {demon}: ...Hey! Where are you looking? Listen when I'm talking!
+020F.1 It takes some nerve to ignore me. Or are you just a fool?
+020F.2 {hero}, you did well to fight your way up here.
+020F.3 I will praise you for the way you fought, and then...
+0210.0 I will mourn the way you died!
+0211.0 ...One more win... and I would be... champion... I could have gone... to the Center...
+0212.0 Announcer: We have a champion! {hero} wins!
+0213.0 The new champion is {hero}! The new champion is...
+0214.0 Guide: This is the Hall of Fame.
+0214.1 These statues honor the champions who won the tournament and earned their way into the Center.
+0215.0 >The Hero. The first champion. They say he could call up demons at will.
+0216.0 >Tears are running from the eyes of The Hero's statue...
+0217.0 >Feather Adonis. The strongest man in Colosseum history. Famed for the death match with Killer Tsune.
+0218.0 >Thomas Tank. A very tough fighter. His body was said to hold three times the normal MAG.
+0219.0 >Gou Mifune. He always won fairly and was called a true samurai. An earnest man, still much loved.
+021A.0 >King Muscle. Always proud of his beautiful body. Also known for his extraordinary luck.
+021B.0 >Akira Otomo. A small man who beat strong foe after strong foe by turning their power on them.
+021C.0 Colosseum man: So you've come, champion.
+021C.1 You're down to fight {daleth} here. You know about that, right?
+021D.0 Then I'll tell you.
+021E.0 {daleth} is a man some in Millennium have lately been calling the Messiah.
+021E.1 He says he is the true Messiah, and he wants to fight you to settle the matter.
+021E.2 You and {daleth}, both rumored to be the Messiah... For us, that's not a bad deal.
+021E.3 So we set up a special match. That's the story.
+021E.4 ...Got it?
+021F.0 Then get going. {daleth} is already waiting inside.
+0220.0 Voice: So you have come, {hero}! Anti-Messiah, who misleads the people with false salvation!
+0220.1 For the sake of the world and its people, I cannot let you live!
+0221.0 ...But if you step into the ring in that state, there's no game. Go and get yourself healed first.
+0222.0 Voice: Look! There is the fake, the false savior, the Anti-Messiah!
+0223.0 {daleth}: I'm impressed you came here and didn't run.
+0223.1 But it is God's will that a fake like you vanish here!
+0223.2 Prepare yourself, Anti-Messiah!
+0224.0 {daleth}: I am the savior! In the name of the Messiah, I will defeat you!
+0225.0 {daleth}: Now you'll see! This is the power of the true Messiah!
+0226.0 {daleth} strikes a deadly blow!
+0227.0 {daleth}: You don't go down easily!
+0228.0 But this is the end!
+0229.0 {beth}: Look out!
+022A.0 {hero}, get away!
+022B.0 Aaaaaaah!!
+022C.0 {daleth}: Y-you bastard!!
+022D.0 Using a woman as a shield! I won't forgive that!
+022E.0 {daleth}:
+022F.0 Why me...
+0230.0 I am supposed to be the savior, and I lose...
+0231.0 Why......?
+0232.0 >Finish off {daleth}?
+0233.0 {beth}:
+0234.0 Stop
+0235.0 ...
+0236.0 You mustn't kill him
+0237.0 ......
+0238.0 >Really finish off {daleth}?
+0239.0 Listen to
+023A.0 what I say, {hero}
+023B.0 ......
+023C.0 No
+023D.0 ......
+023E.0 You must not kill him
+023F.0 ......
+0240.0 You changed
+0241.0 your mind
+0242.0 ......
+0243.0 It's too late for me, so
+0244.0 I want him to live, and
+0245.0 you too
+0246.0 ......
+0247.0 My task was to help
+0248.0 you
+0249.0 ...
+024A.0 It was only a short time, but
+024B.0 b-being with you
+024C.0 I was
+024D.0 hap
+024E.0 py......
+024F.0 >{beth} has breathed her last.
+0250.0 {daleth}:
+0251.0 D-damn it! This grudge...
+0252.0 I will never
+0253.0 forg
+0254.0 et
+0255.0 it,
+0256.0 never......
+0257.0 >{daleth} ran away.
+0258.0 Center Bishop: {daleth}, who called himself the savior, has been defeated!
+0259.0 As God foretold, an Anti-Messiah came to lead people astray, and the true Messiah struck him down!
+025A.0 {hero} is the true Messiah!
+025A.1 At last God has sent us the savior!
+025B.0 Voice: Long live the savior {hero}!
+025C.0 Child: Some weird old guy told me to give you this. Here.
+025D.0 >The child handed you a note.
+025D.1 The note said:
+025E.0 I want to tell you the truth. Come behind the Gaian Temple on 1F of the slums.|Mekata
+025F.0 Gatekeeper: This is Madam's mansion. No entry without business here.
+0260.0 Gatekeeper: You have the {item}...
+0260.1 Y-you are the new champion, {hero}! Please, sir, take the elevator.
+0261.0 Gatekeeper: Ah, {hero}, sir. Please go in.
+0262.0 Go up?
+0263.0 >Go down?
+0264.0 Alfred: Welcome, new champion, sir. Madam has been waiting for you.
+0264.1 Madam, the new champion has just arrived.
+0265.0 Madam:
+0266.0 I am the one who governs Valhalla. Everyone calls me "Madam".
+0267.0 The Center has entrusted me with everything in Valhalla.
+0268.0 People flock to the Colosseum and the casino we run,
+0269.0 and give themselves up to
+026A.0 the pleasures of the moment.
+026B.0 And so Valhalla prospers in peace. People enjoy themselves, with no quarrels. Is that not good?
+026C.0 I believe that Valhalla is just as it should be now.
+026D.0 Please, look at this.
+026E.0 This is the "Center", which manages and governs Millennium.
+026E.1 The Center is scheming to tighten its control over the whole of Millennium.
+026E.2 But I intend to keep Valhalla a free area, as it has always been.
+026F.0 ...Now then, there has been
+0270.0 some trouble.
+0271.0 A scientist who worked for me has run away.
+0272.0 He means to open a gate to the demon world and summon many demons to the surface.
+0273.0 I called you to my mansion because I want you to find him and bring him back... Would you do that?
+0274.0 His name is Hanada.
+0275.0 {heroine}: Hanada!?
+0276.0 Hanada isn't
+0277.0 here!?
+0278.0 No. It seems Hanada fled to the slums. I am counting on you, {hero}.
+0279.0 Oh, yes. Let me lend you one of my pets.
+027A.0 ...{demon}, come here.
+027B.0 The {race} {demon} will lend you its strength. I am sure it will be of use.
+027B.1 {demon}, say hello to {hero}.
+027B.2 {demon}: So you're Hawk, the new champion.
+027B.3 I don't bother with low-level humans, but Madam asks it of me. I'll go with you.
+027C.0 Pleased to meet you... I guess.
+027D.0 >The {race} {demon} became your ally.
+027E.0 Then I leave it to you, {hero}.
+027F.0 ...Oh. You seem to have no room for more allies.
+0280.0 Come again, if you want a strong ally.
+0281.0 You have come again, {hero}. Then let me lend you one of my pets.
+0282.0 Alfred: Please bring Hanada back soon. Madam is waiting too.
+0283.0 Alfred: We have been expecting you, {hero}, sir. I will call Madam at once.
+0284.0 {demon}: This is goodbye, then. We didn't get Hanada back, but you were pretty strong. I like you.
+0284.1 We'll meet again someday.
+0285.0 >{demon} went away.
+0286.0 Thank you for your trouble, {hero}.
+0287.0 I did think that you would
+0288.0 bring Hanada back to me...
+0289.0 What a pity.
+028A.0 Oh, {demon} is not with you. And I went to the trouble of lending it... Well, it can't be helped.
+028B.0 By the way, you have a visitor. A messenger from the Center.
+028C.0 Man: So you are {hero}, the new champion...
+028C.1 Remember! Remember your own name!
+028C.2 Your name is...
+028D.0 Man: ...{hero}!
+028D.1 Well? Do you remember now, {hero}?
+028D.2 I am {zayin}. I have been looking for you all this time.
+028D.3 You belong to the Center, {hero}. You always have.
+028D.4 And {heroine}, you are under orders to return to the Center as well.
+028D.5 I want you both to come to the Center at once.
+028E.0 What a surprise. To think that you were a citizen of the Center...
+028F.0 Then you never had to go through
+0290.0 those dangerous fights
+0291.0 in the Colosseum.
+0292.0 You do not belong in a place like this. Now, hurry to the Center.
+0293.0 Alfred: Madam is very busy at the moment and cannot see you. My apologies.
+0294.0 Center Bishop: You have both come. Or should I say, come back? I am glad that you are safe.
+0294.1 This {item} is yours. At last I can hand it to its rightful owner.
+0294.2 >You got {item}.
+0294.3 Center Bishop: Now, {heroine}. A shining Temple Knight must not leave the Center as she likes.
+0294.4 We will hear your reasons inside. Someone, please take {heroine} away.
+0295.0 {heroine}: Thank you for all your help, {hero}.
+0295.1 It's a shame we couldn't find the boy... I hope we meet again someday.
+0296.0 Center Bishop: {hero}, I am so glad you have returned to us.
+0296.1 When you were taken from the Center, Mekata erased your memory.
+0296.2 It seems you do not even remember what it is that you must do.
+0296.3 {hero},
+0296.4 you are to become the savior.
+0296.5 You were born with the destiny of the Messiah.
+0296.6 Your wonderful power exists to save the people.
+0296.7 We built "Millennium" on this land, which was once called Tokyo.
+0296.8 To save people in a ruined world, and make real a Thousand-Year Kingdom of everlasting peace.
+0296.9 And for our Millennium to be the true Thousand-Year Kingdom, we need a Messiah to lead us.
+0296.10 Then you were born. You are the one God has sent to us as our savior.
+0296.11 And God has also sent a partner worthy of you, the Messiah.
+0296.12 {beth}, please come in.
+0297.0 {beth}: Welcome home... But you don't remember, do you? Poor {hero}...
+0297.1 From now on, though, I'll be with you.
+0297.2 If you remember a little at a time, someday you can be the old {hero} again.
+0297.3 I'll never leave you again, {hero}...
+0298.0 >{beth} joined you.
+0299.0 Center Bishop: {hero}, something terrible has happened in Holy Town Area.
+0299.1 {demon} has frozen the entire area,
+029A.0 and {demon} is spreading poison gas. Many people are dying.
+029A.1 Please save Holy Town and its people.
+029B.0 Center Bishop: Please hurry and defeat {demon}
+029C.0 and {demon}, and save the people of Holy Town.
+029C.1 The passcode is 0352.
+029D.0 Go in by the entrance west of the Center. Enter the passcode 0352 and you can get into Holy Town.
+029E.0 Center Bishop: {hero},
+029F.0 thank you for ridding Holy Town of its demons.
+029F.1 {heroine} told me how Hanada met his end.
+029F.2 It seems he had too much faith in his own abilities.
+029F.3 Now only Mekata is left. Where in the world can he be?
+029F.4 There is no telling what he will do if left alone. He is even more dangerous than Hanada.
+029F.5 Voice: Your Grace!
+02A0.0 Priest: Your Grace, something terrible has...
+02A1.0 Bishop: ...Thank you.
+02A2.0 ...{hero},
+02A2.1 there has been another terrible incident.
+02A2.2 {demon} has appeared at the excavation site under Factory Area.
+02A2.3 Perhaps because of that, the {demon2} herd raised there for food has begun to run wild.
+02A2.4 The people who work in Factory are in danger.
+02A3.0 Please defeat {demon} and {demon2}, and save the people of Factory.
+02A3.1 Go underground by the entrance south of the Center.
+02A3.2 The passcode for Factory Area is 6191.
+02A4.0 {zayin}: Hey, good work. Thank you for saving so many people.
+02A4.1 By the way, there is a place I want you to see. Go to Arcadia Area.
+02A4.2 It's an area where they are trying to make the ideal of the Thousand-Year Kingdom real.
+02A4.3 {gimmel} is there. Do you remember him? If you still can't, just go and meet him.
+02A4.4 You can reach Arcadia by the passage east of the Center. The passcode is 9103.
+02A5.0 Center Bishop: This is terrible. The demons have finally come inside the Center itself.
+02A5.1 But there is something even worse. A false Messiah has appeared.
+02A5.2 The false savior is cunningly winning hearts. Left alone, he will throw Millennium into chaos.
+02A5.3 We have reports of him from Holy Town and Valhalla, but we do not know where he is now.
+02A5.4 Who is calling himself the savior, and what for? Please find out.
+02A6.0 Center Bishop: Please do something about the false Messiah, quickly. By any means you like.
+02A7.0 Center Bishop: There have been many earthquakes lately. The cause seems to lie underground.
+02A7.1 By the way, about the missing Mekata. It seems he is hiding in the slums of Valhalla.
+02A8.0 Center Bishop: {hero}... It is no longer I who give you orders.
+02A8.1 The Council of Elders wishes to speak to you in person. Go to the 22nd floor...
+02A8.2 The passcode is 2784.
+02A9.0 {zayin}: Please, find out what happened in Holy Town, and quickly.
+02AA.0 {zayin}: That tower in Holy Town is a demon's tail. And a very big demon's, too.
+02AA.1 If it's that big, its body must be in the demon world. But how do we get to the demon world?
+02AB.0 Akira Otomo: Ha ha ha! I risked my life fighting in Valhalla, so now I can take it easy.
+02AB.1 When I was a famous champion, it looked flashy, but it was hard going.
+02AB.2 Lose and you're dead. That's pretty rough.
+02AC.0 Akira Otomo: I finally got to be a Center citizen, and it's worth nothing if the Center falls.
+02AD.0 Researcher: Here we research and develop weapons for citizens to protect themselves.
+02AE.0 Shall I explain the weapons we are developing?
+02AF.0 Which one shall I explain?
+02B0.0 Researcher: All the weapons we were developing have been stolen. The Stalkers did it.
+02B1.0 The {item}? This is...
+02B2.0 Researcher: Here we do research on biotechnology.
+02B2.1 We share the items our research produces with the citizens. Is there anything you would like?
+02B3.0 I will get it ready, so please wait a moment.
+02B4.0 Researcher: A horde of demons wrecked the lab and took the items we were developing.
+02B5.0 >Center entrance
+02B6.0 >The Center entrance is sealed.
+02B7.0 >Transfer function out of order.
+02B8.0 {zayin}: Oh, {hero}! Something terrible has happened!
+02B8.1 I'm in a hurry and have no time to talk. Ask the Bishop for the details!
+02B9.0 {demon}: Heee! Hooo! Hee-ho hee-ho! Hee-hooo! Heee! Hooo! I feel just great!
+02B9.1 'Cause I get to freeze as much as I like! Hee-ho! Hee-h...?
+02B9.2 Whaaat? You came to get in my way? I'll freeze you! Heee! Hooo!
+02BA.0 Stalker: {demon} gone. Here still cold. Make it icebox.
+02BB.0 >The {race} {demon} appeared!
+02BC.0 ...{demon} ran away...
+02BD.0 {demon} breathed poison gas!
+02BE.0 {hero} and the others were poisoned!
+02BF.0 >The {race} {demon} appeared! ...It looks ready to fight.
+02C0.0 Messian Priest: Please help us rebuild the Messian Church in this place.
+02C0.1 Just a small part of the Macca you carry will do. Let us use it in the name of God.
+02C0.2 One share is 1000 Macca. We humbly ask for your donation.
+02C1.0 Thank you very much. The rebuilding of the church is one step closer.
+02C2.0 Thanks to you, the church can be rebuilt. We are grateful for your help.
+02C3.0 ...You do not seem to have much Macca.
+02C4.0 Then we hope for your help another time.
+02C5.0 Messian Priest: ...At last, the church has been rebuilt.
+02C5.1 Now God will rejoice, and many people will be saved.
+02C6.0 Messian Priest: The church will soon be rebuilt. Please wait a little longer.
+02C7.0 Messian Priest: Ah, no Macca at all is coming in to rebuild the church. God, forgive me...
+02C8.0 This is a danger area. You must not go any further.
+02C9.0 Are you going back to the Center? Please take care.
+02CA.0 Stalker: Found strange cut-off head. Creepy. Not sell.
+02CB.0 Stalker: What? You want this head? You want?
+02CC.0 You not want...
+02CD.0 20000 Macca. How about it?
+02CE.0 You buy for 20000 Macca!?
+02CF.0 ...You not enough Macca. Bring Macca, come back.
+02D0.0 Head, I give to you. Thanks.
+02D1.0 Want, not want. Make up mind.
+02D2.0 No choice. I sell for 10000 Macca.
+02D3.0 All right, all right. I give it. Put weapon away.
+02D4.0 Stalker: No tasty items lying around?
+02D5.0 >Go inside?
+02D6.0 >The door is frozen and will not open.
+02D7.0 Stalker: From here on, we looking for treasure now. You not pass yet.
+02D8.0 {daleth}: {hero}! This time I won't lose!
+02D9.0 {daleth}: Damn it! I lost again...
+02DA.0 Man: The ground east of the Great Cathedral is shaking. Something's not right.
+02DB.0 Man: My... my strength is draining away...
+02DC.0 Stalker: I heal you. HP, MP, status. Everyone together, 2000 Macca.
+02DD.0 Heal?
+02DE.0 If want healing, come again.
+02DF.0 No Macca, no healing.
+02E0.0 Man: Thanks for beating {demon}. Now I can work with all my strength again.
+02E1.0 Man: Work is what I live for. I'll dig and dig and keep on digging!
+02E1.1 Just the other day I dug up {item}. I'm going to dig up all sorts of things!
+02E2.0 Man: What was I... doing in a place like this?
+02E3.0 You can have the {item}. Looking at it makes me feel empty, digging holes and not knowing why.
+02E4.0 Woman: All of a sudden the {demon} herd started to run wild. It's dangerous. Better not go near.
+02E4.1 Eek! Here they come again!
+02E5.0 Woman: Thanks to you, the rest of the {demon} herd has calmed down. Thank you.
+02E6.0 Woman: Factory makes food for the people of Millennium too. So I have to do my best.
+02E7.0 Woman: I hate looking after these demon cows the Center made. I want to raise real cows.
+02E8.0 {zayin}: So you came, {hero}.
+02E8.1 I'm sorry, but I can't let you get her out.
+02E8.2 {heroine} was put in a cell for the crime of leaving the Center without permission.
+02E8.3 I understand what she says, but breaking the Center's law is a crime. Any law must be obeyed.
+02E8.4 Any crime must be paid for.
+02E8.5 If you mean to break the law, {hero}, I have to fight you. I don't want to defy the Center.
+02E9.0 {zayin}: ...Not bad. That's the champ of Valhalla for you... Fighting you has made up my mind.
+02E9.1 Any law must be obeyed, but a wrong law should be put right.
+02E9.2 I'm through with following the Center's ways.
+02E9.3 I've decided to do what I have to do.
+02E9.4 Go and help {heroine}. But she isn't in her right mind now. It will be hard to get her out.
+02EA.0 >{heroine} is in the cell.
+02EA.1 {heroine}: Who is it? {hero}? I have no business with you. Go home.
+02EA.2 >She will not move.
+02EB.0 {heroine}: What are you doing? Stop it! I'm staying here! Stop!
+02EC.0 {demon}: Is this girl your sweetheart?
+02ED.0 Liar!
+02EE.0 You never even held her hand or kissed her!
+02EF.0 Liar!
+02F0.0 Liar.
+02F1.0 But you really do like her, don't you? I can tell, I can tell.
+02F2.0 It looks like
+02F3.0 I can't stay in your heart.
+02F4.0 Then if I give my power to {heroine}
+02F5.0 and I'm there inside {heroine},
+02F6.0 when you think of her, you'll be thinking of me.
+02F7.0 That's it! That's it! I'll give her my power!
+02F8.0 >{demon} fused with {heroine}.
+02F8.1 All of {heroine}'s abilities went up by 1.
+02F9.0 You can hear {demon}'s voice...
+02F9.1 {demon}'s voice: ...I can... save that girl... I can save her...
+02FA.0 {heroine}: ...Oh! What have I been doing...?
+02FA.1 Ever since they brought me to Factory, I feel as if something was controlling me...
+02FA.2 You saved me, didn't you? Thank you, {hero}.
+02FA.3 How did you know where I was? ...You met Mekata!
+02FA.4 Let's go to him right away. He must know the truth, the truth I've been looking for...
+02FB.0 >Someone is inside. Help them?
+02FC.0 Man: Where do you think you're taking me?
+02FD.0 Man: H-help me! Let me out of here!
+02FE.0 Man: You saved me. When I came to, they'd thrown me in this lousy jail.
+02FF.0 Man: Oh? Where do you want me to go? My job is to work here for the people.
+0300.0 Man: You're letting me out? Please do. I want to be free, and work for people by my own will.
+0301.0 Thank you very much. I would never have left here until I died.
+0302.0 Woman: Stop! Where are you trying to take me!?
+0303.0 Woman: Help! Please! Help me! Let me out of here!
+0304.0 Ah, I'm saved... This place is awful. They make us work 26 hours a day. I nearly died of overwork.
+0305.0 Child: You're a demon, aren't you? Where are you gonna take me?
+0306.0 Child: Heeelp! Let me out of here!
+0307.0 Thanks. They made me work here for nothing for ages.
+0308.0 Gou Mifune: Hey, you! Open this door!
+0309.0 Damn it... I was champion, and they tricked me and worked me like a dog...
+030A.0 Gou Mifune: Ah, it feels good to work hard for everyone's sake.
+030B.0 Thomas Tank: I killed many in battle, though it was to live... Now I pray here for their souls.
+030C.0 Thomas Tank: I'm done for... They've sucked all the MAG out of my body.
+030C.1 I risked my life and fought to the end... and this is how they treat me...
+030D.0 Thomas Tank: ......
+030D.1 >He seems to have died.
+030E.0 >The door is sealed.
+030F.0 >Open the door and go in?
+0310.0 Man: A guy called {zayin} left a message for you. Listen well.
+0310.1 As you are now, it's no use going through the door. Raise your Wisdom... he says.
+0311.0 {zayin}: ...So the guard of the watchtower is a demon... What is the Center thinking...?
+0311.1 Be careful. He's strong. I couldn't beat him alone...
+0312.0 {demon}: Heh heh heh. You are the second to come here.
+0312.1 Just to see this tower is quite a feat. But the first one ran off with his tail between his legs.
+0313.0 Such strength... and so many demons as allies... What are you...?
+0314.0 >{demon} is already defeated.
+0315.0 >It seems to be sealed by magic.
+0316.0 {zayin}: I knew you would come, {hero}.
+0316.1 Now, let's free the people in the prison camp!
+0317.0 >{zayin} went inside.
+0318.0 >
+0319.0 Go inside?
+031A.0 {zayin}: I'll free the people at the back here.
+031A.1 {hero}, you help the others.
+031B.0 {zayin}: ...Why? Why does no one try to escape? ...I see, the tower! It's something at the top!
+031C.0 >The Raptor Fay Siren is here.
+031C.1 Siren is singing in a sorrowful voice...
+031D.0 Petersen: Siren! No more sad songs! ...I'm here!
+031E.0 Siren: Darling?
+031F.0 Is it you? I thought I would never see you again...
+031F.1 Petersen: Siren!
+031F.2 Siren: Darling!
+031F.3 Petersen: ......
+031F.4 Siren: ......
+0320.0 Petersen: ...... {hero}, thank you so much.
+0320.1 We are going back to the demon world. We will never part again... Goodbye.
+0321.0 >Siren is no longer here.
+0322.0 Citizens may not enter Factory at present. My apologies.
+0323.0 Thank you for your hard work, {hero}, sir.
+0324.0 Thank you very much. Thanks to you, Factory is safe and at peace again.
+0325.0 COMP: Enter Arcadia?
+0326.0 Entry to Arcadia is not possible.
+0327.0 Connect your arm terminal for access.
+0328.0 COMP: Leave Arcadia?
+0329.0 Please come again.
+032A.0 >There is a distortion in space.
+032A.1 Go inside?
+032B.0 >The distortion in space is gone.
+032C.0 >It no longer leads to the demon world.
+032D.0 {gimmel}: It's been a long time, {hero}. It's me, {gimmel}.
+032D.1 How do you like Arcadia Area?
+032D.2 While you were missing, I built this area up into an ideal world.
+032E.0 You know that Millennium aims to make the Thousand-Year Kingdom real, don't you?
+032E.1 Arcadia Area is a test case, to see what kind of world the Thousand-Year Kingdom will bring.
+032E.2 Here no one fights demons or other people. Everyone lives in peace.
+032E.3 Only when the whole world is like Arcadia can we say the Thousand-Year Kingdom has come.
+032E.4 If you like it here, {hero}, come any time. You're always welcome.
+032F.0 {gimmel}: Do you want to hear what I said again?
+0330.0 Then would you tell {zayin} at the Center that Arcadia is a great success?
+0331.0 All is going well in Arcadia. I hope the whole world will soon be like this.
+0332.0 {gimmel}: You saw it... You've seen the true face of this area, of my area...
+0332.1 ...As you can see, this is not a true ideal world. It's a lie called virtual reality.
+0332.2 Even if it's a lie, is it wrong to give people the peaceful world they wish for?
+0332.3 What everyone wants to believe, that is the truth.
+0332.4 You have seen a truth that must not be exposed. I can't let you live.
+0333.0 COMP: Savior {gimmel} has been deleted. Enter the name of the new savior.
+0334.0 The new savior's name is {hero}.
+0335.0 COMP: Praise the new savior, Lord {hero}.
+0336.0 Damage to main unit. Operation will immediately... stop...
+0337.0 >The computer is wrecked.
+0338.0 {gimmel}: {hero}, I heard {zayin}'s broadcast too.
+0338.1 Why does he say such things? Weren't we going to work together for the Thousand-Year Kingdom?
+0338.2 It makes me very sad.
+0339.0 I am the champion, the strongest man in Valhalla!
+0339.1 A strong and beautiful man like me is just the one to be chosen to live in Arcadia!
+0339.2 Look! Look at this beautiful body!
+033A.0 If there's no Messiah, maybe I'll be the new one. I'd be the strongest Messiah ever.
+033B.0 Long live the new Messiah! Long live Lord {hero}!
+033C.0 ......
+033D.0 {zayin}, you say! He's just a weakling who talks big. Maybe I'll go and get rid of him.
+033E.0 Oh, how wonderful is our Arcadia... This is truly the ideal world.
+033F.0 Now that the savior is gone, what am I to do?
+0340.0 Oh, savior, Lord {hero}. Thanks to you, we live in safety.
+0341.0 ...It... it hurts. What is happening? What am I to do?
+0342.0 Whatever {zayin} may say, Arcadia is the ideal world.
+0343.0 That we can live in peace is all
+0344.0 thanks to Lord {gimmel}.
+0344.1 Lord {gimmel}
+0345.0 is the true savior.
+0346.0 thanks to Lord ........................
+0346.1 Lord ........................
+0347.0 thanks to Lord {hero}.
+0347.1 Lord {hero}
+0348.0 ...Savior... help... us...
+0349.0 Lord {gimmel} is in the mansion at the back, past the trees.
+034A.0 To us, the words of Lord {gimmel} are everything.
+034A.1 What {zayin} says is surely a lie.
+034B.0 We who dwell in Arcadia can live without a care for all the woes of this world.
+034B.1 Death alone cannot be escaped. If only we found the art of immortality, we would fear nothing.
+034C.0 Without the savior, what will become of the peace of Arcadia?
+034D.0 {hero}, savior {hero}, give us immortality.
+034E.0 At last... death... comes to me...
+034F.0 {zayin} spits out wicked words. Lord {gimmel} will get rid of him.
+0350.0 Thanks to our savior, Lord {gimmel}, we live here and want for nothing.
+0350.1 And still some people want immortality too. Humans are so greedy. I'm happy enough as I am.
+0351.0 Our savior, Lord {gimmel}, is gone...
+0352.0 Long live our savior, Lord {hero}!
+0353.0 ........................
+0354.0 We believe in our savior, Lord {gimmel}, so we're all right.
+0354.1 Whatever {zayin} says, it has nothing to do with us.
+0355.0 {demon}: Hmph! I'd never be your ally! Nyah!
+0356.0 {demon}: You're a good-looking man. I like you. I'll be your ally!
+0356.1 >Make {demon} your ally?
+0357.0 {demon}: Tee-hee. You'll have me as your ally! Thanks!
+0358.0 {demon}: Oh, come on. A good-looking man shouldn't be shy!
+0359.0 >The Fairy {demon} became your ally.
+035A.0 {demon}: You want to go to the prison camp, right? I'll show you a good way in!
+035B.0 {demon}: Whaaat? There's no room for me!
+035C.0 Nadja: Oh, there he is, there he is. A stupid guard.
+035C.1 Don't bother, don't bother with him. This way, this way!
+035D.0 {demon}: You want to pass here?|{demon}: You wanna get through here?
+035E.0 I'm afraid we can't let you pass.|We ain't lettin' you pass.
+035E.1 If a dear child tries to pass,|If some punk tries to pass,
+035E.2 we were told to do as we please. Ohhh ho ho ho!|we were told to do what we want. Heee hee hee hee!
+035F.0 What, are you backing down?|What, you backin' down?
+035F.1 How boring.|What a drag.
+0360.0 >The passage beyond the iron bars seems to lead somewhere.
+0361.0 Nadja: This way goes to the prison camp in Factory. Go through?
+0362.0 >There is a passage into the prison camp. Go inside?
+0363.0 Nadja: So you're not going to the prison camp.
+0364.0 >Go beyond the iron bars?
+0365.0 {daleth}: You're here! This time I'll get in your way, {hero}!
+0365.1 I won't hurt you this time. You won't even know I did it. But it'll hit you harder than ever!
+0365.2 Now, Puck, do it!
+0366.0 Fairy Puck: All right! I'll make you feel good now.
+0366.1 There!
+0367.0 >Puck threw {item} at {hero}!
+0368.0 {heroine}: Look out!
+0369.0 >The {item} hit {heroine}!
+036A.0 Fairy Puck: Oh no, I missed!
+036B.0 Sorry, sorry... Well, goodbye.
+036C.0 >Puck ran away.
+036D.0 {daleth}: Aaargh! Puck, you missed! What a mess!
+036E.0 {heroine}: Oh... Lord {daleth}...
+036E.1 You are the one I've been looking for...
+036E.2 {daleth}: Th-this is bad... Stay back! Don't come near me!
+036F.0 >{daleth} ran away.
+036F.1 {heroine}: Where are you going!? Lord {daleth}, wait!!
+0370.0 >{heroine} went off after {daleth}!!
+0371.0 Fairy girl: U-um... the truth is...
+0371.1 The {item} that Puck threw is a magic potion. It makes you fall in love at first sight.
+0371.2 It was meant for you... I... m-my name is Annwn... You were supposed to fall in love with me.
+0371.3 The truth is, I... ...I-I'm sorry!
+0372.0 Annwn:
+0373.0 Voice:
+0374.0 Oh, I'm sorry...
+0375.0 The shop is, um... Oh, {hero}...
+0376.0 U-um, this is a shop that sells all kinds of medicine, but...
+0376.1 W-well, I've been so busy lately, and the shop is closed.
+0377.0 U-um, only Oberon, the king of the fairies, can break the spell of the {item}.
+0377.1 ...I-if you're in trouble, I could ask Lord Oberon to break the spell for you...
+0378.0 Th-then I will ask Lord Oberon.
+0379.0 Oh... I see...
+037A.0 U-um... have you met Lord Oberon yet...?
+037B.0 Annwn: I'm so happy to be living with {daleth}...
+037C.0 Oh,
+037D.0 {hero}...
+037D.1 {daleth} is going from place to place to save us fairies.
+037E.0 {daleth}: Staying here, working for the fairies...
+037E.1 I feel as if I've got back something that matters...
+037E.2 I dropped the {item} when I fought you before. It was a tool for going to the demon world.
+037E.3 I was furious about it then, but I've no use for it now.
+037E.4 ...Come to think of it, I heard they dug up a Pillar like it at the excavation site in Factory.
+037F.0 {demon}: Annwn has told me the story. That Puck is up to his tricks again...
+037F.1 He must have feared a scolding from me. He left by the first floor and fled east.
+037F.2 Human, first catch Puck and get the {item}. Is that clear?
+0380.0 {demon}: I am the king of the fairies. Why should I hear a human without a single fairy ally?
+0381.0 {demon}: So you have a fairy among your allies.
+0381.1 I might hear the wish of a fairy, but that one does not seem to have any wish.
+0382.0 {demon}: Go and fetch the {item} at once.
+0383.0 {demon}: Have you brought the {item}? Well done.
+0383.1 Then I shall break the spell on {heroine}.
+0383.2 ...Now, go to {heroine}.
+0384.0 Puck: Aww, you found me... You want the {item}, right? It's yours for 10000 Macca.
+0384.1 >Give Puck 10000 Macca?
+0385.0 Puck: Heh heh heh, that's the way! Here's the {item}. It's all yours.
+0386.0 >{hero} got {item}.
+0387.0 Puck:
+0388.0 You don't have 10000 Macca? Then bring it, and I'll hand it over.
+0389.0 Puck: Did you bring the 10000 Macca?
+038A.0 Puck: ...Sorry, just joking, just joking. I'll give you the {item}.
+038A.1 >Puck is holding out the {item}.
+038A.2 Take it?
+038B.0 Puck: ...Uh, are you still angry? I'll give you 10000 Macca, so forgive me.
+038C.0 Puck: I'll give you 10000 Macca right now, so please let me off.
+038C.1 >{hero} got 10000 Macca.
+038D.0 Puck: I-I was wrong! Forgive me!
+038E.0 >Puck ran off...
+038E.1 Puck's voice: ...If you want the {item}, just take it...
+038F.0 Puck: There's no more {item}. It's hard to come by.
+0390.0 {heroine}: Oh... {daleth}...
+0391.0 Just thinking of you
+0392.0 makes my heart feel
+0393.0 as if it will burst...
+0394.0 {daleth}: Hey! Come on!
+0395.0 Don't cling to me.
+0396.0 Aaah! Don't come near me!
+0397.0 ...Hm? {hero}? This woman...
+0398.0 She's crazy about me... You'd better give up on her.
+0399.0 {heroine}: What are you doing!?
+039A.0 Dragging me to a place like this! Lecher! Molester! Pervert!
+039A.1 {daleth}: What!? You're the one who followed me here! Damn it! I haven't done a thing!
+039A.2 ...What's going on? This woman suddenly changed...
+039A.3 {heroine}: Oh! {hero}! You came to save me!
+039B.0 >{heroine} returned to {hero}'s side.
+039C.0 >Annwn threw {item} at {daleth}.
+039D.0 {daleth}: ...Oh, what a beautiful fairy you are. I'll give up everything for your beauty.
+039D.1 Annwn: U-um... I'm s-so happy to hear you say that...
+039E.0 ...{hero}, thank you so much. Take good care of {heroine}, won't you?
+039F.0 Annwn: U-um, {heroine} and... well, {daleth} are in here.
+039F.1 L-Lord Oberon told me to come here, but...
+039F.2 Please, {hero}, come in with me.
+03A0.0 Puck: Oh! You're {hero}! This is bad.
+03A1.0 Puck ran off...
+03A2.0 Sorry for throwing {item} on your friend.
+03A2.1 But {daleth} threatened me. I had no choice. Please let me off.
+03A2.2 >Stop chasing Puck?
+03A3.0 Puck: Heh heh, thanks!
+03A4.0 Puck: Pleeease! Forgive me!
+03A5.0 >Puck
+03A6.0 threw a bomb!
+03A7.0 spread sleeping gas!
+03A8.0 used a magic-sealing orb!
+03A9.0 threw a bottle of poison!
+03AA.0 Man: I hear a scientist who worked for Madam has done something bad.
+03AB.0 Man: They say demons are all over Valhalla because of the scientist who ran away from Madam.
+03AC.0 Man: I'd like to meet Madam once. If the ruler is beautiful, it's bliss to be ruled.
+03AC.1 I went to her mansion in the northeast of Valhalla, but they sent me away.
+03AD.0 Man: Congratulations! Now that you're champion, you'll be invited to Madam's mansion, right?
+03AE.0 Man: Even if demons appear in Valhalla, I'm sure Madam will do something about it.
+03AE.1 As long as we have Madam, we don't need any Messiah.
+03AF.0 Woman: Hawk! The final at last! Win and you'll be a Center citizen, so do your best.
+03B0.0 Woman: Hawk! You did it! I always thought there was something special about you.
+03B1.0 Woman: Hawk! Is it true you're going to fight again!?
+03B2.0 Woman: So you were the Messiah. I do have an eye for people.
+03B3.0 Old man: It seems to me there are fewer tournaments these days.
+03B4.0 You may turn out to be the last champion.
+03B5.0 Old man: You, the Messiah? That's just what the Center says.
+03B6.0 Soon God will send us the Messiah. All who believe in God will be saved.
+03B7.0 Even if demons appear, there is nothing to fear.
+03B7.1 Demons cannot touch those who believe in God.
+03B8.0 Gaian: Ever since Millennium was built, our Gaian faith has only declined.
+03B9.0 Gaian: The Center has abandoned Valhalla.
+03B9.1 Those who danced to the Messian Church's tune will wake up now... But it is too late...
+03BA.0 Woman: At a SHOP, up and down choose what to buy, and left and right change how many.
+03BA.1 That makes it easy to buy in bulk. Everyone knows that.
+03BB.0 Man: The money used in Millennium is Macca. There is no other money around.
+03BC.0 Woman: They say Lucifuge, who serves Lucifer, is making Macca in the demon world.
+03BD.0 Man: There used to be demons all over town, but now there are only a few.
+03BE.0 The demons in the Colosseum? They say Madam has her scientists summon them.
+03BF.0 Man: So now demons roam the streets of Valhalla too...
+03C0.0 Man: There are several areas in TOKYO Millennium.
+03C0.1 The one that rules all the areas is the "Center".
+03C1.0 Man: Valhalla is a free area. Even the Center can't touch us.
+03C2.0 Man: Damn the Center! Having the Tyrant Abaddon swallow all of Valhalla... They got us!
+03C3.0 Man: I won! I won! I made a fortune at the casino! Wahahahaha!
+03C4.0 Man: Damn it! Again,
+03C5.0 and again,
+03C6.0 I've lost every bit of my money!
+03C7.0 Man: All sorts of people come to a BAR. If you want information, a BAR is the place.
+03C8.0 This game is fiction. Its characters and groups have no relation to real persons or organizations.
+03C9.0 has them summon them, they say.
+03CB.0 one that rules the areas is the "Center".
+03CC.0 can't touch us.
+03CD.0 swallow it... They got us!
+03CE.0 Ah!
+03CF.0 Man: All sorts of people come to a BAR. If you want information, a BAR is the place.
+03D0.0 sorts of people come. If you want information, a BAR is the place.
+03D1.0 people come. If you want information, a BAR is the place.
+03D2.0 a BAR is the place.
+03D3.0 have no relation to real persons or organizations.
