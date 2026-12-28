@@ -27,8 +27,9 @@ For implementation details, see the [technical notes](TECHNICAL.md).
   AI and has not been proofread by a bilingual editor yet.
 - **Screen-reader speech.** Speech output has been verified from its generated text
   rather than listened to end to end.
-- **Platform testing.** Linux and Android (Galaxy Tab A9+) have been tested on real
-  hardware. Windows (tested in Wine), macOS and dual-screen Android handhelds still need
+- **Platform testing.** Linux and Android (Galaxy Tab A9+) have been playtested on real
+  hardware. Windows had its setup and a short session on one Windows 10 computer, besides
+  the automated checks in Wine. macOS and dual-screen Android handhelds still need
   real-hardware testing.
 - **Challenge balance.** Hard, Merciless and the level cap were tuned using simulated
   battles and may still need tweaks from full playthroughs.

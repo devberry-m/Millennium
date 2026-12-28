@@ -70,9 +70,11 @@ checks below:
 - **Speech.** Verified across nine screen types by inspecting the generated speech output.
 
 Still needing direct testing: a complete start-to-finish playthrough, screen-reader speech
-by ear, Windows on real hardware (tested in Wine so far), macOS and dual-screen Android
-handhelds. On real hardware, the Android app has been playtested on a Galaxy Tab A9+
-(Android 16): touch controls, menus, saving, a fight with seven enemies and steady 60 fps.
+by ear, more than a short session on Windows, macOS and dual-screen Android handhelds. On
+real hardware, the Android app has been playtested on a Galaxy Tab A9+ (Android 16): touch
+controls, menus, saving, a fight with seven enemies and steady 60 fps. On Windows 10 with a
+Core i5-6600K, the setup package built the game, and one frame took about 10 ms of
+processor time.
 
 About half of the instructions that do real work run as compiled C. The framework's
 interpreter runs the rest: hardware access, interrupts, task switches, the small

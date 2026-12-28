@@ -5,7 +5,7 @@
 > *"There is no longer any way to stop demons from coming into this world. Unless humans learn to use the power of demons, they won't survive.*
 > *...I give you this program only because you seem to be one with power."*
 
-**Millennium** turns the 1994 Super Famicom release of ***Shin Megami Tensei II*** into a native app for **Windows, Linux, macOS and Android**. It compiles the cartridge's machine code into C on your own computer with [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp) and adds modern features: **English text, a widescreen Modern UI, automapping, a Demonic Compendium, enemy weakness info, fusion previews, a quest log, difficulty modes, Nuzlocke runs, a randomizer, bug fixes and screen-reader speech**.
+**Millennium** turns the 1994 Super Famicom release of ***Shin Megami Tensei II*** into a native app for **Windows, Linux and Android**. It compiles the cartridge's machine code into C on your own computer with [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp) and adds modern features: **English text, a widescreen Modern UI, automapping, a Demonic Compendium, enemy weakness info, fusion previews, a quest log, difficulty modes, Nuzlocke runs, a randomizer, bug fixes and screen-reader speech**.
 
 It is the sequel to **[Pascal](https://github.com/devberry-m/pascal)**, which does the same for the first game.
 
@@ -50,12 +50,10 @@ Code generated from the ROM is never distributed, so Millennium ships as a **set
    |---|---|---|
    | **Windows** (64-bit) | `millennium-<version>-windows-x64.zip` | Nothing else |
    | **Linux** (x86_64) | `millennium-<version>-linux-x64.zip` | glibc 2.35 or later (Ubuntu 22.04, SteamOS 3), X11 or Wayland, OpenGL, ALSA or PulseAudio |
-   | **macOS** (Apple silicon) | `millennium-<version>-macos-arm64.zip` | Xcode Command Line Tools (`xcode-select --install`) |
-   | **macOS** (Intel) | `millennium-<version>-macos-x64.zip` | Xcode Command Line Tools (`xcode-select --install`) |
    | **Android** 9 or later (arm64) | `millennium-<version>-android.apk` | Nothing to generate: [install it, choose your ROM and play](docs/GETTING-STARTED.md#on-android) |
 
 2. **Launch `millennium`** and select your ROM: the [Japanese original](#supported-rom), unpatched and headerless, as `.sfc` or `.smc`.
-3. **Click `Generate & rebuild…`.** This takes a few minutes and only runs once. The folder then takes about 2 GB, with the build tools and the finished game. The launcher comes back when it is done.
+3. **Click `Generate & rebuild…`.** This only runs once and takes about 4 minutes on a fast computer, 10 to 15 on an older one. The folder then takes about 2 GB, with the build tools and the finished game. The launcher comes back when it is done.
 4. **Click `PLAY`** and pick a preset. Next time, launch `build/millennium` (`build\millennium.exe` on Windows), or run the top-level `millennium` launcher again.
 
 > [!TIP]
@@ -239,12 +237,13 @@ It leaves your file alone and puts a clean copy at `~/.cache/millennium/stock-j1
 
 ## Project status
 
-Millennium is playable on Linux and Android, backed by an automated test suite that checks it against the stock Japanese ROM.
+Millennium is playable on Linux, Windows and Android, backed by an automated test suite that checks it against the stock Japanese ROM.
 
 - **Verified against the stock game:** 192 randomized sessions across 30 locations plus seven fixed routes covering walking, combat, negotiation, shops and fusion. With display-only features enabled, the game's memory matches the stock ROM step for step.
 - **Broad coverage:** every event script, every enemy and all three endings have been exercised, and Hard and Merciless were tuned with simulated battles.
 - **Full playthroughs still in progress:** while Linux and Android (Galaxy Tab A9+) have been playtested directly, nobody has finished a complete start-to-finish run yet. Save often and keep more than one save.
-- **Platforms still needing hardware tests:** Windows builds have only been run in Wine so far, and macOS builds have not been tested on a Mac yet.
+- **Platforms still needing more tests:** on Windows, the setup and a short session have been tried on one Windows 10 computer, and the automated checks run in Wine.
+- **No Mac package yet.** The code is meant to run on macOS too, but it has not been tested on a Mac. You can try to [build it from source](#build-from-source).
 - **Built-in English script:** translated from the Japanese ROM by an AI and not yet proofread by a bilingual editor. Screen-reader speech has been verified from its output text rather than listened to end to end.
 
 [What has been checked](docs/TECHNICAL.md#what-has-been-checked) · [Known faults and gaps](docs/FEATURES.md#known-faults-and-gaps)
