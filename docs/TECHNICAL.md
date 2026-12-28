@@ -194,7 +194,8 @@ brings along the demons that the game itself has counted.
   back. Only automatic resume and a launcher restart can continue an active run from a state.
 - `src/game_rtl.c` keeps the Terminal's partial write private between frames until the
   last-file markers are complete. A rollback includes the partial bytes so run-ahead
-  can replay those frames. Ordinary snapshots skip them.
+  can replay those frames. Ordinary snapshots skip them. When the program closes after
+  "Yes", the game runs on until the file is complete.
 - The records in a save file are read while the file screen is still up, some frames before
   the game goes on. `MilGameState_IsNone` tells that moment from the title, where they are
   cleared.

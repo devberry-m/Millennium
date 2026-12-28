@@ -69,6 +69,14 @@ static bool SnapshotAllowed(void)
     return RtlIsRollbackSave() || RtlIsRollbackLoad() || (!InTerminalWrite() && !SaveConfirmed(g_ram));
 }
 
+/* Before the program ends: a save that the player has just confirmed would be missing from the file otherwise, and
+ * Autosave could not keep a state either. */
+void GameFinishSaving(void)
+{
+    enum { kMost = 120 };
+    for (int i = 0; i < kMost && !SnapshotAllowed(); i++) RtlRunFrame(0);
+}
+
 /* Each rollback point needs its own copy of the interrupted write. A zero length would
  * signal failure to the host, so ordinary frames carry one empty byte. */
 static size_t PartialBound(void) { return sizeof(s_partial); }

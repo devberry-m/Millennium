@@ -8,7 +8,9 @@ Millennium does not include any game files. The download is a setup pack that bu
 game on your computer from your own ROM.
 
 1. Unpack the zip into a writable folder. The [readme](../README.md#quick-start) lists the
-   available packages and requirements.
+   available packages and requirements. On Windows, choose a path with only plain English
+   letters, such as `C:\Millennium`, because the build tools cannot read others. Your ROM
+   can be in any folder.
 2. Launch `millennium`. It asks for your ROM: the unpatched Japanese original
    of *Shin Megami Tensei II* (`.sfc` or `.smc`). The first release, Rev 1 and Rev 2 all
    [work](../README.md#supported-rom). If yours is zipped, unpack it first.
@@ -18,9 +20,10 @@ game on your computer from your own ROM.
 4. The launcher comes back when it is done. Click **PLAY** and pick a preset.
 5. Next time, start `build/millennium` (`build\millennium.exe` on Windows), or run the
    top-level `millennium` launcher again.
-6. To update, unpack the newer version over the folder and start the top-level `millennium`,
-   not the one in `build/`. It asks you to generate and rebuild once more. Your saves and
-   settings in `build/` stay.
+6. To update, close Millennium and unpack the new zip. Copy everything inside its folder
+   into your old Millennium folder and replace the files there. Then start the top-level
+   `millennium`, not the one in `build/`, and click `Generate & rebuild…` once more. Your
+   saves and settings in `build/` stay.
 
 ## On Android
 
@@ -142,7 +145,6 @@ From the framework:
 | Window size | `Ctrl+Up`, `Ctrl+Down` | |
 | Pause, frames per second, reset | `P`, `F`, `Ctrl+R` | |
 
-Wait for a Terminal save to finish before using a save state or closing the game.
-If you quit during the write, the previous complete Terminal save stays in place.
-Millennium skips state capture during those few frames and refuses older states
+If you close the game right after confirming a save at a Terminal, Millennium finishes
+that save first. It makes no save state during those few frames and refuses older states
 captured partway through a Terminal write.
