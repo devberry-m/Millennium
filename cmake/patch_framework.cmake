@@ -212,10 +212,21 @@ function(mil_correct_host target)
     const bool pause_audio = (g_paused && !MilMusic_Plays()) || lua_bridge_paused();"
 "  if (g_config.autosave && !g_netplay_session)
     HandleCommand(kKeys_Load + 0, true);"
-"  if (g_config.autosave && !g_netplay_session) {
+"  extern void MilRun_Resuming(bool on);
+  if (g_config.autosave && !g_netplay_session) {
+    MilRun_Resuming(true);
     HandleCommand(kKeys_Load + 0, true);
+    MilRun_Resuming(false);
     if (!game->sram_read_allowed || game->sram_read_allowed()) RtlReadSram();
   }"
+"    bool resumed = RtlLoadSnapshot(args.resume_state);"
+"    MilRun_Resuming(true);
+    bool resumed = RtlLoadSnapshot(args.resume_state);
+    MilRun_Resuming(false);"
+"static int HostRomRevisionSupported(const SnesRomRevision *r) {"
+"static int HostRomRevisionSupported(const SnesRomRevision *r) {
+  extern bool MilAccept_Digest(const char *sha256);
+  if (MilAccept_Digest(r->sha256_hex)) return 1;"
 "static bool KeyIsPadControl(int key) {"
 "static bool KeyboardPlaysFirst(void) {
   if (g_config.player_src[0] != 2) return g_config.player_src[0] == 1;
@@ -253,6 +264,20 @@ static bool KeyIsPadControl(int key) {"
     extern bool MilRun_MayGoBack(void);
     if (!MilRun_MayGoBack()) return 0;
 ")
+    # The framework knows one ROM for a game. This one was released three times, and a build without compiled code runs them
+    # all. src/rom/accept.c says which are right.
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/rom_identity.c
+"  if (!required_sha256_hex || !required_sha256_hex[0] ||
+      hex_equal(f->sha256_hex, required_sha256_hex)) {"
+"  extern _Bool MilAccept_Digest(const char *sha256);
+  if (!required_sha256_hex || !required_sha256_hex[0] || MilAccept_Digest(f->sha256_hex) ||
+      hex_equal(f->sha256_hex, required_sha256_hex)) {")
+    mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/mod_runtime.cpp
+"bool mod_runtime_commit(const fs::path& rom_path, std::string* error) {"
+"extern \"C\" bool MilAccept_Digest(const char *sha256);
+bool mod_runtime_commit(const fs::path& rom_path, std::string* error) {"
+"        if (digest != runtime.rom_sha256) {"
+"        if (digest != runtime.rom_sha256 && !MilAccept_Digest(digest.c_str())) {")
     # A second window made the first one as small as itself, and once the player
     # had closed it, it never came back.
     mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/desktop/secondary_views.c

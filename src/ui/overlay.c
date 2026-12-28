@@ -288,7 +288,7 @@ int MilOverlay_HandleEvent(const union SDL_Event *event) {
   int *setting;
   switch (SNESRECOMP_SDL_EVENT_KEY(*event)) {
     case SDLK_d: return !MilMenu_IsOpen() && MilRemaster_Heal();
-    case SDLK_g: return !MilMenu_IsOpen() && MilRemaster_FillsWindow() && g_mil_config.auto_walk && MilWalk_Resume();
+    case SDLK_g: return !MilMenu_IsOpen() && MilRemaster_FillsWindow() && MilWalk_Resume();
     case SDLK_m:
       if (!g_mil_config.area_map) return 0;
       g_mil_config.area_map = g_mil_config.area_map == kMilAreaMap_Corner ? kMilAreaMap_Page : kMilAreaMap_Corner;

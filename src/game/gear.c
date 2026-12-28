@@ -2,6 +2,7 @@
 
 #include "common_rtl.h"
 #include "game/ask.h"
+#include "rom/release.h"
 
 enum {
   kRecords = 0x1000, kRecordSize = 0x60, kUsed = 0x8000, kWorn = 0x31, kNothing = 0xFF, kSlots = 7, kGun = 1, kAmmunition = 2,
@@ -51,7 +52,7 @@ MilWear MilGear_Try(int person, int item, MilGearChange *changes, int *count) {
   if (!now || slot < 0) return kMilWear_Nothing;
   if (now[kWorn + slot] == item) return kMilWear_Worn;
   const int worn = now[kWorn + slot];
-  if (worn != kNothing && (*RomPtr(0x03A5DE + 8u * (uint32_t)worn + 7u) & 0xF0)) return kMilWear_Cannot;
+  if (worn != kNothing && (*MilRom(0x03A5DE + 8u * (uint32_t)worn + 7u) & 0xF0)) return kMilWear_Cannot;
   uint8_t *then = MilAsk_Begin() + kRecords + at;
   MilAsk_SetWord(kMenuPerson, at);
   bool refused;

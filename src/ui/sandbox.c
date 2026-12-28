@@ -1,6 +1,8 @@
 #include "ui/sandbox.h"
 
+#include <errno.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "common_cpu_infra.h"
@@ -12,6 +14,9 @@
 #include "patches/game_state.h"
 #include "patches/gameplay.h"
 
+/* The main game is suspended for the whole visit. Keep its exact image even if its
+ * file becomes unreadable while the sandbox is open. */
+static uint8_t *s_main;
 static bool s_on;
 
 bool MilSandbox_Exists(void) { return true; }
@@ -60,11 +65,27 @@ static void GoOnFromFirstFile(void) {
   snesrecomp_desktop_request_clock_reset();
 }
 
-static void Load(const char *root) {
-  RtlSetSaveRoot(root);
+static bool ReadSandbox(void) {
+  char path[RTL_SAVE_PATH_MAX];
+  RtlSetSaveRoot("saves/sandbox");
   RtlEnsureSaveDir();
-  memset(g_sram, 0, (size_t)g_sram_size);
-  RtlReadSram();
+  RtlSramFilePath(path, sizeof(path));
+  if (!path[0]) return false;
+  FILE *file = fopen(path, "rb");
+  if (!file) {
+    if (errno != ENOENT) return false;
+    memset(g_sram, 0, (size_t)g_sram_size);
+    return true;
+  }
+  const size_t size = fread(g_sram, 1, (size_t)g_sram_size, file);
+  return fclose(file) == 0 && size == (size_t)g_sram_size;
+}
+
+static void RestoreMain(void) {
+  RtlSetSaveRoot("saves");
+  memcpy(g_sram, s_main, (size_t)g_sram_size);
+  free(s_main);
+  s_main = NULL;
 }
 
 static bool Fits(void) { return g_sram && g_sram_size >= kMilSandboxSaveSize; }
@@ -75,9 +96,15 @@ bool MilSandbox_Enter(void) {
     fprintf(stderr, "[millennium] the game's save could not be written, so the Demo Sandbox stays closed\n");
     return false;
   }
+  s_main = malloc((size_t)g_sram_size);
+  if (!s_main) return false;
+  memcpy(s_main, g_sram, (size_t)g_sram_size);
+  if (!ReadSandbox()) {
+    RestoreMain();
+    return false;
+  }
   s_on = true;
   MilConfig_Hold(true);
-  Load("saves/sandbox");
   if (FirstFileIsEmpty()) memcpy(g_sram, kMilSandboxSave, kMilSandboxSaveSize);
   Reset();
   GoOnFromFirstFile();
@@ -98,7 +125,7 @@ bool MilSandbox_Leave(bool anyway) {
     if (!anyway) return false;
   }
   s_on = false;
-  Load("saves");
+  RestoreMain();
   MilConfig_Hold(false);
   Reset();
   return true;

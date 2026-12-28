@@ -52,7 +52,7 @@ Code generated from the ROM is never distributed, so Millennium ships as a **set
    | **Linux** (x86_64) | `millennium-<version>-linux-x64.zip` | glibc 2.35 or later (Ubuntu 22.04, SteamOS 3), X11 or Wayland, OpenGL, ALSA or PulseAudio |
    | **Android** 9 or later (arm64) | `millennium-<version>-android.apk` | Nothing to generate: [install it, choose your ROM and play](docs/GETTING-STARTED.md#on-android) |
 
-2. **Launch `millennium`** and select your ROM: the [Japanese original](#supported-rom), unpatched and headerless, as `.sfc` or `.smc`.
+2. **Launch `millennium`** and select your ROM: the [Japanese original](#supported-rom) in any of its three versions, unpatched, as `.sfc` or `.smc`.
 3. **Click `Generate & rebuild…`.** This only runs once and takes about 4 minutes on a fast computer, 10 to 15 on an older one. The folder then takes about 2 GB, with the build tools and the finished game. The launcher comes back when it is done.
 4. **Click `PLAY`** and pick a preset. Next time, launch `build/millennium` (`build\millennium.exe` on Windows), or run the top-level `millennium` launcher again.
 
@@ -214,16 +214,19 @@ The keys for the game's own buttons can be changed in the launcher.
 
 ## Supported ROM
 
-Only the Japanese original of *Shin Megami Tensei II* works, without patches and without a copier header.
+The Japanese original of *Shin Megami Tensei II* for the Super Famicom, without patches. Copies with a copier header (`.smc`) work too. The cartridge was released three times, with small corrections by Atlus, and all three versions work:
 
-| Field | Value |
-|---|---|
-| **Title in the header** | `DIGITAL DEVIL STORY 2` |
-| **Size** | 2,097,152 bytes |
-| **CRC32** | `20d31588` |
-| **MD5** | `93ab63e78f764c5ebca21cbf706857ba` |
-| **SHA-1** | `c87207bb39edee9009a97d6cb0a8026df668d6b8` |
-| **SHA-256** | `fc874a5bc9d31669700cdd1cebe7593bff23cfb0272362265903c159f2aa61fa` |
+| Version | Cartridge | CRC32 | SHA-1 |
+|---|---|---|---|
+| **First release** | SHVC-ZE | `20d31588` | `c87207bb39edee9009a97d6cb0a8026df668d6b8` |
+| **Rev 1** | SHVC-ZE-1 | `84268a75` | `5df931d1b2fa2f4d28036c2641a043490e9a8cdf` |
+| **Rev 2** | SHVC-ZE-2 | `e38228a7` | `84bb8a37b2575762d825d820d76175071bee1ca2` |
+
+Each is 2,097,152 bytes, or 512 more with a copier header, and has `DIGITAL DEVIL STORY 2` in its header. The SHA-256 digests are in [`recomp/releases.inc`](recomp/releases.inc).
+
+- **On a computer**, a copy of Millennium is built from one version and then plays only that one. For another, unpack the download into a new folder. The Android app plays all three.
+- **Save files** from Terminals work in every version. Save states only work in the version they were made in.
+- **The fan scripts** can be used with every version, although their patches were made for the first release.
 
 To check a dump, and to unpack a zip or remove a copier header, run:
 
@@ -231,13 +234,13 @@ To check a dump, and to unpack a zip or remove a copier header, run:
 python3 tools/verify_rom.py /path/to/your-dump.sfc
 ```
 
-It leaves your file alone and puts a clean copy at `~/.cache/millennium/stock-j10.sfc`.
+It names the version, leaves your file alone and puts a clean copy into `~/.cache/millennium/`: `stock-j10.sfc`, `rev1.sfc` or `rev2.sfc`.
 
 ---
 
 ## Project status
 
-Millennium is playable on Linux, Windows and Android, backed by an automated test suite that checks it against the stock Japanese ROM.
+Millennium is playable on Linux, Windows and Android, backed by an automated test suite that checks it against the stock Japanese ROM in all three versions.
 
 - **Verified against the stock game:** 192 randomized sessions across 30 locations plus seven fixed routes covering walking, combat, negotiation, shops and fusion. With display-only features enabled, the game's memory matches the stock ROM step for step.
 - **Broad coverage:** every event script, every enemy and all three endings have been exercised, and Hard and Merciless were tuned with simulated battles.
@@ -269,7 +272,7 @@ Then:
 ```sh
 python3 tools/fetch_framework.py
 python3 tools/verify_rom.py /path/to/your-dump.sfc
-sh tools/regen.sh --rom ~/.cache/millennium/stock-j10.sfc
+sh tools/regen.sh --rom ~/.cache/millennium/stock-j10.sfc   # or rev1.sfc, rev2.sfc
 
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j4

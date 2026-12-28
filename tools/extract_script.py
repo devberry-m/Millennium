@@ -11,12 +11,13 @@ import sys
 from pathlib import Path
 
 from script_text import Script, names, pieces
+from verify_rom import cached_rom
 
 CACHE = Path.home() / ".cache" / "millennium"
 
 
 def main() -> int:
-    rom = Path(sys.argv[1]) if len(sys.argv) > 1 else CACHE / "stock-j10.sfc"
+    rom = Path(sys.argv[1]) if len(sys.argv) > 1 else cached_rom()
     folder = Path(sys.argv[2]) if len(sys.argv) > 2 else CACHE / "script"
     script = Script(rom.read_bytes())
     folder.mkdir(parents=True, exist_ok=True)

@@ -69,5 +69,7 @@ typedef struct MilHome {
 int MilDemon_Homes(int number, MilHome *out, int max);
 
 typedef struct MilMeeting { int number, chance; } MilMeeting;
-/* Who can be met on a square, the likeliest first; none where it is safe. */
-int MilDemon_MetAt(int x, int y, MilMeeting *out, int max);
+/* Includes both branches of every zone. */
+void MilDemon_MarkEncounters(bool present[kMilDemons + 1]);
+/* Seeded loot uses the encounters before any story event, regardless of when it is rolled. */
+int MilDemon_MetAtStart(int x, int y, MilMeeting *out, int max);

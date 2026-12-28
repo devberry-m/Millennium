@@ -160,6 +160,40 @@ jobs:
           echo "publish=${PUBLISH}" >>"$GITHUB_OUTPUT"
           echo "release ${TAG} from ${GITHUB_SHA::12}; publish=${PUBLISH}"
 
+      - name: Release notes
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          {
+            echo "Millennium ${TAG}: setup packs"
+            echo
+            echo "These packs do not contain the game. Each holds a setup program, the"
+            echo "recompiler and the source; on first run it takes your own copy of"
+            echo "the stock Japanese ROM (first release, Rev 1 or Rev 2), recompiles it locally, and builds"
+            echo "the playable game. No ROM data is included or downloaded."
+            echo
+            if [[ "${{ inputs.embed_toolchain }}" != "false" ]]; then
+              echo "The portable build tools (cmake-clang-v1) are embedded in every pack."
+            else
+              echo "The portable build tools (cmake-clang-v1) are downloaded on first run."
+            fi
+            echo
+            echo '### Framework revisions'
+            echo
+            echo '```'
+            bash snesrecomp/tools/ci/record_pins.sh
+            echo '```'
+          } > notes.md
+          cat notes.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: notes.md
+          if-no-files-found: error
+          retention-days: 7
+
   build:
     name: ${{ matrix.artifact }}
     needs: preflight
@@ -341,6 +375,7 @@ jobs:
       - name: Collect zips
         run: |
           set -euo pipefail
+          test -s artifacts/release-notes/notes.md
           mkdir -p dist
           find artifacts -type f -name "${ZIP_PREFIX}-*.zip" -exec cp -v {} dist/ \;
           # Four platforms in, four zips out. A release that silently carries
@@ -371,42 +406,13 @@ jobs:
             echo "tagged ${GITHUB_SHA::12} as ${TAG}"
           fi
 
-      - name: Release notes
-        env:
-          TAG: ${{ needs.preflight.outputs.tag }}
-        run: |
-          set -euo pipefail
-          # From rom_identity.txt, not a copy baked into this workflow.
-          ROM_SHA256="$(python3 snesrecomp/tools/rom_identity.py rom_identity.txt --get expected_sha256)"
-          {
-            echo "Millennium ${TAG}: setup packs"
-            echo
-            echo "These packs do not contain the game. Each holds a setup program, the"
-            echo "recompiler and the source; on first run it takes your own copy of"
-            echo "the stock Japanese 1.0 ROM (SHA-256 ${ROM_SHA256}), recompiles it locally, and builds"
-            echo "the playable game. No ROM data is included or downloaded."
-            echo
-            if [[ "${{ inputs.embed_toolchain }}" != "false" ]]; then
-              echo "The portable build tools (cmake-clang-v1) are embedded in every pack."
-            else
-              echo "The portable build tools (cmake-clang-v1) are downloaded on first run."
-            fi
-            echo
-            echo '### Framework revisions'
-            echo
-            echo '```'
-            bash snesrecomp/tools/ci/record_pins.sh
-            echo '```'
-          } > notes.md
-          cat notes.md
-
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.preflight.outputs.tag }}
           target_commitish: ${{ github.sha }}
           name: "Millennium ${{ needs.preflight.outputs.tag }}"
-          body_path: notes.md
+          body_path: artifacts/release-notes/notes.md
           files: |
             dist/${{ env.ZIP_PREFIX }}-*.zip
             dist/SHA256SUMS

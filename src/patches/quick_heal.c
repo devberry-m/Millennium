@@ -11,7 +11,7 @@ enum {
   kUsed = 0x8000, kConditions = 2, kDead = 0x8000, kHp = 0x10, kMaxHp = 0x12, kMp = 0x14,
   kCounts = 0x0460, kItems = 0x0440, kSlots = 32,
   kRandom = 0x03F7, kRandomSize = 5,
-  kAutoRecover = 0x2997C4, /* everything, but it looks for conditions that nothing cures, and so never cures any */
+  kAutoRecover = 0x2997C4, /* everything, but in the first release it never cures any condition */
   kCure = 0x2998FF,        /* the first spell that helps the one in X; carry set if there is none */
   kCurable = 0x307E,
 };
@@ -43,7 +43,15 @@ bool MilQuickHeal(MilHealing *out) {
       if (!done || none) break;
     }
   }
+  /* The later releases go on to the dead, and one of the spells for them may lose a demon for good: they are out of
+   * sight until it is over. */
+  bool hidden[kRecordCount] = {false};
+  for (int i = 0; i < kRecordCount; i++) {
+    uint8_t *r = &then[kRecords + i * kRecordSize];
+    if ((hidden[i] = Word(r) & kUsed && Word(r + kConditions) & kDead)) r[1] &= (uint8_t)~(kUsed >> 8);
+  }
   done = done && MilAsk_Call(kAutoRecover, 0, 0, NULL);
+  for (int i = 0; i < kRecordCount; i++) if (hidden[i]) then[kRecords + i * kRecordSize + 1] |= kUsed >> 8;
   MilAsk_Silence(NULL, 0);
   bool changed = false;
   for (int i = 0; i < kRecordCount; i++) {

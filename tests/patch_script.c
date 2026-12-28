@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include "common_rtl.h"
+#include "rom/release.h"
 #include "script/file.h"
 #include "script/message.h"
 #include "script/pages.h"
@@ -58,7 +59,7 @@ static int CountMessages(const uint8_t *image) {
   for (int table = 0; table < kTables; table++) {
     int messages = 0, found = 0, pieces = 0, missing = 0, silent = 0, paged = 0, too_long = 0;
     const MilMessage *m;
-    for (int i = 0; (m = MilMessage_Get(table << 12 | i)) != NULL; i++) {
+    for (int i = 0; (m = MilMessage_First(table << 12 | i)) != NULL; i++) {
       char *english[kMilMessagePieces];
       if (!m->pieces) continue; /* nothing to see */
       messages++, pieces += m->pieces;
@@ -115,7 +116,7 @@ static void CountChanges(const uint8_t *before, const uint8_t *after) {
       names += Differ(MilPatchText_Listed(before, kLists[i].list, k), MilPatchText_Listed(after, kLists[i].list, k));
   for (int number = 0; number < kTables << 12; number++) {
     char *was[kMilMessagePieces], *is[kMilMessagePieces];
-    if (!(m = MilMessage_Get(number))) {
+    if (!(m = MilMessage_First(number))) {
       number |= 0xFFF; /* the next table */
       continue;
     }
@@ -131,6 +132,7 @@ static int Count(const char *rom) {
   if (file.size != kRomSize) return fprintf(stderr, "%s: not a ROM of 2 MB\n", rom), 2;
   memcpy(s_rom, file.data, kRomSize);
   free(file.data);
+  MilRelease_Set(MilRelease_Of(s_rom, kRomSize));
   const uint8_t *image = MilPatch_Image(s_second ? kMilPatch_Irin : kMilPatch_AeonGenesis);
   if (!image) return 2; /* it has said why */
   MilPatchText_Begin(image);

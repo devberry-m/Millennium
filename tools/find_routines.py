@@ -16,7 +16,10 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verify_rom import problems  # noqa: E402
+from releases import moved, release_of  # noqa: E402
+from verify_rom import problems, strip_copier_header  # noqa: E402
+
+# Every address in this file and in recomp/ is one of the ROM's first release. Rom.at says where it is in this one.
 
 # A task gives way to the others with JSL to one of these. Control comes back to
 # the instruction after the JSL on a later frame, with the same widths.
@@ -85,8 +88,12 @@ class Insn:
 
 
 class Rom:
-    def __init__(self, data):
+    def __init__(self, data, release=0):
         self.data = data
+        self.release = release
+
+    def at(self, first):
+        return moved(first, self.release)
 
     def read(self, addr, size):
         """Little-endian value at a LoROM address, or None outside the ROM."""
@@ -123,6 +130,7 @@ class Rom:
 class Analysis:
     def __init__(self, rom, bases=frozenset(), helpers=None):
         self.rom = rom
+        self.yields = {rom.at(at) for at in YIELDS}
         self.bases = bases  # where a table must have ended
         self.helpers = helpers or {}  # jumps of shared helpers -> their targets
         self.code = {}
@@ -193,8 +201,9 @@ class Analysis:
     def listed(self, jump):
         """Targets of the jumps named at the top of this file."""
         bank, targets = jump & 0xFF0000, []
-        if jump in PAIR_LISTS:
-            base, count = PAIR_LISTS[jump]
+        lists = {self.rom.at(at): (self.rom.at(base), count) for at, (base, count) in PAIR_LISTS.items()}
+        if jump in lists:
+            base, count = lists[jump]
             for at in (bank | self.rom.read(base + 2 * i, 2) for i in range(count)):
                 while self.rom.read(at, 2) != 0xFFFF:
                     targets.append(bank | self.rom.read(at + 2, 2))
@@ -206,7 +215,7 @@ class Analysis:
         found, loops = defaultdict(set), defaultdict(set)
         for bank, tables in LOOP_TABLES.items():
             for base, count in tables:
-                loops[bank].update(bank << 16 | self.rom.read(base + 2 * i, 2) for i in range(count))
+                loops[bank].update(bank << 16 | self.rom.read(self.rom.at(base) + 2 * i, 2) for i in range(count))
         for insn in self.code.values():
             if insn.code in (STORE_DIRECT, STORE_X_DIRECT) and insn.value == LOOP:
                 load = LOAD_IMMEDIATE if insn.code == STORE_DIRECT else LOAD_X
@@ -231,7 +240,7 @@ class Analysis:
         return {jump: sorted(targets) for jump, targets in found.items()}
 
     def dispatch(self, jump):
-        if jump.addr == SCHEDULER_RESUME:
+        if jump.addr == self.rom.at(SCHEDULER_RESUME):
             return []
         if jump.addr not in self.tables:
             base = self.find_table(jump)
@@ -289,7 +298,7 @@ class Analysis:
             now = (m, x)
             if insn.op in ("JSR", "JSL"):
                 calls.add((insn.target, now))
-                results = {now} if insn.target in YIELDS else self.exits.get((insn.target, now), ())
+                results = {now} if insn.target in self.yields else self.exits.get((insn.target, now), ())
                 # Without a result yet, this is walked again once there is one.
                 resume(insn.next, results, saved)
             elif insn.op in INDIRECT:
@@ -357,18 +366,43 @@ def find_roots(rom):
     for vector in VECTORS:
         roots.append((rom.read(vector, 2), UNKNOWN))
     for task in range(TASK_COUNT):
-        flags = rom.read(TASK_FLAGS + task, 1)
-        entry = rom.read(TASK_BANK + task, 1) << 16 | rom.read(TASK_PC + 2 * task, 2)
+        flags = rom.read(rom.at(TASK_FLAGS) + task, 1)
+        entry = rom.read(rom.at(TASK_BANK) + task, 1) << 16 | rom.read(rom.at(TASK_PC) + 2 * task, 2)
         if not entry:
             continue  # started later, by another task
         roots.append((entry, (flags >> 5 & 1, flags >> 4 & 1)))
     return roots
 
 
+# Directives of the hand-written files and which of their words are addresses in the file's bank, or with the bank.
+PLACES = {"mod_hook": (1,), "mod_hook_target": (1, 2), "mod_operand": (1,), "hle_func": (1,), "func": (2,),
+          "force_lle": (1,), "exit_mx_variant": (1,)}
+OTHER_WORDS = {"bank", "tier_down_stubs", "auto_vectors"}
+
+
+def translate(body, bank, release):
+    """The text of a configuration file for this release of the ROM."""
+    lines = []
+    for line in body.splitlines():
+        code, mark, comment = line.partition("#")
+        words = code.split()
+        if words and words[0] not in PLACES and words[0] not in OTHER_WORDS:
+            raise ValueError(f"bank{bank:02x}.cfg: say in tools/find_routines.py what {words[0]} means")
+        for i in PLACES.get(words[0], ()) if words else ():
+            first = int(words[i], 16)
+            whole = len(words[i]) > 4
+            here = moved(first if whole else bank << 16 | first, release)
+            words[i] = f"{here:06x}" if whole else f"{here & 0xFFFF:04x}"
+        lines.append(" ".join(words) + (f"  #{comment}" if mark else "") if words else line)
+    return "\n".join(lines) + "\n"
+
+
 def write_config(base, folder, analysis):
     """Copy the hand-written configuration and add what was found."""
     folder.mkdir(parents=True, exist_ok=True)
     text = {int(path.stem[4:], 16): path.read_text() for path in base.glob("bank*.cfg")}
+    if analysis.rom.release:
+        text = {bank: translate(body, bank, analysis.rom.release) for bank, body in text.items()}
     boundaries, declared = set(), set()
     for bank, body in text.items():
         for words in map(str.split, body.splitlines()):
@@ -417,12 +451,13 @@ def main(argv=None):
     parser.add_argument("--cfg-dir", type=Path, required=True, help="the hand-written configuration")
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args(argv)
-    data = args.rom.read_bytes()
+    data, _ = strip_copier_header(args.rom.read_bytes())
     if problems(data):
-        parser.error(f"{args.rom} is not the supported ROM; run verify_rom.py")
-    analysis = analyse(Rom(data))
+        parser.error(f"{args.rom.name} is not an unchanged Japanese ROM of the game")
+    release = release_of(data)
+    analysis = analyse(Rom(data, release.number))
     count = write_config(args.cfg_dir, args.out_dir, analysis)
-    print(f"{len(analysis.entries)} routines, {count} entry states, {len(analysis.tables)} jump tables, "
+    print(f"{release.name}: {len(analysis.entries)} routines, {count} entry states, {len(analysis.tables)} jump tables, "
           f"{len(analysis.unresolved)} unresolved jumps: "
           + " ".join(f"{addr:06X}" for addr in sorted(analysis.unresolved)))
 

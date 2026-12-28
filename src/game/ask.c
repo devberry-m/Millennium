@@ -4,6 +4,7 @@
 
 #include "common_rtl.h"
 #include "snes/interp816.h"
+#include "rom/release.h"
 
 static const uint32_t *s_silent;
 static int s_silent_count;
@@ -14,7 +15,7 @@ static bool Meet(MilMachine *m, uint32_t at) {
   for (int i = 0; i < s_silent_count; i++)
     if (s_silent[i] == at) { /* they are all called with JSL */
       MilMachine_Return(m);
-      return Meet(m, (uint32_t)MilMachine_Cpu(m)->k << 16 | MilMachine_Cpu(m)->pc);
+      return Meet(m, MilRelease_First(MilMachine_Here(m)));
     }
   return false;
 }

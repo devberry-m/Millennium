@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "common_rtl.h"
+#include "rom/release.h"
 #include "script/pages.h"
 #include "script/patch_file.h"
 
@@ -72,7 +73,7 @@ static uint32_t AddressOf(const uint8_t *image, int number) {
 void MilPatchText_Begin(const uint8_t *image) {
   memset(s_starts, 0, sizeof(s_starts));
   for (int table = 0; table < kTables; table++)
-    for (int number = table << 12; MilMessage_Get(number); number++) {
+    for (int number = table << 12; MilMessage_First(number); number++) {
       const uint32_t at = AddressOf(image, number);
       if (IsAdded(at)) s_starts[Offset(at) / 8] |= (uint8_t)(1 << Offset(at) % 8);
     }
@@ -271,7 +272,8 @@ bool MilPatchText_Message(const uint8_t *image, const MilMessage *m, char *engli
 
 /* ---- Names ---- */
 
-/* Lists of 16-bit addresses. They were moved together with what they point to. */
+/* Lists of 16-bit addresses. They were moved together with what they point to. All of this is about the first release of
+ * the ROM, for which the translations were made. */
 static const struct List {
   uint32_t stock, moved;
   int count;
@@ -311,8 +313,8 @@ char *MilPatchText_At(const uint8_t *image, uint32_t address) {
     return MilPatchText_String(image, kPeople + (address - kPeople + kNameSize - 1) / kNameSize * kNameSize);
   for (int i = 0; i < kListCount; i++)
     for (int k = 0; k < kLists[i].count && kLists[i].stock >> 16 == address >> 16; k++) {
-      const uint8_t *at = RomPtr(kLists[i].stock + 2 * (uint32_t)k);
-      if ((at[0] | at[1] << 8) == (int)(address & 0xFFFF)) return MilPatchText_Listed(image, kLists[i].stock, k);
+      const uint8_t *at = MilRom(kLists[i].stock + 2 * (uint32_t)k);
+      if (MilRelease_First((address & 0xFF0000) | at[0] | (uint32_t)at[1] << 8) == address) return MilPatchText_Listed(image, kLists[i].stock, k);
     }
   return NULL;
 }

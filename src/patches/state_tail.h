@@ -9,3 +9,5 @@ void MilStateTail_Save(struct SaveLoadInfo *sli);
 void MilStateTail_Load(struct SaveLoadInfo *sli);
 /* How much of the end of a state is ours. */
 size_t MilStateTail_Size(const void *state, size_t size);
+/* The release of the ROM it was made with. */
+int MilStateTail_Release(const void *state, size_t size);

@@ -3,7 +3,9 @@
 #include <stdatomic.h>
 
 #include "common_cpu_infra.h"
+#include "config/runtime_config.h"
 #include "patches/arm.h"
+#include "rom/release.h"
 
 enum {
   kTargetOrMask = 0xD8, /* spells use it for whatever they need */
@@ -17,7 +19,7 @@ enum {
 
 static int Word(const CpuState *cpu, int at) { return cpu->ram[at] | cpu->ram[at + 1] << 8; }
 static void SetWord(CpuState *cpu, int at, int value) { cpu->ram[at] = (uint8_t)value, cpu->ram[at + 1] = (uint8_t)(value >> 8); }
-static uint32 To(uint32 pc24, uint32 pc16) { return (pc24 & 0xFF0000) | pc16; }
+static uint32 To(uint32 pc24, uint32 first) { return MilRelease_To(pc24, first); }
 
 /* The steps in `all` without those that are raised, or without those that are lowered. */
 static int Without(int all, bool raised) {
@@ -87,7 +89,7 @@ static uint32 Judgment(CpuState *cpu, uint32 pc24) {
 }
 
 static uint8_t s_step_factors[16];
-static bool s_step_factors_ready;
+static bool s_ready;
 
 /* Accuracy multiplied the chance to miss, so that Sukukaja made the party miss more and Sukunda the demons less. */
 static uint32 Accuracy(CpuState *cpu, uint32 pc24) {
@@ -102,8 +104,6 @@ static uint32 Flute(CpuState *cpu, uint32 pc24) {
   cpu->ram[kWards] |= kAgainstDark;
   return To(pc24, 0xDC77);
 }
-
-/* The makers mended all that follows, except for KeepGuard and SkillBlow, in the later release that is known as Rev 2. */
 
 /* What armor resists: the first piece was looked up with the upper half of another number, which leads nowhere. */
 static uint32 FirstPiece(CpuState *cpu, uint32 pc24) {
@@ -126,7 +126,8 @@ static uint32 KeepGuard(CpuState *cpu, uint32 pc24) {
 }
 
 /* The strength of a blow grows with the square of the attack. From an attack of 496 on, which raising it soon leads to,
- * it no longer fitted into the 16 bits that were kept of it, and the strongest blows did next to nothing. */
+ * it no longer fitted into the 16 bits that were kept of it, and the strongest blows did next to nothing. The later
+ * releases mend that up to an attack of 1007: from there on the factor does not fit into its 8 bits either. */
 static uint16 Most(int product) { return (uint16)(product > 0xFFFF ? 0xFFFF : product); }
 static uint32 Blow(CpuState *cpu, uint32 pc24) {
   const int attack = Word(cpu, kAttack);
@@ -159,43 +160,57 @@ static uint32 Reward(CpuState *cpu, uint32 pc24) {
 
 /* Y in a list sets a mark that cancels every menu down to the walk. In a fight nothing took it away again: the first menu
  * cancelled itself forever, and the game no longer answered. A row of buttons that opens in a fight takes it away now.
- * Rev 2 does so everywhere, and there Y no longer leads from the lists of the menu straight back to the walk. */
+ * The later releases do so everywhere, and there Y no longer leads from the lists of the menu straight back to the walk. */
 static uint32 RowOpens(CpuState *cpu, uint32 pc24) {
   (void)pc24;
   if (cpu->ram[kState] & kFighting) cpu->ram[kCancelAll] = cpu->ram[kCancelAll + 1] = 0;
   return 0;
 }
 
+enum { kRev1 = 1, kRev2 = 2 };
 static const MilFix kFixes[] = {
-  {0x3BCC45, Dekaja}, {0x3BCBD7, RikajaSide}, {0x3BCBD9, Rikaja}, {0x3BCBB9, Raise}, {0x3BCB5E, Breath}, {0x3BCB6A, Breath},
-  {0x3BCB82, Breath}, {0x3BCB8E, Breath}, {0x3BD37D, PutWall}, {0x3BB14D, MeetWall}, {0x3BD5C8, Judgment}, {0x3BB439, Accuracy},
-  {0x3BDC74, Flute}, {0x3BBE39, FirstPiece}, {0x3BBE20, KeepGuard}, {0x3BB1B8, Guard}, {0x3BAD9B, Blow}, {0x3BADFB, SkillBlow},
-  {0x3BB0BC, Chance}, {0x3BB606, Reward}, {0x00AE64, RowOpens},
+  {0x3BCC45, Dekaja, kRev2}, {0x3BCBD7, RikajaSide, kRev2}, {0x3BCBD9, Rikaja}, {0x3BCBB9, Raise},
+  {0x3BCB5E, Breath}, {0x3BCB6A, Breath}, {0x3BCB82, Breath}, {0x3BCB8E, Breath},
+  {0x3BD37D, PutWall, kRev1}, {0x3BB14D, MeetWall, kRev1}, {0x3BD5C8, Judgment}, {0x3BB439, Accuracy}, {0x3BDC74, Flute, kRev2},
+  {0x3BBE39, FirstPiece, kRev2}, {0x3BBE20, KeepGuard}, {0x3BB1B8, Guard, kRev2}, {0x3BAD9B, Blow}, {0x3BADFB, SkillBlow},
+  {0x3BB0BC, Chance, kRev2}, {0x3BB606, Reward, kRev2}, {0x00AE64, RowOpens, kRev1},
 };
 enum { kFixCount = sizeof(kFixes) / sizeof(*kFixes) };
+static MilFix s_fixes[kFixCount]; /* those that this ROM needs */
+static int s_fix_count;
 static atomic_bool s_on;
+
+static bool IsNeeded(int since) { return !since || MilRelease_Number() < since; }
 
 /* The one hook for all of them in recomp/bank3b.cfg and bank00.cfg. */
 uint32 MilHook_Bugfix(CpuState *cpu, uint32 pc24) {
+  const uint32 at = MilRelease_First(pc24 & 0x7FFFFF);
   for (int i = 0; i < kFixCount; i++)
-    if ((kFixes[i].pc & 0x7FFFFF) == (pc24 & 0x7FFFFF)) return kFixes[i].run(cpu, pc24);
+    if (kFixes[i].pc == at) return kFixes[i].run(cpu, at);
   return 0;
 }
 
 void MilBugfixes_Arm(bool on) {
   /* Auto-recover looked for conditions that nothing it has can cure, and so never cured any. The dead are left out: one
-   * of the spells for them may lose a demon for good. */
+   * of the spells for them may lose a demon for good. The later releases look for the right ones. */
   enum { kCheck = 0x299854, kCurable = 0x307E };
-  if (!s_step_factors_ready && g_snes) {
-    for (int i = 0; i < 16; i++) s_step_factors[i] = *RomPtr(kStepTable + (uint32)i);
-    s_step_factors_ready = true;
+  if (!s_ready && g_snes) {
+    for (int i = 0; i < 16; i++) s_step_factors[i] = *MilRom(kStepTable + (uint32)i);
+    for (int i = 0; i < kFixCount; i++) if (IsNeeded(kFixes[i].since)) s_fixes[s_fix_count++] = kFixes[i];
+    s_ready = true;
   }
   atomic_store_explicit(&s_on, on, memory_order_release);
-  for (int i = 0; i < kFixCount; i++) MilArm_Hooks(on, &kFixes[i].pc, 1);
-  MilArm_Operand(on, kCheck, kCurable);
+  for (int i = 0; i < s_fix_count; i++) MilArm_Hooks(on, &s_fixes[i].pc, 1);
+  if (IsNeeded(kRev1)) MilArm_Operand(on, kCheck, kCurable);
+}
+
+bool MilBugfixes_IsMended(MilFault fault) {
+  if (g_mil_config.bugfixes) return true;
+  for (int i = 0; i < kFixCount; i++) if (kFixes[i].pc == (uint32)fault) return !IsNeeded(kFixes[i].since);
+  return false;
 }
 
 const MilFix *MilBugfixes_InForce(int *count) {
-  *count = atomic_load_explicit(&s_on, memory_order_acquire) ? kFixCount : 0;
-  return kFixes;
+  *count = atomic_load_explicit(&s_on, memory_order_acquire) ? s_fix_count : 0;
+  return s_fixes;
 }

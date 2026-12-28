@@ -30,6 +30,11 @@ typedef struct MilMessage {
 
 /* NULL if there is none. Stays valid until some other messages were asked for. */
 const MilMessage *MilMessage_Get(int number);
+/* The same by its number in the first release of the ROM. The later ones have some of its messages in several parts, which
+ * are put together here. */
+const MilMessage *MilMessage_First(int number);
+/* From a message and piece of this ROM to those of the first release. */
+void MilMessage_FirstPiece(int *number, int *piece);
 MilInsert MilMessage_InsertFor(int number, int code);
 /* The message that holds this place, and how many of its codes come before it. Half bytes are counted with `odd`. */
 const MilMessage *MilMessage_Around(uint32_t address, bool odd, int *codes);

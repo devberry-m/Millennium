@@ -11,6 +11,7 @@
 #include "remaster/book.h"
 #include "remaster/lower.h"
 #include "remaster/map.h"
+#include "rom/release.h"
 #include "ui/second_window.h"
 
 void MilUi_MoonText(int phase, char *text, size_t size) {
@@ -93,7 +94,7 @@ static int Upkeep(void) {
     const int at = g_ram[kParty + 2 * i] | g_ram[kParty + 2 * i + 1] << 8;
     if (at >= 0x1000) continue;
     const int who = g_ram[kPeople + at + 4] | g_ram[kPeople + at + 5] << 8;
-    if (who < kBosses) sum += *RomPtr(kDemons + kDemonSize * (uint32_t)who + kFood);
+    if (who < kBosses) sum += *MilRom(kDemons + kDemonSize * (uint32_t)who + kFood);
   }
   return sum * g_mil_config.magnetite_use / 100;
 }

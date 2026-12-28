@@ -7,6 +7,7 @@
 #include "game/battle.h"
 #include "game/demons.h"
 #include "game/describe.h"
+#include "patches/bugfixes.h"
 #include "remaster/lower.h"
 #include "remaster/ui.h"
 #include "ui/script.h"
@@ -123,7 +124,7 @@ static float DrawForce(MilPaint *p, bool enemies, float x, float y, float w, boo
 #define ADD(...) (n += n < sizeof(text) ? (size_t)snprintf(text + n, sizeof(text) - n, __VA_ARGS__) : 0)
   for (int i = 0; i < kMilForces; i++) {
     /* Accuracy did the opposite of what it is for before it was mended. */
-    if (!side.steps[i] || (i == kMilForce_Accuracy && !g_mil_config.bugfixes)) continue;
+    if (!side.steps[i] || (i == kMilForce_Accuracy && !MilBugfixes_IsMended(kMilFault_Accuracy))) continue;
     ADD("%s%s %s%d%%", n ? ", " : "", kForces[i], side.some[i] ? side.steps[i] > 0 ? "up to " : "down to " : "", side.percent[i]);
   }
   for (size_t i = 0; i < sizeof(kWards) / sizeof(*kWards); i++)

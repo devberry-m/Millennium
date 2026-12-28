@@ -16,6 +16,8 @@ from functools import cached_property
 from pathlib import Path
 import unicodedata
 
+from releases import PARTED, moved, release_of
+
 SPACE = 0
 _ASCII_FONT = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 _FONT_CACHE = Path.home() / ".cache" / "millennium" / "font.txt"
@@ -55,8 +57,15 @@ class Message:
 
 
 class Script:
+    """The script of any release of the ROM. Messages have the numbers of the first release, and `place` takes its addresses."""
+
     def __init__(self, rom: bytes):
+        release = release_of(rom)
         self.rom = rom
+        self.release = release.number if release else 0
+
+    def place(self, first: int) -> int:
+        return moved(first, self.release)
 
     @staticmethod
     def offset(address: int) -> int:
@@ -76,12 +85,17 @@ class Script:
         """The bank comes first in these."""
         return self.byte(address) << 16 | self.word(address + 1)
 
+    @property
+    def _more(self) -> list[tuple[int, int]]:
+        """(message, how many more there are for it than in the first release)"""
+        return [(number, parts - 1) for number, parts in PARTED.items()] if self.release else []
+
     @cached_property
     def tables(self) -> list[tuple[int, int]]:
-        """(address, entries) of each message table; it ends where its first message starts."""
+        """(address, messages) of each message table; it ends where its first message starts."""
         out = []
         for i in range(TABLES):
-            top = self.long(TABLE_LIST + 3 * i)
+            top = self.long(self.place(TABLE_LIST) + 3 * i)
             count, end = 0, 0x7FFFFFFF
             while top + 3 * count < end and top + 3 * count & 0xFFFF < 0xFFFE and top + 3 * count & 0x8000:
                 to = self.pointer(top + 3 * count)
@@ -90,7 +104,7 @@ class Script:
                 if to >> 16 == top >> 16 and to > top:
                     end = min(end, to)
                 count += 1
-            out.append((top, count))
+            out.append((top, count - sum(more for number, more in self._more if number >> 12 == i)))
         return out
 
     def decode(self, address: int, talk: bool = False, limit: int = 4000) -> list[int]:
@@ -118,8 +132,12 @@ class Script:
 
     def message(self, number: int) -> Message:
         top, _ = self.tables[number >> 12]
-        address = self.pointer(top + 3 * (number & 0xFFF))
-        return Message(number, address, self.decode(address, number >> 12 in TALK))
+        here = (number & 0xFFF) + sum(more for n, more in self._more if n >> 12 == number >> 12 and n < number)
+        codes: list[int] = []
+        for part in range(1 + dict(self._more).get(number, 0)):
+            # Each part has an end of its own.
+            codes = codes[:-1] + self.decode(self.pointer(top + 3 * (here + part)), number >> 12 in TALK)
+        return Message(number, self.pointer(top + 3 * here), codes)
 
     def messages(self):
         for table, (_, count) in enumerate(self.tables):
@@ -153,9 +171,9 @@ def byte_text(script: Script, address: int, limit: int = 40) -> str:
         elif b >= 0xC3:
             if b - 0xC3 >= 10:
                 return ""
-            out += char(script.byte(_HANDAKUTEN + b - 0xC3) | 0x1000)
+            out += char(script.byte(script.place(_HANDAKUTEN) + b - 0xC3) | 0x1000)
         elif b >= 0x9B:
-            out += char(script.byte(_DAKUTEN + b - 0x9B) | 0x2000)
+            out += char(script.byte(script.place(_DAKUTEN) + b - 0x9B) | 0x2000)
         else:
             out += FONT[b] if b < len(FONT) else f"[{b:03X}]"
     return out.strip()
@@ -165,16 +183,16 @@ def names(script: Script):
     """(key, Japanese) of every name: `table.index`, or `text.address` for the others."""
     for table, (top, count) in NAME_TABLES.items():
         for i in range(count):
-            text = byte_text(script, top & 0xFF0000 | script.word(top + 2 * i))
+            text = byte_text(script, top & 0xFF0000 | script.word(script.place(top) + 2 * i))
             if text:
                 yield f"{table}.{i:02X}", text
     for first, last in STRING_RUNS:
         at = first
         while at < last:
-            text = byte_text(script, at) if at not in NO_NAMES else ""
+            text = byte_text(script, script.place(at)) if at not in NO_NAMES else ""
             if text:
                 yield f"text.{at:06X}", text
-            while script.byte(at) != 0xFF:
+            while script.byte(script.place(at)) != 0xFF:
                 at += 1
             at += 1
 

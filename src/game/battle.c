@@ -5,6 +5,7 @@
 
 #include "common_rtl.h"
 #include "patches/game_state.h"
+#include "rom/release.h"
 
 /* WRAM offsets; the fields are relative to a record. */
 enum {
@@ -31,7 +32,7 @@ int MilBattle_Commanded(void) {
   const int record = Word(kParty + place);
   if (record != Word(kAsked) || record >= kFirstEnemy) return -1;
   bool asks = Asks(MilGameState_WaitsAt());
-  for (int s = Word(kStackAt) + 1; s < kStackEnd && !asks; s++) asks = Asks((uint32_t)(Word(s) | g_ram[s + 2] << 16));
+  for (int s = Word(kStackAt) + 1; s < kStackEnd && !asks; s++) asks = Asks(MilRelease_First((uint32_t)(Word(s) | g_ram[s + 2] << 16)));
   return asks ? record : -1;
 }
 
@@ -69,7 +70,7 @@ void MilBattle_Side(bool enemies, MilBattleSide *out) {
   }
   for (int k = 0; k < kMilForces; k++) {
     const int step = out->steps[k] < kLeast ? kLeast : out->steps[k] > kMost ? kMost : out->steps[k];
-    out->percent[k] = *RomPtr(kStepTable + (uint32_t)(step - kLeast)) * 100 / kWhole;
+    out->percent[k] = *MilRom(kStepTable + (uint32_t)(step - kLeast)) * 100 / kWhole;
   }
   const int wards = Word(kWards + (enemies ? 2 : 0));
   for (size_t i = 0; i < sizeof(kNames) / sizeof(*kNames); i++) if (wards & kNames[i].mask) out->wards |= kNames[i].ward;

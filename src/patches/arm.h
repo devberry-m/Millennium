@@ -3,7 +3,8 @@
 
 #include "common_rtl.h"
 
-/* Switches hooks and operands from recomp/bank*.cfg on and off. In gameplay.c. */
+/* Switches hooks and operands from recomp/bank*.cfg on and off, by their addresses in the first release of the ROM. In
+ * gameplay.c. */
 void MilArm_Hooks(bool on, const uint32 *pcs, int count);
 void MilArm_Operand(bool on, uint32 pc, uint16 value);
 

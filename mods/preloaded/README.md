@@ -13,6 +13,6 @@ packages/<package-id>/<version>/
 ```
 
 A manifest's `[[target]]` names this title as `game_id = "millennium-jpn"` with the
-ROM's SHA-256; both are in `rom_identity.txt`. `CMakeLists.txt` declares this folder
+ROM's SHA-256, once for each version it is for; they are in `recomp/releases.inc`. `CMakeLists.txt` declares this folder
 with `snesrecomp_target_mod_catalog`, and the framework copies `packages/` beside the
 executable on every build. `snesrecomp/docs/MOD_PACKAGES.md` explains the format.

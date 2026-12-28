@@ -10,6 +10,7 @@
 #include "patches/game_state.h"
 #include "patches/run.h"
 #include "remaster/ui.h"
+#include "rom/release.h"
 #include "ui/script.h"
 
 enum { kParty = 0x0400, kPartySize = 6, kRecords = 0x1000, kRecordSize = 0x60, kDemons = 0x0C0, kDemonsEnd = 0x540 };
@@ -19,7 +20,6 @@ enum { kPresent = 0x8000, kWithParty = 0x4000, kDead = 0x8000 };
 static int Word(int at) { return g_ram[at] | g_ram[at + 1] << 8; }
 static void SetWord(int at, int value) { g_ram[at] = (uint8_t)value, g_ram[at + 1] = (uint8_t)(value >> 8); }
 static int Field(int record, int field) { return Word(kRecords + record + field); }
-static uint32 To(uint32 pc24, uint32 pc16) { return (pc24 & 0xFF0000) | pc16; }
 
 /* ---- One demon for each area ---- */
 
@@ -35,9 +35,9 @@ static bool AreaIsUsed(void) {
 }
 
 uint32 MilHook_Nuzlocke(CpuState *cpu, uint32 pc24) {
-  switch (pc24 & 0x7FFFFF) {
+  switch (MilRelease_First(pc24 & 0x7FFFFF)) {
     case 0x03CB4D: /* a script gives a demon: goes on as if the player had no room and wanted none */
-      return AreaIsUsed() ? To(pc24, 0xCB5B) : 0;
+      return AreaIsUsed() ? MilRelease_To(pc24, 0xCB5B) : 0;
     case 0x3B8DF2: /* what came of a talk is in A */
       if ((cpu->A == kMilTalk_Joins || cpu->A == kMilTalk_Obeys) && AreaIsUsed()) cpu->A = kMilTalk_Leaves;
       return 0;

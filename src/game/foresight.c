@@ -9,6 +9,7 @@
 #include "patches/game_state.h"
 #include "desktop/sdl_compat.h"
 #include "snes/interp816.h"
+#include "rom/release.h"
 
 enum {
   /* The main task, as the game's scheduler keeps it while it waits: */
@@ -138,7 +139,7 @@ static bool Meet(MilMachine *m, uint32_t at) {
     s.run.rolled = true;
   } else if (at == kYield || at == kYieldAndMakeSpace) {
     MilMachine_Return(m); /* no other task runs meanwhile */
-    return Waits((uint32_t)MilMachine_Cpu(m)->k << 16 | MilMachine_Cpu(m)->pc);
+    return Waits(MilRelease_First(MilMachine_Here(m)));
   } else if (at == kScroll || at == kClear) {
     MilMachine_Return(m);
   } else if (at == kBack || (s.matter.talk && at == kTalkIsOver)) {
@@ -176,7 +177,7 @@ static void Start(void) {
   s.before = Word(kAlignment);
   const uint16_t sp = (uint16_t)Word(kTaskStack);
   if (s.matter.subject == kSubject_Question) {
-    const uint32_t at = (uint32_t)(ram[kTaskBank] << 16 | Word(kTaskAddress));
+    const uint32_t at = MilRelease_First((uint32_t)(ram[kTaskBank] << 16 | Word(kTaskAddress)));
     MilMachine_Reset(s.machine, at, sp);
     cpu->mf = ram[kTaskFlags] >> 5 & 1, cpu->xf = ram[kTaskFlags] >> 4 & 1, cpu->db = ram[kTaskData];
     Answer(at, r->answer);
@@ -236,7 +237,7 @@ static bool Next(void) {
   }
   if (s.matter.subject != kSubject_Question) return false;
   memcpy(MilMachine_Ram(s.machine), s.matter.ram, kMilMemory);
-  return ++r->answer < Ways((uint32_t)(s.matter.ram[kTaskBank] << 16 | Word(kTaskAddress)));
+  return ++r->answer < Ways(MilRelease_First((uint32_t)(s.matter.ram[kTaskBank] << 16 | Word(kTaskAddress))));
 }
 
 static int Work(void *unused) {

@@ -6,6 +6,7 @@
 #include "gfx/unpack.h"
 #include "patches/game_state.h"
 #include "snes/ppu.h"
+#include "rom/release.h"
 #include "ui/box.h"
 #include "ui/names.h"
 
@@ -175,7 +176,7 @@ static void ReadButtons(MilPage *page) {
   static bool unpacked;
   page->chosen = -1;
   if (Tile(kButtonRow, kColumn) != kLabel || !OnScreen(kButtonRow)) return;
-  if (!unpacked) MilUnpack(kSheet, sheet, sizeof(sheet)), unpacked = true;
+  if (!unpacked) MilUnpack(MilRelease_At(kSheet), sheet, sizeof(sheet)), unpacked = true;
   const uint16_t *vram = MilLayers_Vram();
   for (int set = 0; set < kSets; set++) {
     const uint8_t *from = sheet + (kFirstTile + set * kSetTiles) * kTileSize;

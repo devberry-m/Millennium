@@ -40,6 +40,10 @@ static void End(MilWalkEnd end) {
   if (s_walk.end == kMilWalkEnd_Arrived) s_walk.has_goal = false;
 }
 
+bool MilWalk_Enabled(void) {
+  return g_mil_config.auto_walk && MilConfig_IsWide() && g_mil_config.area_map != kMilAreaMap_Off;
+}
+
 bool MilWalk_Active(void) { return s_walk.on; }
 
 void MilWalk_Forget(void) {
@@ -65,13 +69,14 @@ static void Read(MilGameState *s) {
 bool MilWalk_Resume(void) {
   MilGameState s;
   Read(&s);
-  if (!s_walk.has_goal || !s.exploring || s.outdoors != s_walk.outdoors || Next(s.x, s.y) < 0) return false;
+  if (!MilWalk_Enabled() || !s_walk.has_goal || !s.exploring || s.outdoors != s_walk.outdoors || Next(s.x, s.y) < 0) return false;
   s_walk.on = true, s_walk.end = kMilWalkEnd_None;
   s_walk.x = s.x, s_walk.y = s.y, s_walk.direction = -1, s_walk.held = s_walk.away = 0;
   return true;
 }
 
 bool MilWalk_Start(int x, int y) {
+  if (!MilWalk_Enabled()) return false;
   MilGameState s;
   MilGameState_Read(&s);
   s_walk.has_goal = true, s_walk.outdoors = s.outdoors, s_walk.goal_x = x, s_walk.goal_y = y;
@@ -106,7 +111,7 @@ static int Buttons(void) {
 }
 
 uint16_t MilWalk_Buttons(uint16_t pressed) {
-  if (!g_mil_config.auto_walk) s_walk.on = false; /* just switched off */
+  if (!MilWalk_Enabled()) s_walk.on = false; /* just switched off */
   if (!s_walk.on) return pressed;
   if (!pressed) return (uint16_t)Buttons();
   End(kMilWalkEnd_Player);

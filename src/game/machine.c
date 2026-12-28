@@ -7,6 +7,7 @@
 #include "common_rtl.h"
 #include "patches/bugfixes.h"
 #include "patches/difficulty.h"
+#include "rom/release.h"
 #include "snes/interp816.h"
 
 Interp816 *machine816_init(void *mem, Interp816ReadHandler read, Interp816WriteHandler write);
@@ -38,6 +39,7 @@ struct MilMachine {
   struct { uint8_t last; int16_t a; int8_t b; } picture;              /* the picture chip multiplies as well, with signs */
   uint8_t sound[4];                                                   /* the sound chip says back what it is told */
   uint8_t bus;                                                        /* the last byte read, which stays where nothing answers */
+  MilStretch stretch;                                                 /* of the ROM, where it runs */
 };
 
 static uint8_t *Ram(MilMachine *m, uint32_t at) {
@@ -126,12 +128,14 @@ void MilMachine_AlsoFix(MilMachine *m, const MilFix *more, int count) { m->more 
 uint8_t *MilMachine_Ram(MilMachine *m) { return m->ram; }
 struct Interp816 *MilMachine_Cpu(MilMachine *m) { return m->cpu; }
 
+uint32_t MilMachine_Here(MilMachine *m) { return (uint32_t)m->cpu->k << 16 | m->cpu->pc; }
+
 void MilMachine_Reset(MilMachine *m, uint32_t at, uint16_t sp) {
   struct Interp816 *cpu = m->cpu;
   m->ops->reset(cpu);
   cpu->e = cpu->mf = cpu->xf = cpu->d = cpu->i = cpu->waiting = cpu->stopped = false;
   cpu->a = cpu->x = cpu->y = cpu->dp = 0, cpu->sp = sp;
-  cpu->db = cpu->k = (uint8_t)(at >> 16), cpu->pc = (uint16_t)at;
+  cpu->db = cpu->k = (uint8_t)(at >> 16), cpu->pc = (uint16_t)MilRelease_At(at);
 }
 
 /* The game as the player has it: with its faults put right, unless they are to be kept. */
@@ -142,6 +146,13 @@ static void Fix(MilMachine *m, const MilFix *fix) {
   const uint32 to = fix->run(&c, fix->pc);
   cpu->a = c.A, cpu->x = c.X, cpu->y = c.Y;
   if (to) cpu->pc = (uint16_t)to;
+}
+
+/* Where it is, as an address of the first release. */
+static uint32_t Place(MilMachine *m) {
+  const uint32_t here = MilMachine_Here(m);
+  if (!MilStretch_Holds(&m->stretch, here)) MilRelease_Stretch(here, &m->stretch);
+  return MilStretch_First(&m->stretch, here);
 }
 
 bool MilMachine_Run(MilMachine *m, int most) {
@@ -157,7 +168,7 @@ bool MilMachine_Run(MilMachine *m, int most) {
     for (int k = 0; k < count[s]; k++)
       if (set[s][k].pc >> 16 == kFixed) marked[(set[s][k].pc & 0x7FFF) >> 3] |= (uint8_t)(1 << (set[s][k].pc & 7));
   for (int i = 0; i < most; i++) {
-    const uint32_t at = (uint32_t)m->cpu->k << 16 | m->cpu->pc;
+    const uint32_t at = Place(m);
     if (m->meet(m, at)) return true;
     if (m->cpu->k == kFixed && at & 0x8000 && marked[(at & 0x7FFF) >> 3] >> (at & 7) & 1)
       for (int s = 0; s < kSets; s++)

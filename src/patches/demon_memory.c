@@ -9,6 +9,7 @@
 #include "patches/game_state.h"
 #include "patches/run.h"
 #include "patches/world_memory.h"
+#include "rom/release.h"
 
 /* A save file is 0x1000 bytes. The sum over it leaves out the first 0x100, of which the game uses a mark, whether it
  * was the last to be saved, and the sum itself. */
@@ -51,7 +52,7 @@ static int Word(int at) { return g_ram[at] | g_ram[at + 1] << 8; }
  * to count that. */
 uint32 MilHook_GroupBeaten(CpuState *cpu, uint32 pc24) {
   (void)cpu;
-  Note(Word((pc24 & 0xFFFF) == 0xB80E ? kSecondGroup : kFirstGroup));
+  Note(Word(MilRelease_First(pc24 & 0x7FFFFF) == 0x3BB80E ? kSecondGroup : kFirstGroup));
   return 0;
 }
 

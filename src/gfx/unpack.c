@@ -2,6 +2,7 @@
 
 #include "common_cpu_infra.h"
 #include "common_rtl.h"
+#include "rom/release.h"
 
 /* A byte says what follows: below $80 a piece of what is there already, then bytes as they are, pairs of a zero and a
  * byte, one byte repeated, and zeros. $7F $FF ends it. */
@@ -36,7 +37,7 @@ size_t MilUnpack(uint32_t address, uint8_t *out, size_t size) {
 
 size_t MilUnpack_Set(int number, uint8_t *out, size_t size) {
   enum { kList = 0x018131 };
-  const uint32_t at = kList + 3 * number;
+  const uint32_t at = MilRelease_At(kList + 3 * (uint32_t)number);
   if (number < 0 || number >= kMilPictureSets) return 0;
   return MilUnpack(*RomPtr(at) | *RomPtr(at + 1) << 8 | (uint32_t)*RomPtr(at + 2) << 16, out, size);
 }

@@ -16,7 +16,7 @@ enum { kMilPatchImageSize = 0x280000 }; /* the translation adds half a megabyte 
 
 /* The patched copy, or NULL if the player has not chosen the file. */
 const uint8_t *MilPatch_Image(MilPatch which);
-/* The player's own ROM as it was when the game started, laid out the same way. */
+/* The player's own ROM as it was when the game started. */
 const uint8_t *MilPatch_Stock(void);
 /* Whether this is the version that is known, by its checksum: another one could be read as nonsense. */
 bool MilPatch_Is(MilPatch which, const uint8_t *data, size_t size);

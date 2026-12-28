@@ -6,6 +6,7 @@
 #include "mod_hook.h"
 #include "patches/arm.h"
 #include "patches/run.h"
+#include "rom/release.h"
 
 enum {
   kParty = 0x0400, kPlaces = 6, /* six records or FFFF, the front row first */
@@ -15,7 +16,7 @@ enum {
 };
 
 static int Word(int at) { return g_ram[at] | g_ram[at + 1] << 8; }
-static uint32 To(uint32 pc24, uint32 pc16) { return (pc24 & 0xFF0000) | pc16; }
+static uint32 To(uint32 pc24, uint32 first) { return MilRelease_To(pc24, first); }
 
 int MilLimits_Items(void) {
   static const int kMost[] = {kMilNoLimit, 5, 3, 1, 0};
@@ -105,7 +106,7 @@ static uint32 StorySends(CpuState *cpu, uint32 pc24) {
 }
 
 uint32 MilHook_Limit(CpuState *cpu, uint32 pc24) {
-  switch (pc24 & 0x7FFFFF) {
+  switch (MilRelease_First(pc24 & 0x7FFFFF)) {
     case 0x03E1B1: return ItemsListed(cpu, pc24);
     case 0x3BAA74: return ItemUsed(cpu, pc24);
     case 0x03E97D: return RoomInParty(cpu, pc24);

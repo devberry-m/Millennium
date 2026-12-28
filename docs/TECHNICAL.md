@@ -5,6 +5,7 @@ For what it does for the player, see the [player guide](FEATURES.md).
 
 - [What has been checked](#what-has-been-checked)
 - [How it is compiled](#how-it-is-compiled)
+- [The three versions of the ROM](#the-three-versions-of-the-rom)
 - [Hooks](#hooks)
 - [The game's code, asked on a copy](#the-games-code-asked-on-a-copy)
 - [What the player knows about demons](#what-the-player-knows-about-demons)
@@ -33,6 +34,14 @@ checks below:
     overworld sessions with display-only extras enabled. All matched except one overworld
     run where 2 of 334 states differed by one step (also reproducible with all extras off,
     caused by a timing boundary between compiled code and the interpreter).
+- **The three versions of the ROM.** The fixed routes and the checks of settings, bug fixes,
+  challenge modes and Japanese text pass with the first release, Rev 1 and Rev 2, each compared
+  with its own stock ROM, compiled and in the interpreter-only build. So do 192 randomized
+  sessions each with Rev 1 and Rev 2, but for three in which L or R turned the Status page, which
+  only the Modern UI does, and all three endings. Every
+  spell and skill does the same in all three with Bug fixes on, apart from the message of
+  Dekaja, who counts as fallen after Recarmdra and one stray byte that the original writes too.
+  Save files were carried from each version into each other one.
 - **The endings.** All three endings were run from their final post-boss dialogue through
   the credits back to the title screen (~8,000 unique frames each), matching the stock
   game within 4 single-frame transition differences.
@@ -105,6 +114,33 @@ Where the main task waits also tells what is on the screen: walking inside is
 `$02:80EA`, outdoors `$01:AF17`, a list `$00:CD9A`. `src/patches/game_state.c` has the
 others.
 
+## The three versions of the ROM
+
+Atlus corrected faults in Rev 1 and Rev 2. Where that made a routine longer, everything behind
+it in the same 32 KiB bank moved along, so most addresses differ between the versions. What is in
+RAM and in save files is the same.
+
+- **Millennium names every place by its address in the first release**, in the C code as well as in
+  `recomp/bank*.cfg`. `recomp/releases.inc` lists from where on something moved and by how much. It
+  holds addresses only.
+- `src/rom/release.c` translates while the game runs. `MilRom(address)` reads the ROM at a place of
+  the first release and `MilRelease_At` gives its address in the ROM that is loaded;
+  `MilRelease_First` goes the other way. A pointer that was read from the ROM is already right
+  for it: use `RomPtr` for those.
+- `tools/releases.py` does the same for the tools. `tools/find_routines.py` translates the
+  hand-written `recomp/bank*.cfg` before the recompiler sees them, and `built_from_v2.c` tells the
+  finished program which version it was built from.
+- `src/rom/accept.c` decides which ROMs run: a build with compiled code takes its own version only,
+  the setup program and the Android app all three.
+- A fault that a later version already mended names that version in `src/patches/bugfixes.c`, and is
+  left alone there.
+- Messages have the numbers of the first release. Rev 1 and Rev 2 split one of them, `21D1`, into
+  three.
+- A save state remembers its version, since it holds addresses of code.
+
+`tests/test_releases.py` compares the list with the ROMs, as far as they are in
+`~/.cache/millennium/`: every instruction of the first release and every event script has to be found where the list says.
+
 ## Hooks
 
 The settings that change the game do so through `mod_hook` lines in `recomp/bank*.cfg`,
@@ -155,12 +191,17 @@ brings along the demons that the game itself has counted.
   Autosave, the state for the next start is made anew once they are.
 - A save state also holds the save files of its time, and loading one replaces them before
   the game's own part of the state is read. `run.c` copies those of a run first and puts them
-  back.
+  back. Only automatic resume and a launcher restart can continue an active run from a state.
+- `src/game_rtl.c` keeps the Terminal's partial write private between frames until the
+  last-file markers are complete. A rollback includes the partial bytes so run-ahead
+  can replay those frames. Ordinary snapshots skip them.
 - The records in a save file are read while the file screen is still up, some frames before
   the game goes on. `MilGameState_IsNone` tells that moment from the title, where they are
   cleared.
 - `src/patches/randomizer.c` changes the tables of the ROM in memory. The file on the disk stays
-  as it is, and switching the setting off brings the original tables back.
+  as it is, and switching the setting off brings the original tables back. Loot levels
+  use the stock encounters before story events. The demon shuffle includes only demons
+  with a positive chance in a zone before or after its event.
 
 ## The text
 
@@ -232,6 +273,7 @@ the speech are all made from it. A new setting needs a line there and one in
 | Path | Contents |
 |---|---|
 | `recomp/` | What the recompiler is told, and the hooks |
+| `src/rom/` | Which version of the ROM it is, and where that one has things |
 | `src/patches/` | What changes the game or reads its state |
 | `src/game/` | The game's tables and rules: demons, items, places, fusion, talks, quests |
 | `src/remaster/` | The Modern UI, the wide Classic UI, the database and the pages of the settings |

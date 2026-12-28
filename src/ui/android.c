@@ -144,6 +144,41 @@ static void Tell(SDL_EventType type, SDL_JoystickID pad) {
 
 bool MilSecond_ShowsButtons(void) { return s_touch != NULL; }
 
+/* Keep one reference of our own so that even an unseated controller can ask to play. */
+static SDL_Gamepad **s_pads;
+static int s_count;
+
+static void WatchPads(const SDL_JoystickID *ids, int count) {
+  for (int i = s_count - 1; i >= 0; i--) {
+    int j = 0;
+    while (j < count && SDL_GetGamepadID(s_pads[i]) != ids[j]) j++;
+    if (j < count) continue;
+    SDL_CloseGamepad(s_pads[i]);
+    s_pads[i] = s_pads[--s_count];
+  }
+  if (count <= s_count) return;
+  SDL_Gamepad **pads = SDL_realloc(s_pads, (size_t)count * sizeof(*pads));
+  if (!pads) return;
+  s_pads = pads;
+  for (int i = 0; i < count; i++) {
+    int j = 0;
+    while (j < s_count && SDL_GetGamepadID(s_pads[j]) != ids[i]) j++;
+    if (j < s_count) continue;
+    SDL_Gamepad *pad = SDL_OpenGamepad(ids[i]);
+    if (pad) s_pads[s_count++] = pad;
+  }
+}
+
+void MilAndroid_Stop(void) {
+  SDL_RemoveEventWatch(Watch, NULL);
+  SDL_LockJoysticks();
+  if (s_touch) DetachTouch();
+  while (s_count) SDL_CloseGamepad(s_pads[--s_count]);
+  SDL_free(s_pads);
+  s_pads = NULL;
+  SDL_UnlockJoysticks();
+}
+
 /* The host makes the first controller player 1 and the next one player 2, whom this game does not have. Some devices
  * also have a controller that is none. So only the one used last has a seat, be it the buttons on the screen. */
 static void ChoosePad(void) {
@@ -155,7 +190,7 @@ static void ChoosePad(void) {
     if (!SDL_IsJoystickVirtual(pads[i])) there |= pads[i] == next, pads[real++] = pads[i];
   if (atomic_exchange(&s_pads_changed, false)) {
     static int before;
-    for (int i = 0; i < real; i++) SDL_OpenGamepad(pads[i]); /* one that nobody has open says nothing */
+    WatchPads(pads, real);
     if (!there || real > before) next = real ? pads[real - 1] : 0;
     before = real;
   }

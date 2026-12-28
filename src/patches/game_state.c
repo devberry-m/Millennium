@@ -2,6 +2,7 @@
 
 #include "common_cpu_infra.h"
 #include "common_rtl.h"
+#include "rom/release.h"
 
 /* WRAM offsets from $7E0000. */
 enum {
@@ -26,7 +27,7 @@ static uint32_t Read32(int at) {
 }
 
 uint32_t MilGameState_WaitsAt(void) {
-  return (uint32_t)(g_ram[kTaskAddress] | g_ram[kTaskAddress + 1] << 8 | g_ram[kTaskBank] << 16);
+  return MilRelease_First((uint32_t)(g_ram[kTaskAddress] | g_ram[kTaskAddress + 1] << 8 | g_ram[kTaskBank] << 16));
 }
 
 MilWait MilGameState_Wait(void) {
@@ -88,7 +89,7 @@ static bool IsInGame(void) {
   const int sp = g_ram[kStackAt] | g_ram[kStackAt + 1] << 8;
   if (sp <= 0 || sp > kStackBase || g_ram[kHeroName] == 0x00 || g_ram[kHeroName] == 0xFF) return false;
   const uint32_t outer = sp < kStackTop
-      ? (uint32_t)(g_ram[kStackTop] | g_ram[kStackTop + 1] << 8 | g_ram[kStackTop + 2] << 16)
+      ? MilRelease_First((uint32_t)(g_ram[kStackTop] | g_ram[kStackTop + 1] << 8 | g_ram[kStackTop + 2] << 16))
       : MilGameState_WaitsAt();
   return outer >= kLoopStart && outer <= kLoopEnd;
 }

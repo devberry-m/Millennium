@@ -10,11 +10,21 @@
 #include "patches/messages.h"
 #include "patches/run.h"
 #include "patches/world_memory.h"
+#include "rom/release.h"
 #include "snes/saveload.h"
 
 typedef struct Footer { uint32_t size; char mark[8]; } Footer; /* the size is that of everything, with the footer */
 typedef struct Header { char tag[4]; uint32_t size; } Header;
 static const char kMark[8] = "MILTAIL";
+#define kReleaseTag "ROM1"
+
+/* The release of the ROM, one byte. States from before there was a choice do not have it. */
+static const void *Release_State(size_t *size) {
+  static uint8_t number;
+  number = (uint8_t)MilRelease_Number(), *size = 1;
+  return &number;
+}
+static void Release_Loaded(const void *data, size_t size) { (void)data, (void)size; }
 
 /* Change the tag when the layout changes. */
 static const struct {
@@ -27,6 +37,7 @@ static const struct {
   {"SEEN", MilWorldMemory_State, MilWorldMemory_Loaded},
   {"RUN1", MilRun_State, MilRun_Loaded},
   {"FILE", MilGameState_State, MilGameState_Loaded},
+  {kReleaseTag, Release_State, Release_Loaded},
 };
 enum { kPartCount = sizeof(kParts) / sizeof(*kParts) };
 
@@ -52,6 +63,23 @@ size_t MilStateTail_Size(const void *state, size_t size) {
   return !memcmp(footer.mark, kMark, sizeof(kMark)) && footer.size >= sizeof(footer) && footer.size < size ? footer.size : 0;
 }
 
+static const uint8_t *Find(const uint8_t *tail, size_t end, const char *tag, size_t *size) {
+  Header header;
+  for (size_t at = 0; end - at >= sizeof(header); at += sizeof(header) + header.size) {
+    memcpy(&header, tail + at, sizeof(header));
+    if (header.size > end - at - sizeof(header)) break;
+    if (!memcmp(header.tag, tag, sizeof(header.tag))) return *size = header.size, tail + at + sizeof(header);
+  }
+  return *size = 0, NULL;
+}
+
+int MilStateTail_Release(const void *state, size_t size) {
+  const size_t tail = MilStateTail_Size(state, size);
+  size_t found = 0;
+  const uint8_t *number = tail ? Find((const uint8_t *)state + size - tail, tail - sizeof(Footer), kReleaseTag, &found) : NULL;
+  return found ? *number : 0;
+}
+
 void MilStateTail_Load(SaveLoadInfo *sli) {
   enum { kMost = 1 << 20 };
   const size_t size = RtlStateBytesRemaining(sli);
@@ -64,14 +92,9 @@ void MilStateTail_Load(SaveLoadInfo *sli) {
     if (footer.size == size && !memcmp(footer.mark, kMark, sizeof(kMark))) end = size - sizeof(footer);
   }
   for (int i = 0; i < kPartCount; i++) {
-    const uint8_t *found = NULL;
-    Header header = {.size = 0};
-    for (size_t at = 0; !found && end - at >= sizeof(header); at += sizeof(header) + header.size) {
-      memcpy(&header, tail + at, sizeof(header));
-      if (header.size > end - at - sizeof(header)) break;
-      if (!memcmp(header.tag, kParts[i].tag, sizeof(header.tag))) found = tail + at + sizeof(header);
-    }
-    kParts[i].loaded(found, found ? header.size : 0);
+    size_t found = 0;
+    const uint8_t *data = Find(tail, end, kParts[i].tag, &found);
+    kParts[i].loaded(data, found);
   }
   free(tail);
 }

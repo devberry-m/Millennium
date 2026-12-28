@@ -8,6 +8,7 @@
 #include "common_rtl.h"
 #include "game/places.h"
 #include "gfx/world_picture.h"
+#include "rom/release.h"
 
 typedef enum World { kWorld_Millennium, kWorld_Below, kWorld_Demons } World;
 
@@ -50,8 +51,8 @@ int MilOutdoors_Entrances(MilEntrance *out, int max) {
       {95, 157, 61, 59}, {112, 53, 74, 57}, {112, 62, 5, 26}, {24, 146, 119, 56},
   };
   int count = 0;
-  for (uint32_t at = kTable; *RomPtr(at) != kEnd && count < max; at += kSize, count++) {
-    const uint8_t *door = RomPtr(at);
+  for (uint32_t at = kTable; *MilRom(at) != kEnd && count < max; at += kSize, count++) {
+    const uint8_t *door = MilRom(at);
     out[count] = (MilEntrance){.x = door[0], .y = door[1], .inside_x = door[2], .inside_y = door[3] & kRow};
   }
   for (size_t i = 0; i < sizeof(kEvents) / sizeof(*kEvents) && count < max; i++, count++)

@@ -16,8 +16,8 @@ void MilRun_Load(const uint8_t *file);
 const void *MilRun_State(size_t *size);
 void MilRun_Loaded(const void *data, size_t size);
 /* When a save state is about to be loaded, before it changes anything, and when it was. A Nuzlocke run cannot go back, so one that is in there goes
- * on as a standard game. Only a state from before the first frame is the run itself: the program was closed or
- * restarted in between. */
+ * on as a standard game. Only automatic resume and a launcher restart continue the run. */
+void MilRun_Resuming(bool on);
 void MilRun_StateComes(void);
 void MilRun_StateLoaded(void);
 

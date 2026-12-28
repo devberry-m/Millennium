@@ -9,6 +9,7 @@
 #include "patches/roster.h"
 #include "remaster/book.h"
 #include "remaster/ui.h"
+#include "rom/release.h"
 #include "ui/script.h"
 #include "ui/text_layer.h"
 
@@ -102,7 +103,7 @@ static bool Find(Sheet *s) {
 
 /* All the experience it takes to leave a level. */
 static int Leaves(int level) {
-  const uint8_t *entry = RomPtr(kExperienceTable + 3 * (uint32_t)level);
+  const uint8_t *entry = MilRom(kExperienceTable + 3 * (uint32_t)level);
   return level < 1 ? 0 : entry[0] | entry[1] << 8 | entry[2] << 16;
 }
 

@@ -21,6 +21,7 @@
 #include "patches/randomizer.h"
 #include "patches/run.h"
 #include "patches/tap.h"
+#include "rom/release.h"
 #include "ui/script.h"
 #include "snes/dma.h"
 #include "snes/ppu.h"
@@ -29,15 +30,16 @@
 void MilArm_Hooks(bool on, const uint32 *pcs, int count) {
   for (int i = 0; i < count; i++) {
     static bool warned;
-    if (snes_mod_hook_is_armed(pcs[i]) == on || snes_mod_hook_arm(pcs[i], on) || warned) continue;
+    const uint32 pc = MilRelease_At(pcs[i]);
+    if (snes_mod_hook_is_armed(pc) == on || snes_mod_hook_arm(pc, on) || warned) continue;
     warned = true;
     fprintf(stderr, "[millennium] the generated code predates this option's hooks; run tools/regen.sh\n");
   }
 }
 
 void MilArm_Operand(bool on, uint32 pc, uint16 value) {
-  if (on) snes_mod_operand_set(pc, value);
-  else snes_mod_operand_clear(pc);
+  if (on) snes_mod_operand_set(MilRelease_At(pc), value);
+  else snes_mod_operand_clear(MilRelease_At(pc));
 }
 
 /* WRAM offsets from $7E0000. */
@@ -57,44 +59,44 @@ void MilGameplay_Forget(void) { s_gp.walk_last = -1, s_gp.stopped_since = 0; }
 void MilGameplay_SaveRollback(void) { s_gp_saved = s_gp; }
 void MilGameplay_LoadRollback(void) { s_gp = s_gp_saved; }
 
-static uint32 To(uint32 pc24, uint32 address) { return (pc24 & 0xFF0000u) | address; }
-
 /* $3B:BFCB, with a random byte in A. */
 uint32 MilHook_Encounter(CpuState *cpu, uint32 pc24) {
   enum { kMeet = 0xBFD0, kNothing = 0xBF7E };
-  return To(pc24, (cpu->A & 0xFF) * 100 < g_ram[kChance] * g_mil_config.encounter_rate ? kMeet : kNothing);
+  return MilRelease_To(pc24, (cpu->A & 0xFF) * 100 < g_ram[kChance] * g_mil_config.encounter_rate ? kMeet : kNothing);
 }
 
 /* All squares with a Fiend share the script at $21:F386. It draws a number from 0 to 7, ends unless that is the phase of
  * the moon, and ends in 31 of 32 cases even then. The part from kWhich on chooses one of the five; it can end as well. */
-enum { kScript = 0x90, kScriptBank = 0x92, kFiendBank = 0x21, kFirstChance = 0xF38D, kWhich = 0xF3DA, kNobody = 0xF418 };
+enum { kScript = 0x90, kScriptBank = 0x92, kFiendBank = 0x21, kFirstChance = 0x21F38D, kWhich = 0x21F3DA, kNobody = 0x21F418 };
 
 /* $03:C2D7, a step of a script that chance decides. */
 uint32 MilHook_FiendChance(CpuState *cpu, uint32 pc24) {
   (void)cpu;
-  if (g_ram[kScriptBank] != kFiendBank || (g_ram[kScript] | g_ram[kScript + 1] << 8) != kFirstChance) return 0;
-  g_ram[kScript] = kWhich & 0xFF, g_ram[kScript + 1] = kWhich >> 8;
-  return To(pc24, 0xC2FA);
+  const uint32 which = MilRelease_At(kWhich);
+  if ((uint32)(g_ram[kScriptBank] << 16 | g_ram[kScript] | g_ram[kScript + 1] << 8) != MilRelease_At(kFirstChance)) return 0;
+  g_ram[kScript] = (uint8_t)which, g_ram[kScript + 1] = (uint8_t)(which >> 8);
+  return MilRelease_To(pc24, 0xC2FA);
 }
 
 /* $03:C2F7, with the place in the script where chance leads in A. */
 uint32 MilHook_FiendNobody(CpuState *cpu, uint32 pc24) {
   (void)pc24;
-  if (g_ram[kScriptBank] == kFiendBank && cpu->A == kNobody) cpu->A = kWhich; /* choose again */
+  if (g_ram[kScriptBank] == kFiendBank && cpu->A == (uint16)MilRelease_At(kNobody))
+    cpu->A = (uint16)MilRelease_At(kWhich); /* choose again */
   return 0;
 }
 
 /* $02:929E. Demons that cost nothing need no Magnetite in stock to stay healthy either. */
 uint32 MilHook_MagnetiteFree(CpuState *cpu, uint32 pc24) {
   (void)cpu;
-  return g_mil_config.magnetite_use ? 0 : To(pc24, 0x9349);
+  return g_mil_config.magnetite_use ? 0 : MilRelease_To(pc24, 0x9349);
 }
 
 /* $02:92BB, about to read the sum divided by ten. */
 uint32 MilHook_MagnetiteCost(CpuState *cpu, uint32 pc24) {
   const int sum = g_ram[kMagnetiteSum] | g_ram[kMagnetiteSum + 1] << 8;
   cpu->A = (uint16)(sum * g_mil_config.magnetite_use / 1000);
-  return To(pc24, 0x92BE);
+  return MilRelease_To(pc24, 0x92BE);
 }
 
 /* Carries out the upload that waits, as the vertical blank would. */
@@ -115,26 +117,26 @@ uint32 MilHook_WalkingFrame(CpuState *cpu, uint32 pc24) {
   (void)cpu;
   if (!g_ram[kMotion] || s_gp.walk_last == snes_frame_counter || !Upload()) return 0;
   s_gp.walk_last = snes_frame_counter;
-  return To(pc24, 0x806F);
+  return MilRelease_To(pc24, 0x806F);
 }
 
 /* $02:95B6. Four pictures of a step along a wall with openings are shown for two frames each, and take one to draw. */
 uint32 MilHook_StepPause(CpuState *cpu, uint32 pc24) {
   (void)cpu;
-  return To(pc24, 0x95B9);
+  return MilRelease_To(pc24, 0x95B9);
 }
 
 /* $00:AD9B and $00:ADB5. The screen fades in sixteen steps of a frame, with the level on the stack; every other one is
  * left out, as in the game's own quick fades at $00:ADC0, which nothing calls. Openings and endings, which call from
  * banks of their own, keep their time. PHA before PHP pushed one byte for 8-bit callers and two for 16-bit ones. */
 uint32 MilHook_FadeStep(CpuState *cpu, uint32 pc24) {
-  enum { kLevel = 1, kCallerFlags = 2, kFlagM = 0x20, kIn = 0xAD9B, kStory = 0x1A, kStoryEnd = 0x1D };
+  enum { kLevel = 1, kCallerFlags = 2, kFlagM = 0x20, kIn = 0x00AD9B, kStory = 0x1A, kStoryEnd = 0x1D };
   const int caller_bank = (g_ram[(cpu->S + kCallerFlags) & 0x1FFF] & kFlagM) ? 6 : 7;
   const int bank = g_ram[(cpu->S + caller_bank) & 0x1FFF] & 0x7F, level = g_ram[(cpu->S + kLevel) & 0x1FFF];
-  const bool in = (pc24 & 0xFFFF) == kIn;
+  const bool in = MilRelease_First(pc24 & 0x7FFFFF) == kIn;
   /* The last level of all is always shown: 15 on the way in, 0 on the way out. */
   if ((bank >= kStory && bank <= kStoryEnd) || (level & 1) == in) return 0;
-  return To(pc24, in ? 0xAD9F : 0xADB9);
+  return MilRelease_To(pc24, in ? 0xAD9F : 0xADB9);
 }
 
 /* $3B:E806 waits for sixteen frames before it draws a demon. Nobody sees that while the screen is dark. */
@@ -143,28 +145,28 @@ uint32 MilHook_PicturePause(CpuState *cpu, uint32 pc24) {
   (void)cpu;
   if (g_ram[kBrightness]) return 0;
   g_ram[kFrames] = g_ram[kFrames + 1] = 0xFF; /* what the wait leaves there */
-  return To(pc24, 0xE80A);
+  return MilRelease_To(pc24, 0xE80A);
 }
 
 /* $03:B21E, a letter was drawn. The whole box is sent to the screen after each; once before the next command will do. */
 uint32 MilHook_ShowLetter(CpuState *cpu, uint32 pc24) {
   (void)cpu;
-  return MilMessages_LetterFollows() ? To(pc24, 0xB22B) : 0;
+  return MilMessages_LetterFollows() ? MilRelease_To(pc24, 0xB22B) : 0;
 }
 
 /* $03:B227, about to wait as the message speed says. */
 uint32 MilHook_LetterPause(CpuState *cpu, uint32 pc24) {
   (void)cpu;
-  return To(pc24, 0xB22B);
+  return MilRelease_To(pc24, 0xB22B);
 }
 
 /* $03:B6F7. The text moves up in eight steps, counted on the stack; every other one is shown. */
-uint32 MilHook_ScrollStep(CpuState *cpu, uint32 pc24) { return g_ram[(cpu->S + 1) & 0x1FFF] & 1 ? To(pc24, 0xB6FF) : 0; }
+uint32 MilHook_ScrollStep(CpuState *cpu, uint32 pc24) { return g_ram[(cpu->S + 1) & 0x1FFF] & 1 ? MilRelease_To(pc24, 0xB6FF) : 0; }
 
 /* $03:B6FB, another frame for each of them. */
 uint32 MilHook_ScrollPause(CpuState *cpu, uint32 pc24) {
   (void)cpu;
-  return To(pc24, 0xB6FF);
+  return MilRelease_To(pc24, 0xB6FF);
 }
 
 /* What is in the bag goes in the order of its numbers, which is by kind. A list of items, then one of how many. */

@@ -10,6 +10,7 @@
 #include "gfx/layers.h"
 #include "remaster/map.h"
 #include "remaster/ui.h"
+#include "rom/release.h"
 
 static bool s_map_open;
 
@@ -66,7 +67,7 @@ static bool InShop(void) {
   enum { kStackAt = 0x1914, kStackEnd = 0x1F7D, kShopStart = 0x2A9650, kShopEnd = 0x2A9DB0 };
   const int sp = g_ram[kStackAt] | g_ram[kStackAt + 1] << 8;
   for (int s = sp + 1; s > 0 && s < kStackEnd; s++) {
-    const uint32_t at = (uint32_t)(g_ram[s] | g_ram[s + 1] << 8 | g_ram[s + 2] << 16);
+    const uint32_t at = MilRelease_First((uint32_t)(g_ram[s] | g_ram[s + 1] << 8 | g_ram[s + 2] << 16));
     if (at >= kShopStart && at <= kShopEnd) return true;
   }
   return false;

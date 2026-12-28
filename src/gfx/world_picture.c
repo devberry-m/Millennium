@@ -6,6 +6,7 @@
 
 #include "common_rtl.h"
 #include "gfx/unpack.h"
+#include "rom/release.h"
 
 /* A map is made of blocks of 2 by 2 squares, a square of 2 by 2 tiles. There are two maps, of Millennium and of the
  * worlds below, with two layers each. The game loads them at $01:B047 for the part of the world that it is in. */
@@ -25,7 +26,7 @@ typedef struct Map {
 
 static int Word(const uint8_t *from) { return from[0] | from[1] << 8; }
 
-static uint32_t Listed(uint32_t list, int part) { return (uint32_t)kDataBank << 16 | (uint32_t)Word(RomPtr(list + 2 * part)); }
+static uint32_t Listed(uint32_t list, int part) { return (uint32_t)kDataBank << 16 | (uint32_t)Word(MilRom(list + 2 * part)); }
 
 static const Map *MapOf(int y) {
   static Map maps[2];
@@ -38,7 +39,7 @@ static const Map *MapOf(int y) {
   MilUnpack(Listed(kNear, part), m->near, sizeof(m->near));
   MilUnpack(Listed(kFar, part), m->far, sizeof(m->far));
   for (int i = 0; i < kSetCount; i++) {
-    const int set = *RomPtr(kSets + kSetCount * part + i);
+    const int set = *MilRom(kSets + kSetCount * part + i);
     if (set) MilUnpack_Set(set, m->tiles + i * kSetSize, kSetSize);
   }
   return m;
@@ -50,7 +51,7 @@ static int PartOf(int x, int y) {
   const bool below = y >= kHalf;
   for (int i = 0; i < kParts; i++) {
     const int part = kOrder[i];
-    const uint8_t *b = RomPtr(kBounds + 4 * part);
+    const uint8_t *b = MilRom(kBounds + 4 * part);
     if ((part == kPartBelow || part == kPartBelow + 1) != below) continue;
     if (y % kHalf >= b[0] && y % kHalf < b[1] && x >= b[2] && x < b[3]) return part;
   }
@@ -67,8 +68,8 @@ static bool Happened(int flag) {
 enum { kChanges = 0x01D828, kChangeSize = 6, kNewSquares = 0x01D642, kNewKinds = 0x01D7F2, kLast = 0xFF };
 static int Changed(int part, int square) {
   int found = -1;
-  for (uint32_t at = kChanges; *RomPtr(at) != kLast; at += kChangeSize) {
-    const uint8_t *c = RomPtr(at);
+  for (uint32_t at = kChanges; *MilRom(at) != kLast; at += kChangeSize) {
+    const uint8_t *c = MilRom(at);
     const int first = Word(c + 2);
     if (c[0] == part && square >= first && square < first + c[4] && Happened(c[1])) found = c[5] + square - first;
   }
@@ -79,8 +80,8 @@ static int Changed(int part, int square) {
 enum { kPaintedFlag = 0x11, kPainted = 2 };
 static const uint8_t *ColorsOf(int part, int set) {
   if (part == kPainted && Happened(kPaintedFlag)) part = kPartMillennium;
-  const int number = *RomPtr(kColorSets + kColorSetCount * part + set);
-  return RomPtr(kColors + kTileBytes * number);
+  const int number = *MilRom(kColorSets + kColorSetCount * part + set);
+  return MilRom(kColors + kTileBytes * number);
 }
 
 static uint32_t Color(int part, int palette, int index) {
@@ -109,7 +110,7 @@ static int SquareAt(const Map *m, const uint8_t *layer, int x, int y) {
 
 static void Square(const Map *m, const uint8_t *layer, int part, int x, int y, uint32_t *out, int stride) {
   const int square = SquareAt(m, layer, x, y), changed = Changed(part, square);
-  const uint8_t *tiles = changed < 0 ? m->square + 8 * square : RomPtr(kNewSquares + 8 * changed);
+  const uint8_t *tiles = changed < 0 ? m->square + 8 * square : MilRom(kNewSquares + 8 * changed);
   for (int i = 0; i < 4; i++)
     Tile(m, part, Word(tiles + 2 * i), out + (i >> 1) * kSide * stride + (i & 1) * kSide, stride);
 }
@@ -119,7 +120,7 @@ int MilWorldPicture_PartNumber(int x, int y) {
 }
 
 MilWorldPart MilWorldPicture_Part(int x, int y) {
-  const uint8_t *b = RomPtr(kBounds + 4 * PartOf(x, y));
+  const uint8_t *b = MilRom(kBounds + 4 * PartOf(x, y));
   const int above = y >= kHalf ? kHalf : 0;
   return (MilWorldPart){.left = b[2], .top = above + b[0], .right = b[3] - 1, .bottom = above + b[1] - 1};
 }
@@ -129,13 +130,13 @@ int MilWorldPicture_Ground(int x, int y) {
   if (x < 0 || x >= kMilWorldWidth || y < 0 || y >= kMilWorldHeight) return kMilGround_Blocked;
   const Map *m = MapOf(y);
   const int part = PartOf(x, y), square = SquareAt(m, m->far, x, y % kHalf) & (kKindCount - 1), changed = Changed(part, square);
-  return *RomPtr(changed < 0 ? Listed(kKinds, part) + square : kNewKinds + changed) & 0x0F;
+  return *(changed < 0 ? RomPtr(Listed(kKinds, part) + (uint32_t)square) : MilRom(kNewKinds + (uint32_t)changed)) & 0x0F;
 }
 
 uint32_t MilWorldPicture_State(void) {
   uint32_t state = Happened(kPaintedFlag), bit = 2;
-  for (uint32_t at = kChanges; *RomPtr(at) != kLast; at += kChangeSize, bit <<= 1)
-    if (Happened(*RomPtr(at + 1))) state |= bit;
+  for (uint32_t at = kChanges; *MilRom(at) != kLast; at += kChangeSize, bit <<= 1)
+    if (Happened(*MilRom(at + 1))) state |= bit;
   return state;
 }
 

@@ -61,7 +61,7 @@ bool MilMapPage_Press(MilKey key) {
     case kMilKey_Previous: Jump(-1); break;
     case kMilKey_Next: Jump(1); break;
     case kMilKey_Choose:
-      if (g_mil_config.auto_walk && s_map.at.here && MilWalk_Start(s_map.at.x, s_map.at.y)) s_map.at.pointing = false, MilBook_Close();
+      if (MilWalk_Enabled() && s_map.at.here && MilWalk_Start(s_map.at.x, s_map.at.y)) s_map.at.pointing = false, MilBook_Close();
       break;
     default: s_map.at.pointing = false; break;
   }
@@ -128,7 +128,7 @@ static void Info(MilPaint *p, float x, float bottom, float w, const char *what, 
   if (!s_map.at.here) snprintf(text, sizeof(text), "%s", s_map.world ? "You are not there" : "You are not on this floor");
   else if (length < 0) snprintf(text, sizeof(text), "%s", s_map.world || MilPlaces_Visited(s_map.at.x, s_map.at.y) ? "No known route" : "Not explored yet");
   else if (length == 0) snprintf(text, sizeof(text), "You are here");
-  else if (!g_mil_config.auto_walk) snprintf(text, sizeof(text), "%d step%s away", length, length == 1 ? "" : "s");
+  else if (!MilWalk_Enabled()) snprintf(text, sizeof(text), "%d step%s away", length, length == 1 ? "" : "s");
   else snprintf(text, sizeof(text), "%d step%s  \xC2\xB7  %s: go there", length, length == 1 ? "" : "s",
                 MilBook_PadThere() ? MilBook_PadName(true) : "Enter");
   Line(p, x, bottom, w, what, text, s_map.at.here && length > 0 ? MilTheme_Good() : MilTheme_Dim());
@@ -228,7 +228,7 @@ void MilMapPage_Draw(MilFrame *f, float x, float y, float w, float h) {
       way_x[i] = (uint8_t)at_x, way_y[i] = (uint8_t)at_y;
     }
   }
-  if (on && length > 0 && g_mil_config.auto_walk)
+  if (on && length > 0 && MilWalk_Enabled())
     view.route = way_x, view.route_y = way_y, view.route_length = length < kLongest ? length : kLongest;
   MilMap_DrawFloor(p, &view);
   Cursor(p, mx + mw / 2 + ((float)s_map.at.x - view.center_x) * cell, my + mh / 2 + ((float)s_map.at.y - view.center_y) * cell, cell);

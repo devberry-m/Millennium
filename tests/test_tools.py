@@ -1,5 +1,6 @@
 """Tests for the ROM tools. All input is synthetic."""
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -126,6 +127,28 @@ class FixStackGuard(unittest.TestCase):
         first, second = fix_stack_guard.widen(text).split("  L_8001_M1X1:")
         self.assertIn("0x1FFEu", first)
         self.assertIn("0x1FFDu", second)
+
+
+class AndroidAssets(unittest.TestCase):
+    def test_unpacked_source(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            asset = repo / 'fonts/sub/font'
+            asset.parent.mkdir(parents=True)
+            asset.touch()
+            with unittest.mock.patch('subprocess.check_output', side_effect=AssertionError('unexpected git call')):
+                self.assertEqual(build_android.tracked('fonts', repo), [asset])
+
+    def test_checkout_ignores_untracked_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            (repo / 'fonts').mkdir()
+            asset = repo / 'fonts/font'
+            asset.touch()
+            (repo / 'fonts/extra').touch()
+            subprocess.run(['git', 'init', '-q', folder], check=True)
+            subprocess.run(['git', '-C', folder, 'add', 'fonts/font'], check=True)
+            self.assertEqual(build_android.tracked('fonts', repo), [asset])
 
 
 class AndroidVersionCode(unittest.TestCase):

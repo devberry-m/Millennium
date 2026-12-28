@@ -8,6 +8,7 @@
 #include "game/foresight.h"
 #include "patches/nuzlocke.h"
 #include "remaster/ui.h"
+#include "rom/release.h"
 
 /* What the player may be told of things to come: where answers lead, toward Law or Chaos and in talks with demons. */
 
@@ -99,7 +100,7 @@ static int LevelNeeded(int number) {
 /* Whether its kind ever joins: the temperaments from 4 up have no way to ($19:D571). */
 static bool EverJoins(int number) {
   enum { kTemper = 0x19D571, kDemonSize = 32, kFirstUnwilling = 4 };
-  return number >= 0 && number < 0x100 && *RomPtr(kTemper + kDemonSize * (uint32_t)number) >> 4 < kFirstUnwilling;
+  return number >= 0 && number < 0x100 && *MilRom(kTemper + kDemonSize * (uint32_t)number) >> 4 < kFirstUnwilling;
 }
 
 static bool MayTellTalk(int number) {

@@ -52,14 +52,9 @@ if [ ! -f "$IMPL" ]; then
   exit 1
 fi
 
-# The ROM digests come from rom_identity.txt -- the same file the
-# build compiles in and tools/regen.sh verifies against -- so a revision bump
-# is one edit. stage_setup_host.sh already needs python3, so this does too.
-IDENTITY_TOOL="snesrecomp/tools/rom_identity.py"
+# stage_setup_host.sh already needs python3, so this does too.
 PYTHON=python3
 command -v "$PYTHON" >/dev/null 2>&1 && "$PYTHON" -c "" >/dev/null 2>&1 || PYTHON=python
-ROM_SHA256="$("$PYTHON" "$IDENTITY_TOOL" rom_identity.txt --get expected_sha256)"
-ROM_CRC32="$("$PYTHON" "$IDENTITY_TOOL" rom_identity.txt --get expected_crc32)"
 
 # The packager runs Python inside the staged tree and builds a Rust program.
 # Keep both from leaving this machine's folder names in the zip.
@@ -224,9 +219,7 @@ bash "$STAGER" \
   --exe-name millennium \
   --zip-prefix millennium \
   --display-name "Millennium" \
-  --rom-hint "the stock Japanese cartridge of Shin Megami Tensei II, without a copier header" \
-  --rom-sha256 "$ROM_SHA256" \
-  --rom-crc32 "$ROM_CRC32" \
+  --rom-hint "the stock Japanese cartridge of Shin Megami Tensei II (first release, Rev 1 or Rev 2)" \
   "${EXTRA[@]+"${EXTRA[@]}"}"
 
 # A zip that fails the scan must not be left where it could be uploaded.

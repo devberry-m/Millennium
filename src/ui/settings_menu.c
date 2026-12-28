@@ -82,7 +82,7 @@ static const char *ButtonName(Button button) {
 static const char *ButtonAbout(Button button) {
   switch (button) {
     case kButton_Sandbox:
-      if (s_menu.refused) return "Could not write your save to its file, so the sandbox cannot open.";
+      if (s_menu.refused) return "Could not save your game or read the sandbox file. The sandbox stayed closed.";
       return "Try Millennium with a ready-made save: the new champion of Valhalla at the Terminal, with a companion, six "
              "demons and an invitation to see Madam. It has its own saves, so yours stay as they are. This closes your "
              "current game, so save first.";

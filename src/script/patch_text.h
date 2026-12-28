@@ -19,7 +19,7 @@ bool MilPatchText_Message(const uint8_t *image, const MilMessage *message, char 
 
 /* A string at an address of the image, or NULL if there is no name. To be freed. */
 char *MilPatchText_String(const uint8_t *image, uint32_t address);
-/* The name whose Japanese the list at this address of the ROM points to. */
+/* The name whose Japanese the list at this address of the ROM points to. Both take addresses in its first release. */
 char *MilPatchText_Listed(const uint8_t *image, uint32_t list, int index);
 /* The name of the string at this address of the ROM. */
 char *MilPatchText_At(const uint8_t *image, uint32_t address);

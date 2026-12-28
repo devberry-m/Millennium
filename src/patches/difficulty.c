@@ -6,6 +6,7 @@
 #include "game/difficulty.h"
 #include "game/enemy_mind.h"
 #include "patches/arm.h"
+#include "rom/release.h"
 
 /* As in gameplay.c, everything here is worked out from the game's own memory, so that a loaded state or a rewound fight
  * goes on as it did before. And a hook may be called twice in a row, so each gives the same result again or leaves a
@@ -182,8 +183,9 @@ enum { kHookCount = sizeof(kHooks) / sizeof(*kHooks) };
 
 /* The one hook for all of them in recomp/bank3b.cfg. */
 uint32 MilHook_Difficulty(CpuState *cpu, uint32 pc24) {
+  const uint32 at = MilRelease_First(pc24 & 0x7FFFFF);
   for (int i = 0; i < kHookCount; i++)
-    if (kHooks[i].pc == (pc24 & 0x7FFFFF)) return kHooks[i].run(cpu, pc24);
+    if (kHooks[i].pc == at) return kHooks[i].run(cpu, pc24);
   return 0;
 }
 

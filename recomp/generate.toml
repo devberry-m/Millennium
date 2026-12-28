@@ -1,5 +1,4 @@
 schema = 1
-identity_file = "rom_identity.txt"
 cfg_roots = true
 # Charge compiled code for each memory access as it happens. The default charges
 # a whole block up front, which moves mid-frame scroll and HDMA writes by a line
@@ -9,6 +8,9 @@ region_paced = true
 # Make every compiled instruction an entry point, so a routine interrupted by
 # the end of a frame or by a task switch continues in compiled code.
 aot_resume = true
+
+# The ROM is any of the three releases; the hook below checks it. These files decide what comes out for which.
+inputs = ["recomp/releases.inc", "tools/releases.py", "tools/verify_rom.py"]
 
 # The recompiler reads this folder: the files here plus every routine and jump
 # table that the hook below finds in the ROM.
@@ -21,3 +23,7 @@ args = ["--rom", "{rom}", "--cfg-dir", "{project_root}/recomp", "--out-dir", "{c
 [[postprocess]]
 script = "tools/fix_stack_guard.py"
 args = ["--gen-dir", "{out_dir}"]
+
+[[postprocess]]
+script = "tools/releases.py"
+args = ["--rom", "{rom}", "--gen-dir", "{out_dir}"]

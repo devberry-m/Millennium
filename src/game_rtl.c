@@ -7,6 +7,8 @@
 
 #include "game_rtl.h"
 
+#include <string.h>
+
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
 #include "game/foresight.h"
@@ -23,12 +25,84 @@
 #include "patches/tasks.h"
 #include "remaster/log.h"
 #include "remaster/remaster.h"
+#include "rom/release.h"
 #include "ui/box.h"
 #include "ui/narrate.h"
 
+/* The Terminal clears a file, copies it, sums it and marks the last file across several frames.
+ * Between frames only the previous complete image may reach the host (including Android background
+ * saves and a console reset). Put the work in progress back only for the next guest frame. */
+enum { kSaveBytes = 2 * 0x1000 };
+static uint8_t s_partial[kSaveBytes];
+
+static bool WritingFile(uint32_t pc)
+{
+    pc = MilRelease_First(pc & 0x7FFFFF);
+    return (pc >= 0x2A8ECC && pc <= 0x2A8EF7) || (pc >= 0x2A94C7 && pc < 0x2A959B);
+}
+
+static bool InTerminalWrite(void)
+{
+    uint32_t pc;
+    bool wai;
+    snes_beam_frame_driver_get_position(&pc, &wai);
+    return WritingFile(pc);
+}
+
+/* After Yes the main task yields for one frame to erase the prompt. Its return addresses
+ * distinguish Yes ($03:B8FA) from No, and the Terminal ($2A:8EBB) from other questions.
+ * Restoring that frame would start a write without any further input. */
+static uint32_t Address(const uint8_t *low, uint8_t bank)
+{
+    return MilRelease_First((uint32_t)(low[0] | low[1] << 8 | bank << 16));
+}
+
+static bool SaveConfirmed(const uint8_t *ram)
+{
+    const int sp = ram[0x1914] | ram[0x1915] << 8;
+    return Address(ram + 0x190C, ram[0x1900]) == 0x2AA38D && sp <= 0x1F7F - 11 &&
+           Address(ram + sp + 2, ram[sp + 4]) == 0x03B8FA && Address(ram + sp + 9, ram[sp + 11]) == 0x2A8EBB;
+}
+
+static bool SnapshotAllowed(void)
+{
+    return RtlIsRollbackSave() || RtlIsRollbackLoad() || (!InTerminalWrite() && !SaveConfirmed(g_ram));
+}
+
+/* Each rollback point needs its own copy of the interrupted write. A zero length would
+ * signal failure to the host, so ordinary frames carry one empty byte. */
+static size_t PartialBound(void) { return sizeof(s_partial); }
+
+static size_t SavePartial(void *out, size_t capacity)
+{
+    const size_t size = InTerminalWrite() ? sizeof(s_partial) : 1;
+    if (capacity < size) return 0;
+    if (size == 1) *(uint8_t *)out = 0;
+    else memcpy(out, s_partial, size);
+    return size;
+}
+
+static int LoadPartial(const void *in, size_t size)
+{
+    if (!InTerminalWrite()) return size == 1;
+    if (size != sizeof(s_partial)) return 0;
+    memcpy(s_partial, in, size);
+    return 1;
+}
+
 void GameRunOneFrame(void)
 {
+    static uint8_t complete[kSaveBytes];
+    const bool files = g_sram && g_sram_size >= kSaveBytes;
+    if (files) {
+        memcpy(complete, g_sram, sizeof(complete));
+        if (InTerminalWrite()) memcpy(g_sram, s_partial, sizeof(s_partial));
+    }
     snes_beam_frame_driver_run_frame();
+    if (files && InTerminalWrite()) {
+        memcpy(s_partial, g_sram, sizeof(s_partial));
+        memcpy(g_sram, complete, sizeof(complete));
+    }
 }
 
 void GameDrawPpuFrame(void)
@@ -85,7 +159,20 @@ static void LoadState(struct SaveLoadInfo *sli, uint32_t version)
 static bool StateIsSound(const void *data, size_t size)
 {
     if (!snes_beam_frame_driver_state_preflight(data, size - MilStateTail_Size(data, size))) return false;
-    if (!RtlIsRollbackLoad()) MilRun_StateComes();
+    if (!RtlIsRollbackLoad()) {
+        /* Older snapshots can resume halfway through a write to a now protected slot.
+         * In the validated beam-frame-state-v2 header, magic and size precede the PC. */
+        uint32_t pc;
+        size_t wram;
+        const size_t guest = RtlSnapshotGuestLayout(NULL, &wram);
+        if (!guest || guest > size || size - guest < 3 * sizeof(pc) ||
+            wram > guest || guest - wram < sizeof(g_ram)) return false;
+        memcpy(&pc, (const uint8_t *)data + guest + 2 * sizeof(pc), sizeof(pc));
+        if (WritingFile(pc) || SaveConfirmed((const uint8_t *)data + wram)) return false;
+        /* It holds addresses in the code, and those are different in each release of the ROM. */
+        if (MilStateTail_Release(data, size) != MilRelease_Number()) return false;
+        MilRun_StateComes();
+    }
     return true;
 }
 
@@ -119,4 +206,8 @@ const RtlGameInfo kGameInfo = {
     .on_state_loaded = &OnStateLoaded,
     .snapshot_guard_identity = &snes_beam_frame_driver_state_identity,
     .snapshot_preflight = &StateIsSound,
+    .snapshot_allowed = &SnapshotAllowed,
+    .exec_state_bound = &PartialBound,
+    .exec_state_save = &SavePartial,
+    .exec_state_load = &LoadPartial,
 };

@@ -5,6 +5,7 @@
 /* Walks the party to a square of the floor or the map outdoors it is on, by pressing the buttons for it. It keeps to squares the party
  * knows and off those that do something to it, and any button of the player ends it. */
 
+bool MilWalk_Enabled(void);
 /* False if no way is known. */
 bool MilWalk_Start(int x, int y);
 /* Goes on to the last goal, after a fight for example. */

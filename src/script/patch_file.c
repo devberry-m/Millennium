@@ -7,6 +7,7 @@
 #include "common_rtl.h"
 #include "mod_runtime.h"
 #include "rom_patch.h"
+#include "rom/release.h"
 #include "script/file.h"
 #include "sha256.h"
 
@@ -85,6 +86,32 @@ const uint8_t *MilPatch_Stock(void) {
   return stock;
 }
 
+static uint8_t *At(uint8_t *image, uint32_t address) { return image + (address >> 16) * kBank + (address & 0x7FFF); }
+
+/* The patches were made for the first release and leave out what they do not change. So they need everything where that
+ * has it: each byte is brought to its old place, and so are the addresses in the two lists that are left in part. */
+static uint8_t *AsFirst(const uint8_t *stock) {
+  enum { kChoices = 0x00E341, kChoiceCount = 132, kMessages = 0x03B13B, kMessageTables = 7 };
+  uint8_t *first = stock ? malloc(kStockSize) : NULL;
+  if (!first) return NULL;
+  for (uint32_t bank = 0; bank < kStockSize / kBank; bank++)
+    for (uint32_t at = bank << 16 | 0x8000; at >> 16 == bank; at++) {
+      const uint32_t here = MilRelease_At(at);
+      *At(first, at) = here >> 16 == bank && here & 0x8000 ? stock[bank * kBank + (here & 0x7FFF)] : 0xFF;
+    }
+  for (uint32_t i = 0; i < kChoiceCount; i++) {
+    uint8_t *to = At(first, kChoices + 2 * i);
+    const uint32_t was = MilRelease_First((uint32_t)(to[0] | to[1] << 8));
+    to[0] = (uint8_t)was, to[1] = (uint8_t)(was >> 8);
+  }
+  for (uint32_t i = 0; i < kMessageTables; i++) {
+    uint8_t *to = At(first, kMessages + 3 * i);
+    const uint32_t was = MilRelease_First((uint32_t)(to[0] | to[1] << 8 | to[2] << 16));
+    to[0] = (uint8_t)was, to[1] = (uint8_t)(was >> 8);
+  }
+  return first;
+}
+
 static uint8_t *Load(MilPatch which) {
   const Patch *patch = &kPatches[which];
   MilPlayerFile file = Find(which);
@@ -95,8 +122,9 @@ static uint8_t *Load(MilPatch which) {
     if (!before) return free(file.data), MilPlayerFile_Refuse(patch->whose, "needs Aeon Genesis's too"), NULL;
     image = MilPatch_Apply(before, kMilPatchImageSize, file.data, file.size);
   } else {
-    const uint8_t *stock = MilPatch_Stock();
-    if (stock) image = MilPatch_Apply(stock, kStockSize, file.data, file.size);
+    uint8_t *first = AsFirst(MilPatch_Stock());
+    if (first) image = MilPatch_Apply(first, kStockSize, file.data, file.size);
+    free(first);
   }
   free(file.data);
   if (image) fprintf(stderr, "[millennium] script found: %s\n", patch->found);

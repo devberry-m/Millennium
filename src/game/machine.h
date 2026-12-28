@@ -10,7 +10,7 @@ enum { kMilMemory = 0x20000 };
 typedef struct MilMachine MilMachine;
 struct Interp816;
 
-/* Called before every instruction, with its address. It may change registers and where to go on; true stops. */
+/* Called before every instruction, with its address in the first release of the ROM. It may change registers and where to go on; true stops. */
 typedef bool (*MilMeet)(MilMachine *m, uint32_t at);
 
 /* Make it on the main thread; one thread at a time may use it after that. NULL if there is no memory for it. It lives
@@ -23,8 +23,11 @@ struct MilFix;
 void MilMachine_AlsoFix(MilMachine *m, const struct MilFix *more, int count);
 uint8_t *MilMachine_Ram(MilMachine *m);
 struct Interp816 *MilMachine_Cpu(MilMachine *m);
-/* Ready to go on in the middle of the game's code: no flags are set, and `sp` is where its stack is. */
+/* Ready to go on in the middle of the game's code, at an address of the first release: no flags are set, and `sp` is
+ * where its stack is. */
 void MilMachine_Reset(MilMachine *m, uint32_t at, uint16_t sp);
+/* Where it is, as an address of the ROM that runs. */
+uint32_t MilMachine_Here(MilMachine *m);
 /* False if it is still running after `most` instructions. It can go on from there. */
 bool MilMachine_Run(MilMachine *m, int most);
 /* Lets a routine called with JSL return without having run. */

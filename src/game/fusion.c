@@ -6,6 +6,7 @@
 #include "common_rtl.h"
 #include "game/ask.h"
 #include "patches/game_state.h"
+#include "rom/release.h"
 
 enum { kTwo = 0x04E505, kThree = 0x04EFAA, kWriteRecord = 0x3B8617, kInherit = 0x04F8EA };
 /* WRAM. */
@@ -17,7 +18,7 @@ enum {
 /* What the routine says about how it came to its answer. */
 enum { kAnyLevel = 0x20, kNearLevel = 0x40, kNotRefused = 0x80, kNear = 10 };
 
-static int LevelOf(int demon) { return *RomPtr(0x19D552 + (uint32_t)(demon * 32)); }
+static int LevelOf(int demon) { return *MilRom(0x19D552 + (uint32_t)(demon * 32)); }
 
 /* On the copy that was taken last. Gives the demon, or -1; `luck` is whether a random number was drawn. */
 static int Ask(int a, int b, int c, int *how, bool *luck) {
@@ -110,7 +111,7 @@ static bool Choosing(void) {
   static const uint16_t kReturns[] = {0xACC0, 0xACD5, 0xACE4, 0xACF9, 0xAD0E};
   for (int at = (g_ram[kStackAt] | g_ram[kStackAt + 1] << 8) + 1; at < kStackEnd; at++)
     for (size_t i = 0; g_ram[at + 2] == kBank && i < sizeof(kReturns) / sizeof(*kReturns); i++)
-      if ((g_ram[at] | g_ram[at + 1] << 8) == kReturns[i]) return true;
+      if ((uint16_t)MilRelease_First((uint32_t)(kBank << 16 | g_ram[at] | g_ram[at + 1] << 8)) == kReturns[i]) return true;
   return false;
 }
 

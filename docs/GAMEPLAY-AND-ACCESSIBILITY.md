@@ -29,8 +29,10 @@ them at once, for both your party and enemies.
 | Pressing **Y** in a battle spell or item list * | Freezes the game | Closes the list |
 | **Magnetite** drops on 12 demons * | 8x too high or too low | Matches their level and race |
 
-Items marked `*` were also patched by Atlus in a later revision of the cartridge. Their
-overflow fix still breaks above ~1000 attack; Millennium's does not.
+Items marked `*` were also patched by Atlus in Rev 1 or Rev 2 of the cartridge, as were
+**Dekaja**, **Rikaja**'s side, the enemy walls, **Saint's Flute** and **Auto-recover**. With such a
+ROM those stay mended when the option is off, and the option adds the rest. Atlus's overflow
+fix still breaks above ~1000 attack; Millennium's does not.
 
 With **Bug fixes** on, only your strongest affinity across all four armor slots applies
 against each damage type: drain beats reflect, which beats resist.

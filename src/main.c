@@ -11,6 +11,7 @@
 #include "game_rtl.h"
 #include "config/runtime_config.h"
 #include "patches/gameplay.h"
+#include "rom/accept.h"
 #ifdef __ANDROID__
 #include "ui/android.h"
 #endif
@@ -70,14 +71,20 @@ static void ConfigureLauncher(struct RecompLauncherCGameInfo *info)
 }
 #endif
 
-static const SnesDesktopHostGame kGameHost = {
+static void Shutdown(void)
+{
+#ifdef __ANDROID__
+    MilAndroid_Stop();
+#endif
+    MilCapture_Quit();
+}
+
+static SnesDesktopHostGame s_host = {
     .display_name        = "Millennium",
     .window_title        = "Millennium",
     .launcher_title      = "Millennium Launcher",
     .region              = SNESRECOMP_ROM_REGION,
     .rom_file            = SNESRECOMP_ROM_FILE,
-    .expected_sha256_hex = SNESRECOMP_ROM_EXPECTED_SHA256,
-    .expected_crc32_hex  = SNESRECOMP_ROM_EXPECTED_CRC32,
     .game_id             = SNESRECOMP_ROM_GAME_ID,
     .build_version       = SNES_GAME_VERSION,
     .game_info           = &kGameInfo,
@@ -86,6 +93,7 @@ static const SnesDesktopHostGame kGameHost = {
      * title without one. The path is exe-relative. */
     .sram_path           = "saves/save.srm",
     .after_config        = &MilConfig_Load,
+    .on_rom_loaded       = &MilAccept_Loaded,
     .before_run_frame    = &MilGameplay_BeforeFrame,
     .keep_pacing_debt    = &SoundIsShort,
     .present_frame       = &MilOverlay_Present,
@@ -97,7 +105,7 @@ static const SnesDesktopHostGame kGameHost = {
     .configure_launcher  = &ConfigureLauncher,
 #endif
     .secondary_view      = &MilSecond_View,
-    .on_shutdown         = &MilCapture_Quit,
+    .on_shutdown         = &Shutdown,
 };
 
 #ifndef __ANDROID__
@@ -108,5 +116,6 @@ int main(int argc, char **argv)
 #ifdef __ANDROID__
     MilAndroid_Start();
 #endif
-    return snesrecomp_desktop_main(&kGameHost, argc, argv);
+    MilAccept_Tell(&s_host);
+    return snesrecomp_desktop_main(&s_host, argc, argv);
 }

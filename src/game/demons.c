@@ -6,7 +6,9 @@
 #include "config/runtime_config.h"
 #include "game/ask.h"
 #include "game/places.h"
+#include "patches/bugfixes.h"
 #include "patches/demon_memory.h"
+#include "rom/release.h"
 #include "ui/script.h"
 
 /* ROM. */
@@ -25,7 +27,7 @@ enum { kLevel, kHp, kMp = 3, kStats = 5, kAlignment = 11, kAffinityRow = 13, kBl
        kDrop, kMoney, kCost, kGem = 29 };
 enum { kFirstLiving = 0xB2 /* these leave Magnetite, those before them gems */ };
 
-static const uint8_t *Row(int number) { return RomPtr(kDemonTable + (uint32_t)(number * kDemonSize)); }
+static const uint8_t *Row(int number) { return MilRom(kDemonTable + (uint32_t)(number * kDemonSize)); }
 
 bool MilDemon_Exists(int number) {
   return number >= 0 && number < kMilDemonsAndBosses && number != kMilDemons && Row(number)[kLevel];
@@ -35,7 +37,7 @@ bool MilDemon_Exists(int number) {
 static void Hurdles(uint32_t at, int *odds) {
   int lowest = 0;
   for (int i = 0; i < kHurdles; i++) {
-    const int hurdle = RomPtr(at)[i];
+    const int hurdle = MilRom(at)[i];
     odds[i] = hurdle < lowest ? 0 : hurdle + 1 - lowest;
     if (hurdle >= lowest) lowest = hurdle + 1;
   }
@@ -84,7 +86,7 @@ bool MilDemon_Read(int number, MilDemon *out) {
   const bool small = d[kMoney] & 0x80; /* the original looks at the scale for money in both cases */
   out->macca = 2 * Scaled(out->level, d[kMoney] >> 4, small);
   if (number >= kFirstLiving) out->magnetite =
-    Scaled(out->level, d[kMoney] & 15, g_mil_config.bugfixes ? d[kMoney] & 8 : small);
+    Scaled(out->level, d[kMoney] & 15, MilBugfixes_IsMended(kMilFault_Magnetite) ? d[kMoney] & 8 : small);
   else out->gem_permille = Permille(d[kGem] >> 4);
   out->drop_permille = Permille(d[kRewards] & 15);
   out->drop = out->drop_permille ? d[kDrop] : -1;
@@ -128,7 +130,7 @@ MilAffinity MilDemon_CodeTakes(int code) {
 static MilAffinity RowTakes(int row, int kind) {
   enum { kPlain = 8 };
   if (row < 0 || kind < 0 || kind >= kMilAttackKinds) return MilDemon_CodeTakes(kPlain);
-  const int two = RomPtr(kAffinities + (uint32_t)(row * kAffinitySize))[kind / 2];
+  const int two = MilRom(kAffinities + (uint32_t)(row * kAffinitySize))[kind / 2];
   return MilDemon_CodeTakes(kind & 1 ? two : two >> 4);
 }
 
@@ -143,21 +145,23 @@ void MilDemon_PersonTakes(int person, MilAffinity out[kMilAttackKinds]) {
     MilAsk_Memory()[kAttackKind] = (uint8_t)kind;
     const bool found = MilAsk_Call(kFindRow, 0, (uint16_t)(person * kRecordSize), NULL);
     const int answer = MilAsk_Memory()[kFound];
-    out[kind] = found && g_mil_config.bugfixes ? MilDemon_CodeTakes(answer) : RowTakes(found ? answer : -1, kind);
+    out[kind] = found && MilBugfixes_IsMended(kMilFault_Armor) ? MilDemon_CodeTakes(answer) : RowTakes(found ? answer : -1, kind);
   }
 }
 
 /* ---- Where it is met ---- */
 
+typedef enum Story { kBefore, kAfter, kNow } Story;
+
 /* The list of eight that waits in a place, or a part of the way between them, or NULL. */
-static const uint8_t *ListOf(bool outside, int place) {
+static const uint8_t *ListOf(bool outside, int place, Story story) {
   if (place < 0 || place >= (outside ? kOutsideCount : kZoneCount)) return NULL;
-  const uint8_t *zone = RomPtr((outside ? kOutsideZones : kZones) + (uint32_t)(place * kZoneSize));
+  const uint8_t *zone = MilRom((outside ? kOutsideZones : kZones) + (uint32_t)(place * kZoneSize));
   if (!zone[0]) return NULL;
-  const bool happened = g_ram[kFlags + zone[1] / 8] >> zone[1] % 8 & 1;
+  const bool happened = story == kAfter || (story == kNow && (g_ram[kFlags + zone[1] / 8] >> zone[1] % 8 & 1));
   const int group = zone[1] && !happened ? zone[3] : zone[2];
   if (group >= kGroupCount) return NULL;
-  return RomPtr(kLists + (uint32_t)(RomPtr(kGroups + 2 * (uint32_t)group)[1] * kListSize));
+  return MilRom(kLists + (uint32_t)(MilRom(kGroups + 2 * (uint32_t)group)[1] * kListSize));
 }
 
 /* Adds one that counts to a list that begins with the likeliest. */
@@ -175,15 +179,29 @@ static int Insert(MilMeeting *list, int count, int max, MilMeeting one) {
 static int Share(const uint8_t *list, int number) {
   int odds[kHurdles], share = 0;
   if (!list) return 0;
-  Hurdles((uint32_t)kLists + (uint32_t)(list - RomPtr(kLists)), odds);
+  Hurdles((uint32_t)kLists + (uint32_t)(list - MilRom(kLists)), odds);
   for (int i = 0; i < kHurdles; i++) if (list[kHurdles + i] == number) share += odds[i];
   return share;
 }
 static int Percent(int share) { return share * 100 / 256 ? (share * 100 + 128) / 256 : 1; }
 
-int MilDemon_MetAt(int x, int y, MilMeeting *out, int max) {
+/* Only encounters with a nonzero chance somewhere belong in the shuffle. */
+void MilDemon_MarkEncounters(bool present[kMilDemons + 1]) {
+  for (int outside = 0; outside <= 1; outside++)
+    for (int i = 0; i < (outside ? kOutsideCount : kZoneCount); i++)
+      for (int branch = 0; branch < 2; branch++) {
+        const uint8_t *list = ListOf(outside != 0, i, branch ? kAfter : kBefore);
+        if (!list) continue;
+        int odds[kHurdles];
+        Hurdles(kLists + (uint32_t)(list - MilRom(kLists)), odds);
+        for (int k = 0; k < kHurdles; k++)
+          if (odds[k]) present[list[kHurdles + k]] = true;
+      }
+}
+
+int MilDemon_MetAtStart(int x, int y, MilMeeting *out, int max) {
   const int area = MilPlaces_Used(x, y) ? MilPlaces_Area(x, y) : kMilNoArea;
-  const uint8_t *list = area < 0 ? NULL : ListOf(false, area & 0x7F);
+  const uint8_t *list = area < 0 ? NULL : ListOf(false, area & 0x7F, kBefore);
   int count = 0;
   for (int i = 0; list && i < kHurdles; i++) {
     const int number = list[kHurdles + i], share = Share(list, number);
@@ -231,11 +249,11 @@ int MilDemon_Homes(int number, MilHome *out, int max) {
   const int *area = PlacesOnMap();
   int count = 0;
   for (int i = 0; i < kZoneCount; i++) {
-    const int share = area[i] < 0 || !MilPlaces_Name(area[i]) ? 0 : Share(ListOf(false, i), number);
+    const int share = area[i] < 0 || !MilPlaces_Name(area[i]) ? 0 : Share(ListOf(false, i, kNow), number);
     if (share) count = AddHome(out, count, max, (MilHome){area[i], Percent(share)});
   }
   for (int i = 0; i < kOutsideCount; i++) {
-    const int share = Share(ListOf(true, i), number);
+    const int share = Share(ListOf(true, i, kNow), number);
     if (share) count = AddHome(out, count, max, (MilHome){kMilOutside, Percent(share)});
   }
   return count;

@@ -49,6 +49,8 @@ set(MIL_SOURCES
     src/game_rtl.c
     src/config/options.c
     src/config/runtime_config.c
+    src/rom/accept.c
+    src/rom/release.c
     src/gfx/hd_sprites.c
     src/gfx/layers.c
     src/gfx/soften.c
@@ -161,10 +163,9 @@ else()
     endif()
 endif()
 
-# ROM identity. rom_identity.txt is the one place the digests live: the build
-# turns it into snesrecomp_rom_identity.h (SNESRECOMP_ROM_EXPECTED_SHA256 and
-# friends) for src/main.c, and tools/regen.sh, scripts/package_release.sh and
-# the release workflow read the same file. A revision bump is one edit there.
+# ROM identity. rom_identity.txt names the game and its first release for the
+# framework's tools. recomp/releases.inc has the digests of all three releases,
+# for the program and for ours. tests/test_releases.py holds them together.
 snesrecomp_rom_identity(millennium ${CMAKE_SOURCE_DIR}/rom_identity.txt)
 
 # Generated recompiler output. Not committed: it is derived from a copyrighted
@@ -177,6 +178,9 @@ snesrecomp_rom_identity(millennium ${CMAKE_SOURCE_DIR}/rom_identity.txt)
 # still a hard error (the framework owns the message).
 set(MIL_GEN_DIR "${CMAKE_SOURCE_DIR}/src/gen" CACHE PATH
     "Generated C from tools/regen.sh; use its --out-dir to keep it elsewhere")
+if(EXISTS "${MIL_GEN_DIR}/dispatch_v2.c" AND NOT EXISTS "${MIL_GEN_DIR}/built_from_v2.c")
+  message(FATAL_ERROR "The generated code in ${MIL_GEN_DIR} is older than this source. Run tools/regen.sh again.")
+endif()
 snesrecomp_target_generated_code(millennium ${MIL_GEN_DIR})
 
 # The mod catalog. The framework stages these packages beside the executable, on

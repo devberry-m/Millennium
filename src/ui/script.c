@@ -6,13 +6,14 @@
 
 #include "common_rtl.h"
 #include "config/runtime_config.h"
+#include "rom/release.h"
 #include "script/patch_file.h"
 #include "script/patch_text.h"
 #include "ui/cells.h"
 
 static const struct Table {
   const char *name;
-  uint32_t pointers; /* 16-bit, into their own bank */
+  uint32_t pointers; /* 16-bit, into their own bank; in the first release of the ROM */
   int count;
 } kTables[] = {
   {"", 0, 0}, {"demon", 0x04B842, 311}, {"race", 0x04B6E4, 43}, {"item", 0x00ED71, 300}, {"skill", 0x00E85B, 160},
@@ -22,7 +23,7 @@ enum { kTableCount = sizeof(kTables) / sizeof(kTables[0]) };
 
 typedef struct Name {
   MilThing thing;
-  int number;           /* in its table, or where the string is */
+  int number;           /* in its table, or where the string is in the first release */
   int length;
   uint16_t cells[24];
   uint8_t code[24];     /* as stored, up to $FF */
@@ -55,7 +56,7 @@ static uint16_t Cell(uint8_t code) {
   if (!code) return kMilBlank;
   if (code < 0x9B || code >= kMilBlank + 0x0F) return code;
   if (code == 0xCD) return kU | kVoiced;
-  return code < 0xC3 ? Rom(kUnmarked + code - 0x9B) | kVoiced : Rom(kUnmarkedHalf + code - 0xC3) | kHalfVoiced;
+  return code < 0xC3 ? *MilRom(kUnmarked + code - 0x9B) | kVoiced : *MilRom(kUnmarkedHalf + code - 0xC3) | kHalfVoiced;
 }
 
 /* ---- Loading ---- */
@@ -112,7 +113,7 @@ static void AddLine(char *line) {
   }
   if (s_name_count >= kMaxNames) return;
   if (sscanf(line, "text.%6x", &number) == 1) {
-    AddName(kMilThing_Text, (int)number, number, english);
+    AddName(kMilThing_Text, (int)number, MilRelease_At(number), english);
     return;
   }
   for (int i = 1; i < kTableCount; i++) {
@@ -120,7 +121,7 @@ static void AddLine(char *line) {
     if (strncmp(line, kTables[i].name, size) || line[size] != '.') continue;
     const int entry = (int)strtol(line + size + 1, NULL, 16);
     if (entry < 0 || entry >= kTables[i].count) continue;
-    const uint32_t at = kTables[i].pointers + 2 * (uint32_t)entry;
+    const uint32_t at = MilRelease_At(kTables[i].pointers + 2 * (uint32_t)entry);
     AddName((MilThing)i, entry, (at & 0xFF0000) | Rom(at) | (uint32_t)Rom(at + 1) << 8, english);
   }
 }
@@ -137,7 +138,7 @@ static void ReadPatch(MilPatch patch, MilScript script) {
   MilPatchText_Begin(image);
   for (int i = 0; i < s_piece_count;) {
     const int number = s_pieces[i].number;
-    const MilMessage *m = MilMessage_Get(number);
+    const MilMessage *m = MilMessage_First(number);
     char *english[kMilMessagePieces];
     const bool found = m && MilPatchText_Message(image, m, english);
     for (; i < s_piece_count && s_pieces[i].number == number; i++)
@@ -332,14 +333,16 @@ void MilScript_Who(uint32_t who, char *out, size_t size) {
 int MilScript_RaceOf(uint32_t demon) {
   enum { kFirsts = 0x04ADCD, kOthers = 0x04AD96, kRaces = 43 };
   int race = 0;
-  if (demon >= 0x100) return Rom(kOthers + (demon & 0xFF));
-  while (race < kRaces - 1 && demon != 0xFF && demon >= Rom(kFirsts + (uint32_t)race)) race++;
+  if (demon >= 0x100) return *MilRom(kOthers + (demon & 0xFF));
+  while (race < kRaces - 1 && demon != 0xFF && demon >= *MilRom(kFirsts + (uint32_t)race)) race++;
   return race;
 }
 
 /* ---- Messages ---- */
 
+/* The English is kept by the numbers of the first release. */
 static const Piece *FindPiece(int number, int piece) {
+  MilMessage_FirstPiece(&number, &piece);
   const Piece key = {.number = (uint16_t)number, .piece = (uint8_t)piece};
   return bsearch(&key, s_pieces, (size_t)s_piece_count, sizeof(*s_pieces), ComparePieces);
 }
@@ -347,7 +350,7 @@ static const Piece *FindPiece(int number, int piece) {
 /* The race of a demon is a message of its own. */
 static int RaceMessage(uint32_t demon) {
   enum { kRaceMessages = 0x03D530 };
-  const uint32_t at = kRaceMessages + 2 * (uint32_t)MilScript_RaceOf(demon);
+  const uint32_t at = MilRelease_At(kRaceMessages + 2 * (uint32_t)MilScript_RaceOf(demon));
   return Rom(at) | Rom(at + 1) << 8;
 }
 
@@ -427,10 +430,10 @@ typedef struct Writing {
 enum { kSmallMark = 0x9B, kWideMark = 0x9C, kHalfMark = 0x9D, kFirstWide = 0x37, kVoicedBit = 0x2000, kHalfVoicedBit = 0x1000,
        kLetterGap = 3, kDigits = 1 /* the character for 0 */ };
 
-int MilScript_LetterWidth(int code) { return Rom(0x0FF55F + (uint32_t)code) & 15; }
+int MilScript_LetterWidth(int code) { return *MilRom(0x0FF55F + (uint32_t)code) & 15; }
 
 void MilScript_LetterPicture(int code, uint16_t *lines) {
-  for (uint32_t i = 0, at = 0x0F955F + 24 * (uint32_t)code; i < kMilLetterHeight; i++)
+  for (uint32_t i = 0, at = MilRelease_At(0x0F955F + 24 * (uint32_t)code); i < kMilLetterHeight; i++)
     lines[i] = (uint16_t)(Rom(at + 2 * i) | Rom(at + 2 * i + 1) << 8);
 }
 
@@ -492,7 +495,7 @@ static bool PutInsert(Writing *w, const MilSaying *saying, MilInsert insert) {
   switch (insert) {
     case kMilInsert_Race: case kMilInsert_Race2: return PutCodes(w, saying, RaceMessage(value), 0, NULL);
     case kMilInsert_Stat: {
-      const uint32_t at = 0x03DEBE + 2 * value;
+      const uint32_t at = MilRelease_At(0x03DEBE + 2 * value);
       return value < 6 && PutCodes(w, saying, Rom(at) | Rom(at + 1) << 8, 0, NULL);
     }
     case kMilInsert_Item: return PutNameOf(w, kMilThing_Item, (int)value);
@@ -508,7 +511,7 @@ static bool PutInsert(Writing *w, const MilSaying *saying, MilInsert insert) {
     case kMilInsert_Demon: case kMilInsert_Demon2: return PutWho(w, value & 0x1FF);
     case kMilInsert_Leader: /* and the others ($03:D781) */
       if (!PutWho(w, value)) return false;
-      PutName(w, RomPtr(0x03D792), 8);
+      PutName(w, MilRom(0x03D792), 8);
       return true;
     default: return PutWho(w, value);
   }

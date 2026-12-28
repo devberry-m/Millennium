@@ -6,6 +6,7 @@
 #include "config/runtime_config.h"
 #include "patches/game_state.h"
 #include "remaster/ui.h"
+#include "rom/release.h"
 #include "ui/script.h"
 
 /* Giving somebody a name ($04:DD1B): all the letters at once, of which the original shows four rows at a time. */
@@ -22,7 +23,7 @@ static bool Inside(uint32_t at) { return (at >= 0x04DD5F && at <= 0x04DD8A) || (
 static bool Asks(void) {
   if (Inside(MilGameState_WaitsAt())) return true;
   for (int s = (g_ram[kStackAt] | g_ram[kStackAt + 1] << 8) + 1; s < kStackEnd; s++)
-    if (Inside((uint32_t)(g_ram[s] | g_ram[s + 1] << 8 | g_ram[s + 2] << 16))) return true;
+    if (Inside(MilRelease_First((uint32_t)(g_ram[s] | g_ram[s + 1] << 8 | g_ram[s + 2] << 16)))) return true;
   return false;
 }
 
@@ -39,7 +40,7 @@ static bool Read(Naming *n) {
   return true;
 }
 
-static int Letter(int row, int column) { return *RomPtr(kLetters + (uint32_t)(row * kColumns + column)); }
+static int Letter(int row, int column) { return *MilRom(kLetters + (uint32_t)(row * kColumns + column)); }
 
 bool MilUi_Naming(MilFrame *f) {
   enum { kHead = 104, kBox = 72, kBoxGap = 10, kTop = 250, kFoot = 26, kGroups = 3, kPad = 22 };

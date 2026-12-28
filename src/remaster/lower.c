@@ -318,7 +318,7 @@ void MilLower_Tap(float x, float y) {
     else if (!stands_still) MilTap_Start(t->tap, t->at_once || MilTap_IsChosen(t->tap));
     return;
   }
-  if (stands_still || !s_low.idle || !g_mil_config.auto_walk || s_low.map.w <= 0 ||
+  if (stands_still || !s_low.idle || !MilWalk_Enabled() || s_low.map.w <= 0 ||
       !SquareAt(x, y, &square_x, &square_y)) return;
   if (!MilWalk_Start(square_x, square_y)) MilUi_Notify("No known route", MilTheme_Dim());
 }

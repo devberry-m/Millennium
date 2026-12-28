@@ -1,5 +1,6 @@
 #include "patches/run.h"
 
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -157,12 +158,20 @@ static void WriteThrough(void) {
 }
 
 /* What the disk does not know yet. */
-static struct { bool files, autosave, told; int pause; } s_store;
+static struct {
+  bool files, autosave, told;
+  int pause;
+  char path[RTL_SAVE_PATH_MAX];
+  Run run;
+} s_store;
 
 static void StoreFiles(void) {
   if (RtlSpeculativeFrame()) return;
   if (File(0) || File(1)) s_store.files = true;
-  s_store.autosave = true, s_store.pause = 0;
+  s_store.autosave = g_config.autosave;
+  s_store.pause = 0;
+  s_store.run = *Now();
+  RtlSaveSlotPath(0, s_store.path, sizeof(s_store.path));
 }
 
 /* A state of this moment, in place of the one there. False if it could not be written, and the old one is still there. */
@@ -175,28 +184,36 @@ static bool WriteState(const char *path) {
   return written;
 }
 
-static bool Exists(const char *path) {
+/* Only replace an existing autosave. A failed open can also mean a temporary storage error. */
+static bool UpdateState(const char *path) {
+  if (!path[0]) return false;
   FILE *file = fopen(path, "rb");
-  if (file) fclose(file);
-  return file != NULL;
+  if (!file) return errno == ENOENT;
+  fclose(file);
+  return WriteState(path);
 }
 
-/* The framework writes the save files and the autosave when the program ends, and a program can end without that. The
- * next start would then load the autosave of the time before, which knows nothing of what has just happened. */
+/* Persist the two changes independently. In particular, before the first Terminal save an old
+ * autosave is the only recovery point. Keep it until a replacement succeeds. */
 void MilRun_Store(void) {
   enum { kAgain = 300 };
   if ((!s_store.files && !s_store.autosave) || RtlSpeculativeFrame() || (s_store.pause && s_store.pause--)) return;
-  const bool files = s_store.files;
-  if (files && !RtlTryWriteSram()) {
-    if (!s_store.told) MilUi_Notify("Your save file could not be written. Trying again.", MilTheme_Bad());
-    s_store.told = true, s_store.pause = kAgain;
-    return;
-  }
-  s_store.files = s_store.autosave = s_store.told = false;
   char path[RTL_SAVE_PATH_MAX];
   RtlSaveSlotPath(0, path, sizeof(path));
-  if (!g_config.autosave || !path[0] || !Exists(path) || WriteState(path)) return;
-  if (files) remove(path); /* the save file goes on from there; without one, an old state is better than nothing */
+  if (strcmp(path, s_store.path)) { /* changed save root, e.g. entering the sandbox */
+    s_store.files = s_store.autosave = s_store.told = false;
+    return;
+  }
+  if (s_store.files && RtlTryWriteSram()) s_store.files = false;
+  if (!s_store.files && s_store.autosave &&
+      (!g_config.autosave || !IsNow(&s_store.run) || UpdateState(path))) s_store.autosave = false;
+  if (!s_store.files && !s_store.autosave) {
+    s_store.told = false;
+    return;
+  }
+  if (!s_store.told) MilUi_Notify(s_store.files ? "Your save file could not be written. Trying again."
+                                               : "Autosave failed. Trying again.", MilTheme_Bad());
+  s_store.told = true, s_store.pause = kAgain;
 }
 
 static void End(Run *run) { run->flags = (uint8_t)((run->flags & ~kFlag_Nuzlocke) | kFlag_Left); }
@@ -299,10 +316,11 @@ void MilRun_BeginNuzlocke(void) {
   MilUi_Notify("Nuzlocke run started", MilTheme_Gold());
 }
 
-static bool s_started;
+static bool s_resuming;
+
+void MilRun_Resuming(bool on) { s_resuming = on; }
 
 void MilRun_Update(void) {
-  s_started = true;
   if (MilGameState_IsNone()) TakeOver(NULL);
   if (MilRun_IsOn() && g_mil_config.nuzlocke) MilRun_BeginNuzlocke();
 }
@@ -331,7 +349,7 @@ static const Run *Kept(int file) {
 /* The files of a run stay as they are, or a state would bring back whom it has lost. Runs that only the state knows go
  * on as standard games, unless there is nothing yet that they could go back behind. */
 static void KeepFiles(void) {
-  const bool known = s_started || Kept(0) || Kept(1);
+  const bool known = !s_resuming || Kept(0) || Kept(1);
   for (int i = 0; s_kept && i < kFiles; i++) {
     uint8_t *file = AnyFile(i);
     const Run *saved = Kept(i);
@@ -354,8 +372,7 @@ void MilRun_StateLoaded(void) {
   KeepFiles();
   const bool behind = IsBehindFiles();
   s_kept = false;
-  /* Before the first frame, the program goes on where it was left. */
-  if (!MilRun_IsNuzlocke() || (!s_started && !behind)) return;
+  if (!MilRun_IsNuzlocke() || (s_resuming && !behind)) return;
   EndCopy(Now());
   MilUi_Notify("Loaded from a save state: now a standard game", MilTheme_Dim());
 }

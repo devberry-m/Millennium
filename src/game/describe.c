@@ -7,6 +7,8 @@
 
 #include "common_rtl.h"
 #include "config/runtime_config.h"
+#include "patches/bugfixes.h"
+#include "rom/release.h"
 #include "ui/script.h"
 
 /* ROM: records of what is worn, of what is used and of skills, and the messages the game explains them with. */
@@ -31,7 +33,7 @@ enum { kType = 0x3005, kAppraisal = 0x3009, kSpellType = 0x3017, kFirstStat = 0x
 static const char *const kStat[6] = {"Strength", "Wisdom", "Magic", "Vitality", "Speed", "Luck"};
 static const char *const kShortStat[6] = {"Str", "Wis", "Mag", "Vit", "Spd", "Luck"};
 
-static int Rom(uint32_t at) { return *RomPtr(at); }
+static int Rom(uint32_t at) { return *MilRom(at); }
 static int RomWord(uint32_t at) { return Rom(at) | Rom(at + 1) << 8; }
 static int Nibble(uint32_t table, int index) { return (Rom(table + (uint32_t)index / 2) >> (index & 1 ? 0 : 4) & 15) - 1; }
 
@@ -126,6 +128,19 @@ static void AddLine(char *line) {
   }
 }
 
+/* What has to be mended for the other sentence to be true. */
+static MilFault FaultOf(bool skill, int index) {
+  if (!skill) return kMilFault_Armor;
+  switch (index) {
+    case 0x1F: case 0x26: return kMilFault_Accuracy;
+    case 0x21: return kMilFault_Dekaja;
+    case 0x22: return kMilFault_Rikaja;
+    case 0x57: case 0x58: return kMilFault_Breath;
+    case 0x59: case 0x5A: return kMilFault_Walls;
+    default: return kMilFault_Judgment;
+  }
+}
+
 static bool Sentence(char (*table)[kSentence], int index, char *out, size_t size) {
   static bool loaded;
   if (!loaded) {
@@ -136,7 +151,7 @@ static bool Sentence(char (*table)[kSentence], int index, char *out, size_t size
     if (f) fclose(f);
   }
   char (*fixed)[kSentence] = table == s_items ? s_fixed_items : s_fixed_skills;
-  if (g_mil_config.bugfixes && *fixed[index]) table = fixed;
+  if (*fixed[index] && MilBugfixes_IsMended(FaultOf(table == s_skills, index))) table = fixed;
   snprintf(out, size, "%s", table[index]);
   return *out != 0;
 }

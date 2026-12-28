@@ -5,6 +5,7 @@
 #include "common_rtl.h"
 #include "game/demons.h"
 #include "gfx/unpack.h"
+#include "rom/release.h"
 
 /* ROM. Sheets are packed and hold 64 tiles; a list gives the address of each. */
 enum {
@@ -53,7 +54,7 @@ static void ReadColors(uint32_t from, Look *look) {
 }
 
 static void ReadSheet(uint32_t list, int sheet, uint8_t *to) {
-  const uint32_t at = list + 3 * (uint32_t)sheet;
+  const uint32_t at = MilRelease_At(list + 3 * (uint32_t)sheet);
   MilUnpack((uint32_t)Word(at) | (uint32_t)RomPtr(at)[2] << 16, to, kSheetSize);
 }
 
@@ -67,14 +68,14 @@ static void ReadLook(int demon, Look *look) {
   look->left = kUsualLeft, look->top = kUsualTop, look->first_tile = kUpperTiles;
   if (demon == kLast || demon == kLastAfter) {
     look->map = true;
-    MilUnpack(kLastTiles, look->tiles, sizeof(look->tiles));
-    MilUnpack(kLastMaps, look->maps, sizeof(look->maps));
-    ReadColors(kLastPalettes + 32 * (uint32_t)(demon - kLast), look);
+    MilUnpack(MilRelease_At(kLastTiles), look->tiles, sizeof(look->tiles));
+    MilUnpack(MilRelease_At(kLastMaps), look->maps, sizeof(look->maps));
+    ReadColors(MilRelease_At(kLastPalettes + 32 * (uint32_t)(demon - kLast)), look);
     return;
   }
   const bool boss = demon >= kBosses && demon < kBossesEnd;
   const int row = boss ? demon - kBosses : demon < kBosses ? demon : demon - kBossesEnd + kBosses;
-  uint32_t at = boss ? kBossLooks + (uint32_t)(row * kBossLookSize) : kLooks + (uint32_t)(row * kLookSize);
+  uint32_t at = MilRelease_At(boss ? kBossLooks + (uint32_t)(row * kBossLookSize) : kLooks + (uint32_t)(row * kLookSize));
   ReadSheets(Word(at), look->tiles);
   if (boss) {
     enum { kUriel = 0x10F, kRaphael = 0x110 }; /* they name two more sheets that belong to others */
@@ -82,20 +83,20 @@ static void ReadLook(int demon, Look *look) {
     if (Word(at) && demon != kUriel && demon != kRaphael)
       ReadSheets(Word(at), look->tiles + 2 * kSheetSize), look->first_tile = 0;
   }
-  ReadColors(kPalettes + (uint32_t)(Word(at + 2) & 0xFFF) * 32, look);
+  ReadColors(MilRelease_At(kPalettes + (uint32_t)(Word(at + 2) & 0xFFF) * 32), look);
   for (int i = 0; i < 2; i++) look->animation[i] = Word(at + 4 + 2 * (uint32_t)i);
 }
 
 /* Someone in a scene, 32 across and most of them 64 high. */
 static void ReadFigure(int figure, int height, Look *look) {
   enum { kFigureWidth = 32 };
-  const uint32_t at = kFigures + (uint32_t)(figure * kFigureSize);
+  const uint32_t at = MilRelease_At(kFigures + (uint32_t)(figure * kFigureSize));
   memset(look, 0, sizeof(*look));
   for (int i = 0; i < kFigureSheetCount; i++) {
     const int sheet = RomPtr(at + 4 + (uint32_t)i)[0];
     if (sheet != kNoSheet) ReadSheet(kFigureSheets, sheet, look->tiles + i * kSheetSize);
   }
-  ReadColors(kFigurePalettes + (uint32_t)(Word(at + 2) & 0x7FF) * 32, look);
+  ReadColors(MilRelease_At(kFigurePalettes + (uint32_t)(Word(at + 2) & 0x7FF) * 32), look);
   look->animation[0] = Word(at), look->first_tile = kUpperTiles;
   look->left = (kWidth - kFigureWidth) / 2, look->top = kUsualTop + kUsualHeight - height;
 }

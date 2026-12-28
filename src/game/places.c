@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "common_rtl.h"
+#include "rom/release.h"
 #include "ui/script.h"
 
 /* ROM: the grid with a word for each square, the areas with a word for every four by four, the place names, and the
@@ -22,7 +23,7 @@ enum { kTurner = 1, kHole = 5, kWarp = 6, kStairsUp = 8, kStairsDown = 9, kLift 
 
 static const int kStep[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
 
-static int Rom(uint32_t at) { return *RomPtr(at); }
+static int Rom(uint32_t at) { return *MilRom(at); }
 static bool Inside(int x, int y) { return x >= 0 && y >= 0 && x < kMilMapWidth && y < kMilMapHeight; }
 
 static int Square(int x, int y) {
@@ -73,7 +74,7 @@ static const char *NameBy(const char *(*script)(MilThing thing, int number), int
   const int name = MilPlaces_NameNumber(area);
   if (name < 0) return NULL;
   const uint32_t at = kNames + 2 * (uint32_t)name;
-  return script(kMilThing_Text, kNamesBank | Rom(at) | Rom(at + 1) << 8);
+  return script(kMilThing_Text, (int)MilRelease_First((uint32_t)(kNamesBank | Rom(at) | Rom(at + 1) << 8)));
 }
 
 const char *MilPlaces_Name(int area) { return NameBy(MilScript_NameOf, area); }

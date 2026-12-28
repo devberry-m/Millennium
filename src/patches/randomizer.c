@@ -9,6 +9,7 @@
 #include "game/demons.h"
 #include "game/places.h"
 #include "patches/run.h"
+#include "rom/release.h"
 #include "script/patch_file.h"
 
 /* ROM. */
@@ -82,8 +83,8 @@ static struct {
 
 static void ReadItems(void) {
   for (int i = 0; i < kItems; i++) {
-    const uint8_t *price = RomPtr(kPrices + 2 * (uint32_t)i);
-    const bool cursed = i < kFirstUsed && (*RomPtr(kItemRecords + kItemSize * (uint32_t)i + kItemCurse) & 0xF0) == 0xF0;
+    const uint8_t *price = MilRom(kPrices + 2 * (uint32_t)i);
+    const bool cursed = i < kFirstUsed && (*MilRom(kItemRecords + kItemSize * (uint32_t)i + kItemCurse) & 0xF0) == 0xF0;
     memset(&s_items[i], 0, sizeof(s_items[i]));
     s_items[i].price = 10 * (price[0] | price[1] << 8);
     s_items[i].sort = SortOf(i);
@@ -133,8 +134,8 @@ static int SomeIncense(void) { return kFirstIncense + Below(kIncenses); }
 static int LevelOfMet(int x, int y) {
   MilMeeting met[kMet];
   int sum = 0, chances = 0;
-  for (int i = MilDemon_MetAt(x, y, met, kMet) - 1; i >= 0; i--) {
-    sum += *RomPtr(kDemons + (uint32_t)met[i].number * kDemonSize + kDemonLevel) * met[i].chance;
+  for (int i = MilDemon_MetAtStart(x, y, met, kMet) - 1; i >= 0; i--) {
+    sum += *MilRom(kDemons + (uint32_t)met[i].number * kDemonSize + kDemonLevel) * met[i].chance;
     chances += met[i].chance;
   }
   return chances ? sum / chances : 0;
@@ -155,7 +156,7 @@ static void Boxes(int number) {
   uint8_t *treasures[kMostBoxes];
   int count = 0;
   for (int i = 0; i < kMostBoxes; i++) {
-    uint8_t *box = RomPtr(kBoxes + (uint32_t)i * kBoxSize);
+    uint8_t *box = MilRom(kBoxes + (uint32_t)i * kBoxSize);
     if (box[0] == 0xFF) break;
     const int item = box[kBoxItem];
     if ((box[kBoxKind] & 15) != kBox_Item || IsNeeded(item)) continue;
@@ -178,7 +179,7 @@ static void Boxes(int number) {
 
 static void Drops(int number) {
   for (int i = 1; i < kDemonCount; i++) {
-    uint8_t *demon = RomPtr(kDemons + (uint32_t)i * kDemonSize);
+    uint8_t *demon = MilRom(kDemons + (uint32_t)i * kDemonSize);
     const int item = demon[kDrop];
     if (!(demon[kDropChance] & 15) || IsNeeded(item) || IsTreasure(item)) continue;
     Begin(number, 3, i);
@@ -188,9 +189,9 @@ static void Drops(int number) {
 
 /* The items on sale there, and how many. NULL for a list that a shop before it has already: some share one. */
 static uint8_t *Shop(int shop, int *count) {
-  const uint8_t *at = RomPtr(kShops + (uint32_t)shop * 2);
+  const uint8_t *at = MilRom(kShops + (uint32_t)shop * 2);
   for (int i = 0; i < shop; i++) {
-    const uint8_t *before = RomPtr(kShops + (uint32_t)i * 2);
+    const uint8_t *before = MilRom(kShops + (uint32_t)i * 2);
     if (before[0] == at[0] && before[1] == at[1]) return *count = 0, NULL;
   }
   uint8_t *list = RomPtr(kShopBank | at[0] | at[1] << 8);
@@ -242,7 +243,7 @@ static int Gap(int level) {
   return gap < kMost ? gap : kMost;
 }
 
-static uint8_t *Met(int group, int place) { return RomPtr(kMeetings + (uint32_t)(group * kMeetingSize + kMet + place)); }
+static uint8_t *Met(int group, int place) { return MilRom(kMeetings + (uint32_t)(group * kMeetingSize + kMet + place)); }
 
 /* Everybody who is met by chance somewhere trades places with somebody of about the same level. So all of them can
  * still be met. */
@@ -251,12 +252,11 @@ static void Demons(int number) {
   uint8_t instead[kDemonCount + 1];
   int row[kDemonCount], level[kDemonCount], length = 0;
   bool there[kDemonCount + 1] = {false};
-  for (int i = 0; i < kMeetingCount; i++)
-    for (int k = 0; k < kMet; k++) there[*Met(i, k)] = true;
+  MilDemon_MarkEncounters(there);
   instead[kDemonCount] = kDemonCount;
   for (int i = 0; i < kDemonCount; i++) {
     instead[i] = (uint8_t)i;
-    level[i] = RomPtr(kDemons + (uint32_t)i * kDemonSize)[kDemonLevel];
+    level[i] = MilRom(kDemons + (uint32_t)i * kDemonSize)[kDemonLevel];
     if (!there[i] || !level[i]) continue;
     int at = length++;
     for (; at > 0 && level[row[at - 1]] > level[i]; at--) row[at] = row[at - 1];
@@ -282,11 +282,11 @@ static void Restore(uint32_t address, int size) {
   memcpy(RomPtr(address), stock, (size_t)size);
 }
 static void RestoreAll(void) {
-  Restore(kBoxes, kMostBoxes * kBoxSize);
-  Restore(kDemons, kDemonCount * kDemonSize);
-  Restore(kMeetings, kMeetingCount * kMeetingSize);
+  Restore(MilRelease_At(kBoxes), kMostBoxes * kBoxSize);
+  Restore(MilRelease_At(kDemons), kDemonCount * kDemonSize);
+  Restore(MilRelease_At(kMeetings), kMeetingCount * kMeetingSize);
   for (int s = 0, count; s < kShopCount; s++) { /* only what is before the end can have changed */
-    const uint8_t *at = RomPtr(kShops + (uint32_t)s * 2);
+    const uint8_t *at = MilRom(kShops + (uint32_t)s * 2);
     if (Shop(s, &count)) Restore((uint32_t)(kShopBank | at[0] | at[1] << 8), count);
   }
 }

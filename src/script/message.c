@@ -5,6 +5,7 @@
 
 #include "common_cpu_infra.h"
 #include "common_rtl.h"
+#include "rom/release.h"
 
 enum {
   kTables = 7, kTableList = 0x03B13B,
@@ -20,7 +21,10 @@ static int Word(uint32_t at) { return Byte(at) | Byte(at + 1) << 8; }
 /* Talks with demons have commands and a tree of their own. */
 static bool IsTalk(int number) { return number >> 12 == 4 || number >> 12 == 5; }
 
-static uint32_t TableAt(int table) { return (uint32_t)(Word(kTableList + 3 * table) | Byte(kTableList + 3 * table + 2) << 16); }
+static uint32_t TableAt(int table) {
+  const uint32_t at = MilRelease_At(kTableList + 3 * (uint32_t)table);
+  return (uint32_t)(Word(at) | Byte(at + 2) << 16);
+}
 
 /* The bank comes first in these. */
 static uint32_t Address(int table, int index) {
@@ -170,4 +174,29 @@ const MilMessage *MilMessage_Around(uint32_t address, bool odd, int *codes) {
     Next(&r, IsTalk(number));
   }
   return r.at == address && r.odd == odd ? m : NULL;
+}
+
+const MilMessage *MilMessage_First(int number) {
+  static MilMessage whole;
+  int here;
+  const int parts = MilRelease_MessageParts(number, &here);
+  whole.number = number, whole.count = whole.pieces = 0;
+  for (int i = 0; i < parts; i++) {
+    const MilMessage *m = MilMessage_Get(here + i);
+    if (!m) return NULL;
+    /* Each part has an end of its own. */
+    for (int k = 0; k < m->count - (i + 1 < parts) && whole.count < kMilMessageCodes; k++) whole.code[whole.count++] = m->code[k];
+  }
+  FindPieces(&whole);
+  return &whole;
+}
+
+void MilMessage_FirstPiece(int *number, int *piece) {
+  const int here = *number;
+  int part;
+  MilRelease_FirstMessage(number, &part);
+  for (int i = 1; i <= part; i++) {
+    const MilMessage *before = MilMessage_Get(here - i);
+    if (before) *piece += before->pieces;
+  }
 }

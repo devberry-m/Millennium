@@ -15,8 +15,8 @@ from collections import Counter
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from extract_script import CACHE
 from script_text import Script, names, pieces
+from verify_rom import cached_rom
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGLISH = ROOT / "translations" / "en"
@@ -119,7 +119,7 @@ def descriptions(known: dict[str, str]) -> list[tuple[str, str]]:
 
 
 def main() -> int:
-    rom = (CACHE / "stock-j10.sfc").read_bytes()
+    rom = cached_rom().read_bytes()
     script, font = Script(rom), Lettering(rom)
     english = load(sys.argv[1:] or sorted(p for p in ENGLISH.glob("*.txt") if p.name not in ("journal.txt", "descriptions.txt")))
     japanese = dict(names(script))

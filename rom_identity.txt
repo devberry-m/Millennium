@@ -1,9 +1,7 @@
-# ROM identity for Millennium — the single source of truth.
+# ROM identity for Millennium: the first release of the cartridge.
+# Rev 1 and Rev 2 work as well. They are in recomp/releases.inc, with where they differ.
 #
-# Read by three consumers, so a revision change is made once, here:
-#   - the build   (CMake generates snesrecomp_rom_identity.h from this file)
-#   - tools/regen.sh
-#   - .github/workflows/release.yml
+# Read by the build: CMake generates snesrecomp_rom_identity.h from this file.
 #
 # Format is `key = value`, one per line; `#` starts a comment. Values may be
 # quoted. Leaving a digest empty means the build cannot verify a ROM it is

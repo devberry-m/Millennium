@@ -9,10 +9,9 @@ game on your computer from your own ROM.
 
 1. Unpack the zip into a writable folder. The [readme](../README.md#quick-start) lists the
    available packages and requirements.
-2. Launch `millennium`. It asks for your ROM: the unpatched, headerless 2,097,152-byte
-   Japanese original of *Shin Megami Tensei II* (`.sfc` or `.smc`). If yours is zipped or
-   has a copier header, run `python3 tools/verify_rom.py /path/to/your-dump` first to write
-   a clean copy to `~/.cache/millennium/stock-j10.sfc` without touching your original file.
+2. Launch `millennium`. It asks for your ROM: the unpatched Japanese original
+   of *Shin Megami Tensei II* (`.sfc` or `.smc`). The first release, Rev 1 and Rev 2 all
+   [work](../README.md#supported-rom). If yours is zipped, unpack it first.
 3. Click `Generate & rebuild…`. This only runs once and takes about 4 minutes on a fast
    computer, 10 to 15 on an older one. The folder then takes about 2 GB, with the build
    tools and the finished game.
@@ -140,3 +139,8 @@ From the framework:
 | Fullscreen | `Alt+Enter` | |
 | Window size | `Ctrl+Up`, `Ctrl+Down` | |
 | Pause, frames per second, reset | `P`, `F`, `Ctrl+R` | |
+
+Wait for a Terminal save to finish before using a save state or closing the game.
+If you quit during the write, the previous complete Terminal save stays in place.
+Millennium skips state capture during those few frames and refuses older states
+captured partway through a Terminal write.

@@ -7,6 +7,7 @@
 #include "game/journal.h"
 #include "game/outdoors.h"
 #include "gfx/world_picture.h"
+#include "patches/auto_walk.h"
 #include "patches/world_memory.h"
 #include "remaster/book.h"
 #include "remaster/icons.h"
@@ -166,7 +167,8 @@ static void Way(MilPaint *p, const Region *r, const Taken *box, float cell, int 
     is.length = MilOutdoors_Route(from_x, from_y, cursor->x, cursor->y, way, kLongest);
   }
   cursor->length = is.length;
-  for (int i = 0, x = from_x, y = from_y; g_mil_config.auto_walk && i < is.length && i < kLongest; i++) {
+  if (!MilWalk_Enabled()) return;
+  for (int i = 0, x = from_x, y = from_y; i < is.length && i < kLongest; i++) {
     x += kMilOutdoorsStep[way[i]][0], y += kMilOutdoorsStep[way[i]][1];
     MilPaint_Spot(p, box->x + ((float)(x - r->left) + 0.5f) * cell, box->y + ((float)(y - r->top) + 0.5f) * cell,
                   fmaxf(cell * 0.16f, 2.5f), 0xFFFFFFFF);

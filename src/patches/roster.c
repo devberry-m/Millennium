@@ -3,6 +3,7 @@
 #include "common_rtl.h"
 #include "config/runtime_config.h"
 #include "patches/game_state.h"
+#include "rom/release.h"
 
 /* WRAM offsets. */
 enum {
@@ -29,7 +30,10 @@ static int Word(int at) { return g_ram[at] | g_ram[at + 1] << 8; }
 static bool Open(void) {
   enum { kFrom = 0xBD45, kTo = 0xBED1 };
   for (int s = Word(kStackAt) + 1; s < kStackEnd; s++)
-    if (!g_ram[s + 2] && Word(s) >= kFrom && Word(s) <= kTo) return true;
+    if (!g_ram[s + 2]) {
+      const uint32_t back = MilRelease_First((uint32_t)Word(s));
+      if (back >= kFrom && back <= kTo) return true;
+    }
   return false;
 }
 
@@ -89,8 +93,8 @@ uint32 MilHook_StatusWaits(CpuState *cpu, uint32 pc24) {
   g_ram[kNext] = (uint8)to, g_ram[kNext + 1] = (uint8)(to >> 8);
   Sound(cpu, 1);
   const int ret = cpu->ram[(cpu->S + 2) & 0x1FFF] | cpu->ram[(cpu->S + 3) & 0x1FFF] << 8;
-  s_turned = ret == kFirstPageReturn;
-  return (pc24 & 0xFF0000u) | kLeave;
+  s_turned = MilRelease_First((uint32_t)ret) == kFirstPageReturn;
+  return MilRelease_To(pc24, kLeave);
 }
 
 /* $00:BE5C, back from the first page. Leaving it would lead to the list. */
@@ -99,5 +103,5 @@ uint32 MilHook_StatusTurns(CpuState *cpu, uint32 pc24) {
   (void)cpu;
   const bool turned = s_turned;
   s_turned = false;
-  return turned ? (pc24 & 0xFF0000u) | kAgain : 0;
+  return turned ? MilRelease_To(pc24, kAgain) : 0;
 }
