@@ -252,6 +252,11 @@ target_include_directories(millennium PRIVATE
     ${RECOMP_UI_ROOT}/src
     ${RECOMP_UI_ROOT}/src/third_party)
 mil_correct_setup(millennium)
+# Tells the setup program of an update that the finished game is still the old one: see mil_correct_setup.
+if(EXISTS "${CMAKE_SOURCE_DIR}/SOURCE_REVISIONS")
+    add_custom_command(TARGET millennium POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy
+        "${CMAKE_SOURCE_DIR}/SOURCE_REVISIONS" "$<TARGET_FILE_DIR:millennium>/SOURCE_REVISIONS")
+endif()
 
 # Netplay is not built into this target.
 # No multitap: two seats, one controller per port.

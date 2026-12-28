@@ -17,8 +17,10 @@ game on your computer from your own ROM.
    tools and the finished game.
 4. The launcher comes back when it is done. Click **PLAY** and pick a preset.
 5. Next time, start `build/millennium` (`build\millennium.exe` on Windows), or run the
-   top-level `millennium` launcher again. If you unpack a newer version over the folder,
-   the launcher prompts you to rebuild.
+   top-level `millennium` launcher again.
+6. To update, unpack the newer version over the folder and start the top-level `millennium`,
+   not the one in `build/`. It asks you to generate and rebuild once more. Your saves and
+   settings in `build/` stay.
 
 ## On Android
 

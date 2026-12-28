@@ -352,6 +352,12 @@ endfunction()
 # - A failed configure or a moved folder leaves a stale CMakeCache.txt behind.
 #   Require cmake_install.cmake and a matching build-directory header in
 #   CMakeCache.txt, and clear stale cache files before reconfiguring.
+# - An update unpacked over the folder was told by dates. Those in the packages
+#   are set back, so a game built shortly before the update came out seemed
+#   newer: it was started as it was, and a rebuild would have left out what had
+#   changed. Compare SOURCE_REVISIONS instead, which CMakeLists.txt copies beside
+#   the finished game, and compile everything anew if the objects are of another
+#   version. Ninja does so when its log is gone.
 function(mil_correct_setup target)
     mil_correct_source(${target} ${SNESRECOMP_ROOT}/host/snesrecomp_codegen_host.c
 [=[static int resolve_tools(char* why, size_t why_cap) {
@@ -485,6 +491,68 @@ static int host_ensure_toolchain_with_progress(
             rmtree_path(stale);
     }
     fix_future_mtimes_posix();]=]
+[=[static int host_rebuild_game(const char* rom_path, char* out_exe_path,]=]
+[=[/* Whether this file holds the same as SOURCE_REVISIONS in the project folder: 1 or 0, and -1 if there is none, as in a
+ * folder that did not come from a package. */
+static int has_these_revisions(const char* name) {
+    char path[1400], here[4096], there[4096];
+    if (!join_path(path, sizeof(path), g_project_root, "SOURCE_REVISIONS")) return -1;
+    FILE* f = fopen(path, "rb");
+    if (!f) return -1;
+    const size_t n = fread(here, 1, sizeof(here), f);
+    fclose(f);
+    if (!join_path(path, sizeof(path), g_build_dir, name) || !(f = fopen(path, "rb"))) return 0;
+    const size_t m = fread(there, 1, sizeof(there), f);
+    fclose(f);
+    return n == m && !memcmp(here, there, n);
+}
+
+static void forget_objects_of_another_version(void) {
+    static const char* const kStale[] = {"CMakeCache.txt", ".ninja_log", ".ninja_deps"};
+    char path[1400], text[4096];
+    if (has_these_revisions("compiled_revisions.txt")) return;
+    for (size_t i = 0; i < sizeof(kStale) / sizeof(kStale[0]); ++i)
+        if (join_path(path, sizeof(path), g_build_dir, kStale[i])) remove(path);
+    mkdir_p(g_build_dir);
+    if (!join_path(path, sizeof(path), g_project_root, "SOURCE_REVISIONS")) return;
+    FILE* f = fopen(path, "rb");
+    if (!f) return;
+    const size_t n = fread(text, 1, sizeof(text), f);
+    fclose(f);
+    if (!join_path(path, sizeof(path), g_build_dir, "compiled_revisions.txt") || !(f = fopen(path, "wb"))) return;
+    fwrite(text, 1, n, f);
+    fclose(f);
+}
+
+static int host_rebuild_game(const char* rom_path, char* out_exe_path,]=]
+[=[        snprintf(err_msg, err_cap, "CMake build environment is not available.");
+        return 0;
+    }
+
+#if defined(_WIN32)
+    if (on_progress)]=]
+[=[        snprintf(err_msg, err_cap, "CMake build environment is not available.");
+        return 0;
+    }
+    forget_objects_of_another_version();
+
+#if defined(_WIN32)
+    if (on_progress)]=]
+[=[    if (have_self && file_is_newer(self, g_exe_path)) {
+        fprintf(stderr,
+                "snesrecomp-codegen: %s is newer than the rebuilt game in "
+                "build/ — rebuild before playing, or the update does nothing\n",
+                self);
+        return;
+    }]=]
+[=[    const int same = has_these_revisions("SOURCE_REVISIONS");
+    if (same == 0 || (same < 0 && have_self && file_is_newer(self, g_exe_path))) {
+        fprintf(stderr,
+                "snesrecomp-codegen: the game in build/ is of another version "
+                "than %s: rebuild it\n",
+                g_project_root);
+        return;
+    }]=]
 "prepare_section_title = \"2. Generate"
 "prepare_section_title = \"Generate")
 endfunction()
