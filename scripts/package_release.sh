@@ -180,7 +180,7 @@ fi
 import sys
 
 source, target, platform = sys.argv[1:]
-with open(source, encoding="utf-8", newline="") as f:
+with open(source, encoding="utf-8") as f:  # git on Windows may have written CRLF, which this reads as LF
     text = f.read()
 changes = [(
     'SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
@@ -216,7 +216,7 @@ for old, new in changes:
         sys.exit(f"package_release.sh: {source} has changed, look at this correction again: {old}")
     text = text.replace(old, new)
 with open(target, "w", encoding="utf-8", newline="\n") as f:
-    f.write(text.replace("\r\n", "\n"))
+    f.write(text)
 PY
 
 bash "$STAGER" \
