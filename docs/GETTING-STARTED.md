@@ -13,10 +13,10 @@ game on your computer from your own ROM.
    Japanese original of *Shin Megami Tensei II* (`.sfc` or `.smc`). If yours is zipped or
    has a copier header, run `python3 tools/verify_rom.py /path/to/your-dump` first to write
    a clean copy to `~/.cache/millennium/stock-j10.sfc` without touching your original file.
-3. Click `Generate & rebuild…`. This takes a few minutes and only runs once. With the
-   build tools and the finished game, the folder takes about 1.3 GB. The game launches
-   automatically when it finishes.
-4. Next time, start `build/millennium` (`build\millennium.exe` on Windows), or run the
+3. Click `Generate & rebuild…`. This takes a few minutes and only runs once. The folder
+   then takes about 2 GB, with the build tools and the finished game.
+4. The launcher comes back when it is done. Click **PLAY** and pick a preset.
+5. Next time, start `build/millennium` (`build\millennium.exe` on Windows), or run the
    top-level `millennium` launcher again. If you unpack a newer version over the folder,
    the launcher prompts you to rebuild.
 

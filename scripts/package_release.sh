@@ -200,11 +200,10 @@ changes = [(
     '      | awk -v part="${part}" \'{print part"/"$2"="$1}\'\n'
     '  done\n',
 )]
-if platform.startswith(("linux-", "windows-")):
-    changes.append((
-        "Requirements: about 2 GB of disk during the build.",
-        "Requirements: about 1.3 GB of disk, with the build tools and the finished game.",
-    ))
+changes.append((
+    "Requirements: about 2 GB of disk during the build.",
+    "Requirements: about 2 GB of disk, with the build tools and the finished game.",
+))
 if platform.startswith("linux-"):
     changes.append((
         'linux-*) echo "Linux: glibc 2.35 or newer (Ubuntu 22.04+, SteamOS 3.x)." ;;',

@@ -55,8 +55,8 @@ Code generated from the ROM is never distributed, so Millennium ships as a **set
    | **Android** 9 or later (arm64) | `millennium-<version>-android.apk` | Nothing to generate: [install it, choose your ROM and play](docs/GETTING-STARTED.md#on-android) |
 
 2. **Launch `millennium`** and select your ROM: the [Japanese original](#supported-rom), unpatched and headerless, as `.sfc` or `.smc`.
-3. **Click `Generate & rebuild…`.** This takes a few minutes and only runs once. With the build tools and the finished game, the folder takes about 1.3 GB. The game launches automatically when it finishes.
-4. **Pick a preset and play.** Next time, launch `build/millennium` (`build\millennium.exe` on Windows), or run the top-level `millennium` launcher again.
+3. **Click `Generate & rebuild…`.** This takes a few minutes and only runs once. The folder then takes about 2 GB, with the build tools and the finished game. The launcher comes back when it is done.
+4. **Click `PLAY`** and pick a preset. Next time, launch `build/millennium` (`build\millennium.exe` on Windows), or run the top-level `millennium` launcher again.
 
 > [!TIP]
 > **Just want to look around? Try the demo sandbox.** You can launch it from the first screen or under **`Esc`**. It loads a ready-made save right after becoming champion of Valhalla: level 20, with Hiroko, four active demons, one in the COMP, 50,000 Macca and 6,000 Magnetite. Your own saves and settings stay untouched.
