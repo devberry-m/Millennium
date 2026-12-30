@@ -1,5 +1,6 @@
 """Tests for the ROM tools. All input is synthetic."""
 import io
+import re
 import subprocess
 import sys
 import tempfile
@@ -293,6 +294,22 @@ class WindowsRebuild(unittest.TestCase):
         self.assertEqual(early.stat().st_mtime, 1000)
         self.assertLess(late.stat().st_mtime, 4e9)
         self.assertEqual(built.stat().st_mtime, 4e9)
+
+
+class ReleaseWorkflow(unittest.TestCase):
+    def test_steps_have_their_inputs(self):
+        """The scripts stop at a variable that is not set, so each IN_ name needs its line under env."""
+        root = Path(__file__).resolve().parents[1]
+        text = (root / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        used = 0
+        for job in re.split(r"(?m)^  (?=[a-z_]+:$)", text[text.index("\njobs:"):]):
+            head, *steps = re.split(r"(?m)^      - ", job)
+            for step in steps:
+                for name in set(re.findall(r"\$\{(IN_[A-Z_]+)", step)):
+                    used += 1
+                    with self.subTest(step=step.splitlines()[0], name=name):
+                        self.assertRegex(head + step, rf"(?m)^ +{name}: \$\{{\{{")
+        self.assertGreater(used, 0)
 
 
 class SyncWikiTest(unittest.TestCase):

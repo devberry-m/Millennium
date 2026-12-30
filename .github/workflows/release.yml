@@ -226,6 +226,7 @@ jobs:
       - name: Release notes
         env:
           TAG: ${{ steps.meta.outputs.tag }}
+          IN_EMBED_TOOLCHAIN: ${{ inputs.embed_toolchain }}
         run: |
           set -euo pipefail
           {
@@ -455,7 +456,6 @@ jobs:
       - name: Tag the commit
         env:
           TAG: ${{ needs.preflight.outputs.tag }}
-          IN_EMBED_TOOLCHAIN: ${{ inputs.embed_toolchain }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
