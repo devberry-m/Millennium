@@ -1,9 +1,6 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Millennium: a native PC port of Shin Megami Tensei II (1994), showing the same battle in the Classic UI in Japanese and in the Modern UI in English">
+  <img src="docs/images/banner.png" alt="Millennium: a native PC port of Shin Megami Tensei II (1994), showing the same battle in the Classic UI in Japanese and in the Modern UI in English"><i>"There is no longer any way to stop demons from coming into this world. Unless humans learn to use the power of demons, they won't survive.<br>...I give you this program only because you seem to be one with power."</i>
 </p>
-
-> *"There is no longer any way to stop demons from coming into this world. Unless humans learn to use the power of demons, they won't survive.*
-> *...I give you this program only because you seem to be one with power."*
 
 **Millennium** turns the 1994 Super Famicom release of ***Shin Megami Tensei II*** into a native app for **Windows, Linux and Android**. It compiles the cartridge's machine code into C on your own computer with [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp) and adds modern features: **English text, a widescreen Modern UI, automapping, a Demonic Compendium, enemy weakness info, fusion previews, a quest log, difficulty modes, Nuzlocke runs, a randomizer, bug fixes and screen-reader speech**.
 
