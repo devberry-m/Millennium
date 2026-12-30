@@ -172,6 +172,20 @@ class AndroidAssets(unittest.TestCase):
             self.assertEqual(build_android.tracked('fonts', repo), [asset])
 
 
+class AndroidNotices(unittest.TestCase):
+    @unittest.skipUnless((build_android.ROOT / 'snesrecomp').is_dir(), 'needs tools/fetch_framework.py')
+    def test_holds_the_notices_of_the_linked_code(self):
+        files = build_android.notices()
+        for name in ('snesrecomp/THIRD_PARTY_ATTRIBUTION.md', 'recomp-ui/src/third_party/imgui/LICENSE.txt',
+                     'snesrecomp/external/shared-cores/recomp-audio-core/LICENSE',
+                     'snesrecomp/external/shared-cores/recomp-persistence-core/LICENSES/RETRO-RUNTIME-MIT.txt'):
+            self.assertIn(f'licenses/{name}', files)
+
+    def test_stops_if_a_notice_is_missing(self):
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(SystemExit):
+            build_android.notices(Path(folder))
+
+
 class AndroidVersionCode(unittest.TestCase):
     def test_grows_from_beta_to_release(self):
         order = ["0.0.1", "0.1.0-beta.1", "0.1.0-beta.12", "0.1.0-rc.1", "0.1.0-rc.2", "0.1.0", "0.1.1", "0.10.0"]
