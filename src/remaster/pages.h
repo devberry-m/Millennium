@@ -5,7 +5,7 @@
 
 typedef enum MilTab { kMilTab_Map, kMilTab_Goals, kMilTab_Demons, kMilTab_Fusions, kMilTab_Log, kMilTabCount } MilTab;
 typedef enum MilKey { kMilKey_Up, kMilKey_Down, kMilKey_Left, kMilKey_Right, kMilKey_Previous, kMilKey_Next,
-                      kMilKey_Close, kMilKey_Map, kMilKey_Book, kMilKey_Heal, kMilKey_Choose, kMilKeyCount } MilKey;
+                      kMilKey_Close, kMilKey_Map, kMilKey_Book, kMilKey_Choose, kMilKeyCount } MilKey;
 enum { kMilPagePad = 26, kMilPageRow = 46 };
 
 /* The chosen row of a page. Each page keeps it within its list by MilPages_Scroll. */
@@ -22,6 +22,8 @@ void MilMapPage_Open(void);
 void MilMapPage_Draw(MilFrame *f, float x, float y, float w, float h);
 /* While the cursor is on the map the page takes the keys. True if it did. */
 bool MilMapPage_Press(MilKey key);
+/* The square that the cursor is on, or -1 while it is not on the map. */
+int MilMapPage_Spot(void);
 /* Puts the cursor on the map, if there is one. */
 void MilMapPage_Point(void);
 

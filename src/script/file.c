@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "crc32.h"
+
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-function"
@@ -41,26 +43,32 @@ MilPlayerFile MilPlayerFile_Read(const char *path, size_t limit) {
 
 MilPlayerFile MilPlayerFile_Unzip(const MilPlayerFile *zip, size_t limit,
                                         bool (*wanted)(const uint8_t *data, size_t size)) {
-  enum { kEnd = 0x06054B50, kEntry = 0x02014B50, kLocal = 0x04034B50, kEndSize = 22, kEntrySize = 46, kLocalSize = 30 };
+  enum { kEnd = 0x06054B50, kEntry = 0x02014B50, kLocal = 0x04034B50, kEndSize = 22, kEntrySize = 46, kLocalSize = 30,
+         kLongestComment = 0xFFFF };
   const MilPlayerFile none = {NULL, 0};
   if (!zip->data || zip->size < kEndSize) return none;
   size_t end = zip->size - kEndSize;
-  while (end && Little(zip->data + end, 4) != kEnd) end--;
+  const size_t least = end > kLongestComment ? end - kLongestComment : 0;
+  while (end > least && Little(zip->data + end, 4) != kEnd) end--;
   if (Little(zip->data + end, 4) != kEnd) return none;
-  size_t at = Little(zip->data + end + 16, 4);
+  size_t at = Little(zip->data + end + 16, 4), tried = 0;
+  const size_t most = limit <= SIZE_MAX / 4 ? limit * 4 : SIZE_MAX; /* of all files together */
   for (unsigned left = Little(zip->data + end + 10, 2); left; left--) {
-    if (at > zip->size - kEntrySize || Little(zip->data + at, 4) != kEntry) return none;
+    if (zip->size < kEntrySize || at > zip->size - kEntrySize || Little(zip->data + at, 4) != kEntry) return none;
     const uint8_t *entry = zip->data + at;
     const unsigned method = Little(entry + 10, 2);
+    const uint32_t expected_crc = Little(entry + 16, 4);
     const size_t packed = Little(entry + 20, 4), size = Little(entry + 24, 4), local = Little(entry + 42, 4);
     const size_t entry_extra = Little(entry + 28, 2) + Little(entry + 30, 2) + Little(entry + 32, 2);
     if (entry_extra > zip->size - kEntrySize - at) return none;
     at += kEntrySize + entry_extra;
-    if (local > zip->size - kLocalSize || Little(zip->data + local, 4) != kLocal || !size || size > limit) continue;
+    if (zip->size < kLocalSize || local > zip->size - kLocalSize || Little(zip->data + local, 4) != kLocal || !size || size > limit) continue;
     const size_t local_extra = Little(zip->data + local + 26, 2) + Little(zip->data + local + 28, 2);
     if (local_extra > zip->size - kLocalSize - local) continue;
     const size_t start = local + kLocalSize + local_extra;
     if (packed > zip->size - start || size > (size_t)INT_MAX || packed > (size_t)INT_MAX) continue;
+    if (size > most - tried) return none;
+    tried += size;
     MilPlayerFile file = {malloc(size), size};
     if (!file.data) return none;
     bool good = false;
@@ -68,7 +76,7 @@ MilPlayerFile MilPlayerFile_Unzip(const MilPlayerFile *zip, size_t limit,
     if (method == 8) good = stbi_zlib_decode_noheader_buffer((char *)file.data, (int)size,
                                                              (const char *)zip->data + start,
                                                              (int)packed) == (int)size;
-    if (good && wanted(file.data, size)) return file;
+    if (good && crc32_compute(file.data, size) == expected_crc && wanted(file.data, size)) return file;
     free(file.data);
   }
   return none;

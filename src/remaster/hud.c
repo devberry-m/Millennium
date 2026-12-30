@@ -12,6 +12,8 @@
 #include "remaster/lower.h"
 #include "remaster/map.h"
 #include "rom/release.h"
+#include "sdl_compat.h"
+#include "ui/controls.h"
 #include "ui/second_window.h"
 
 void MilUi_MoonText(int phase, char *text, size_t size) {
@@ -54,10 +56,10 @@ float MilUi_Place(MilFrame *f, float x, float y, float w) {
   if (gauge) MilUi_AlignmentGauge(p, x + 24, y + 111, w - 48, 8, f->state.alignment >> 8);
   const MilJournalEntry *goal = Goal(f);
   if (!goal) return h;
-  const float inner = w - 62, tall = MilPaint_Paragraph(p, kMilFace_Text, 24, 0, 0, inner, 0, MilUi_WithSides(goal->title), -1, false);
+  const float inner = w - 62, tall = MilPaint_Paragraph(p, kMilFace_Text, 24, 0, 0, inner, 0, MilUi_WithSides(goal->goal), -1, false);
   MilUi_Box(p, kMilBox_Glass, x, y + h + 10, w, tall + 22, MilTheme_Edge());
   MilIcon_Draw(p, kMilIcon_Quest, x + 25, y + h + 10 + 25, 22, MilTheme_Gold());
-  MilPaint_Paragraph(p, kMilFace_Text, 24, x + 46, y + h + 20, inner, MilTheme_Text(), MilUi_WithSides(goal->title), -1, true);
+  MilPaint_Paragraph(p, kMilFace_Text, 24, x + 46, y + h + 20, inner, MilTheme_Text(), MilUi_WithSides(goal->goal), -1, true);
   return h + 32 + tall;
 }
 
@@ -80,7 +82,7 @@ float MilUi_PlaceBand(MilFrame *f, float x, float y, float w) {
   if (goal) {
     MilIcon_Draw(p, kMilIcon_Quest, x + 40, y + 90, 22, MilTheme_Gold());
     MilPaint_TextFit(p, kMilFace_Text, 25, x + kInset, y + 74, w - kInset - kRight, kMilAlign_Left, MilTheme_Text(),
-                     MilUi_WithSides(goal->title));
+                     MilUi_WithSides(goal->goal));
   }
   if (gauge) MilUi_AlignmentGauge(p, x + 24, y + h - 20, w - 48, 8, f->state.alignment >> 8);
   return h;
@@ -99,16 +101,16 @@ static int Upkeep(void) {
   return sum * g_mil_config.magnetite_use / 100;
 }
 
-/* The keys of this mode, or the buttons of a pad if one is there. */
+/* The keys of this mode, or the buttons of a controller if one is there. */
 static void KeyHints(MilFrame *f, float x, float y, float right) {
-  static const char *const kKeys[][2] = {{"B", "R2"}, {"N", "L2"}, {"D", "L3"}, {"Esc", "R3"}};
   static const char *const kWhat[] = {"Database", "Map", "Heal", "Settings"};
-  const bool offered[] = {true, g_mil_config.area_map != 0, g_mil_config.quick_heal, true};
+  static const MilAction kActions[] = {kMilAction_Database, kMilAction_Map, kMilAction_Heal,
+                                         kMilAction_Settings};
+  const bool offered[] = {true, g_mil_config.area_map != 0, g_mil_config.quick_heal != 0, true};
   MilPaint *p = &f->paint;
-  const int pad = MilBook_PadThere() ? 1 : 0;
   if (MilSecond_ShowsButtons()) return;
   for (int i = 0; i < 4; i++) {
-    const char *key = kKeys[i][pad];
+    const char *key = MilControls_Name(kActions[i]);
     if (!offered[i] || !key) continue;
     const float w = MilPaint_TextWidth(p, kMilFace_Strong, 22, key) + 8
         + MilPaint_TextWidth(p, kMilFace_Text, 22, kWhat[i]);

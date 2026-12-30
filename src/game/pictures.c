@@ -104,14 +104,16 @@ static void ReadFigure(int figure, int height, Look *look) {
 /* The layout that is up at that time. An animation is a list of layouts and how long each stays; one without end stays
  * until something happens in the fight, and 0 leads back to the start. */
 static uint32_t LayoutAt(int animation, uint32_t time) {
+  enum { kMostSteps = 256 };
   const uint32_t first = kAnimationBank | (uint32_t)animation;
+  const uint32_t end = first + 4 * kMostSteps;
   uint32_t length = 0;
-  for (uint32_t at = first; Word(at); at += 4) {
+  for (uint32_t at = first; at < end && Word(at); at += 4) {
     if (!Word(at + 2)) return kLayoutBank | (uint32_t)Word(at);
     length += (uint32_t)Word(at + 2);
   }
   uint32_t at = first;
-  for (time = length ? time % length : 0; length && time >= (uint32_t)Word(at + 2); at += 4)
+  for (time = length ? time % length : 0; length && at < end && time >= (uint32_t)Word(at + 2); at += 4)
     time -= (uint32_t)Word(at + 2);
   return kLayoutBank | (uint32_t)Word(at);
 }

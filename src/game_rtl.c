@@ -19,12 +19,16 @@
 #include "patches/game_state.h"
 #include "patches/gameplay.h"
 #include "patches/messages.h"
+#include "patches/randomizer.h"
 #include "patches/roster.h"
 #include "patches/run.h"
 #include "patches/state_tail.h"
 #include "patches/tasks.h"
+#include "remaster/classic.h"
 #include "remaster/log.h"
+#include "remaster/lower.h"
 #include "remaster/remaster.h"
+#include "remaster/ui.h"
 #include "rom/release.h"
 #include "ui/box.h"
 #include "ui/narrate.h"
@@ -133,6 +137,9 @@ static void ForgetThePast(bool session_reset)
     MilNarrate_Forget();
     MilLog_Forget(session_reset);
     MilRemaster_Forget(session_reset);
+    MilClassic_Forget();
+    MilLower_Forget();
+    MilUi_ForgetFusion();
 }
 
 void GameSessionReset(void)
@@ -199,6 +206,7 @@ static void OnStateLoaded(uint32_t version)
     MilTasks_Reset();
     ForgetThePast(false);
     MilRun_StateLoaded();
+    MilRandomizer_Update();
 }
 
 const RtlGameInfo kGameInfo = {

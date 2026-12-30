@@ -11,6 +11,7 @@
 #include "desktop/sdl_compat.h"
 #include "game/battle.h"
 #include "game/places.h"
+#include "game_rtl.h"
 #include "gfx/world_picture.h"
 #include "patches/game_state.h"
 #include "recomp_persistence/atomic_file.h"
@@ -165,13 +166,18 @@ static struct {
   Run run;
 } s_store;
 
-static void StoreFiles(void) {
+static void StoreAutosave(void) {
   if (RtlSpeculativeFrame()) return;
-  if (File(0) || File(1)) s_store.files = true;
   s_store.autosave = g_config.autosave;
   s_store.pause = 0;
   s_store.run = *Now();
   RtlSaveSlotPath(0, s_store.path, sizeof(s_store.path));
+}
+
+static void StoreFiles(void) {
+  if (RtlSpeculativeFrame()) return;
+  if (File(0) || File(1)) s_store.files = true;
+  StoreAutosave();
 }
 
 /* A state of this moment, in place of the one there. False if it could not be written, and the old one is still there. */
@@ -216,6 +222,12 @@ void MilRun_Store(void) {
   s_store.told = true, s_store.pause = kAgain;
 }
 
+void MilRun_FlushStore(void) {
+  if (!s_store.files && !s_store.autosave) return;
+  s_store.pause = 0;
+  MilRun_Store();
+}
+
 static void End(Run *run) { run->flags = (uint8_t)((run->flags & ~kFlag_Nuzlocke) | kFlag_Left); }
 
 /* A standard game that began as a copy of a run. The run itself may go on, and must not take the copy for its own. */
@@ -225,6 +237,7 @@ static void EndCopy(Run *run) {
 }
 
 void MilRun_EndNuzlocke(void) {
+  GameFinishSaving();
   if (!MilRun_IsNuzlocke()) return;
   End(Now());
   WriteThrough();
@@ -250,7 +263,9 @@ bool MilRun_AreaUsed(int area) {
 }
 
 void MilRun_UseArea(int area) {
-  if (Is(Now()) && area >= 0 && area < kAreas) Now()->areas[area / 8] |= (uint8_t)(1 << area % 8);
+  if (!Is(Now()) || area < 0 || area >= kAreas || MilRun_AreaUsed(area)) return;
+  Now()->areas[area / 8] |= (uint8_t)(1 << area % 8);
+  if (MilRun_IsNuzlocke()) StoreAutosave(); /* or closing the program would give a second chance there */
 }
 
 int MilRun_ItemsUsed(void) { return Now()->items_used; }
@@ -299,7 +314,8 @@ bool MilRun_AtStart(void) {
   enum { kProgress = 0x0E00, kTrained = 1 << 2, kExperience = 0x100C };
   /* The first fights are those of Okamoto's training, flag 02. */
   if (!MilRun_IsOn() || MilBattle_On() || g_ram[kProgress] & kTrained) return false;
-  if (g_ram[kExperience] || g_ram[kExperience + 1]) return false;
+  for (int i = 0; i < 3; i++)
+    if (g_ram[kExperience + i]) return false;
   for (int record = kDemons; record < kDemonsEnd; record += kRecordSize)
     if (Word(g_ram + kRecords + record + kState) & 0x8000) return false;
   return true;
@@ -316,19 +332,22 @@ void MilRun_BeginNuzlocke(void) {
   MilUi_Notify("Nuzlocke run started", MilTheme_Gold());
 }
 
+/* The game that is on comes from a save file or a save state. Only a new one becomes a run by itself. */
+static bool s_went_on;
 static bool s_resuming;
 
 void MilRun_Resuming(bool on) { s_resuming = on; }
 
 void MilRun_Update(void) {
-  if (MilGameState_IsNone()) TakeOver(NULL);
-  if (MilRun_IsOn() && g_mil_config.nuzlocke) MilRun_BeginNuzlocke();
+  if (MilGameState_IsNone()) TakeOver(NULL), s_went_on = false;
+  if (MilRun_IsOn() && !s_went_on && g_mil_config.nuzlocke) MilRun_BeginNuzlocke();
 }
 
 /* ---- Loading ---- */
 
 void MilRun_Load(const uint8_t *file) {
   TakeOver(file ? file + kPlace : NULL);
+  s_went_on = file != NULL;
   if (MilRun_IsNuzlocke()) MilUi_Notify("Nuzlocke run", MilTheme_Gold());
 }
 
@@ -363,7 +382,10 @@ static void KeepFiles(void) {
 static bool IsBehindFiles(void) {
   for (int i = 0; i < kFiles; i++) {
     const Run *run = Kept(i);
-    if (run && IsNow(run) && (!(run->flags & kFlag_Nuzlocke) || run->lost > Now()->lost)) return true;
+    if (!run || !IsNow(run)) continue;
+    if (!(run->flags & kFlag_Nuzlocke) || run->lost > Now()->lost) return true;
+    for (size_t k = 0; k < sizeof(run->areas); k++)
+      if (run->areas[k] & ~Now()->areas[k]) return true;
   }
   return false;
 }
@@ -372,6 +394,7 @@ void MilRun_StateLoaded(void) {
   KeepFiles();
   const bool behind = IsBehindFiles();
   s_kept = false;
+  s_went_on = MilRun_IsOn();
   if (!MilRun_IsNuzlocke() || (s_resuming && !behind)) return;
   EndCopy(Now());
   MilUi_Notify("Loaded from a save state: now a standard game", MilTheme_Dim());

@@ -177,8 +177,8 @@ The original game has no quest log. Millennium adds 80 main-story objectives acr
 three routes plus 10 side quests. Progress is read directly from your game flags, so it
 works on existing saves too.
 
-Each entry gives a short hint and marks the destination on your maps without spoiling
-what happens next.
+Each entry starts with what to do and marks the destination on your maps without spoiling
+what happens next. While you walk, the current objective stays at the top left.
 
 ### Demonic Compendium
 

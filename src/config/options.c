@@ -7,6 +7,7 @@
 #include "game/difficulty.h"
 #include "patches/run.h"
 #include "script/file.h"
+#include "ui/controls.h"
 #include "ui/script.h"
 #include "ui/script_choice.h"
 
@@ -29,7 +30,8 @@ struct MilOption {
 #define SWITCH {"Off", "On"}
 
 static const char kInterfaceKey[] = "Remaster", kScriptKey[] = "Script", kNuzlockeKey[] = "Nuzlocke", kDifficultyKey[] = "Difficulty",
-                  kCapKey[] = "LevelCap", kItemsKey[] = "RandomItems", kDemonsKey[] = "RandomDemons";
+                  kCapKey[] = "LevelCap", kItemsKey[] = "RandomItems", kDemonsKey[] = "RandomDemons",
+                  kLayoutKey[] = "PadLayout", kResetKey[] = "ResetControls";
 
 static const MilOption kOptions[] = {
   {kMilGroup_Display, kInterfaceKey, "Interface", {0, 1, 1}, kNeed_Nothing,
@@ -52,14 +54,14 @@ static const MilOption kOptions[] = {
   {kMilGroup_Comfort, "FastSteps", "Faster walking", {0, 0, 1}, kNeed_Nothing, SWITCH,
    {"Walking and turning in dungeons take about a third less time."}},
   {kMilGroup_Comfort, "QuickHeal", "Quick healing", {0, 1, 1}, kNeed_Wide, SWITCH,
-   {"Press D or click the left stick to heal the party with its own spells. They cost MP as usual."}},
+   {"Press {Heal} to heal the party with its own spells. They cost MP as usual."}},
   {kMilGroup_Comfort, "SortItems", "Auto-sort items", {0, 1, 1}, kNeed_Nothing, SWITCH,
    {"Keeps your items sorted by type."}},
   {kMilGroup_Comfort, "AreaMap", "Area map", {0, 2, 2}, kNeed_Nothing, {"Off", "Full map", "Full map and minimap"},
-   {"No map.", "Press N for a map of the walls, doors and shops you have discovered.",
-    "Press N for the full map. A minimap also stays in the corner while you explore. Press M to hide it."}},
+   {"No map.", "Press {Map} for a map of the walls, doors and shops you have discovered.",
+    "Press {Map} for the full map. A minimap also stays in the corner while you explore. Press {Minimap} to hide it."}},
   {kMilGroup_Comfort, "Hud", "Status bar", {0, 0, 0}, kNeed_Original, SWITCH,
-   {"Shows your location, the moon phase and your money below the picture. Press H to turn it on and off."}},
+   {"Shows your location, the moon phase and your money below the picture. Press {StatusBar} to turn it on and off."}},
   {kMilGroup_Comfort, "Compendium", "Demonic Compendium", {0, 1, 1}, kNeed_Wide, SWITCH,
    {"A record of every demon you know: its picture, stats and skills, where it appears and how to fuse it. You cannot "
     "summon from it."}},
@@ -72,9 +74,8 @@ static const MilOption kOptions[] = {
     "If you save and choose not to continue, you return to the title screen."}},
   {kMilGroup_Comfort, "KeyHints", "Key hints", {0, 1, 1}, kNeed_Wide, SWITCH,
    {"Shows the extra keys at the bottom of the screen."}},
-  {kMilGroup_Comfort, "PadLayout", "Controller layout", ALONE, kNeed_Nothing, {"A confirms", "Super Famicom"},
-   {"A or Cross confirms. B or Circle cancels.",
-    "Buttons are placed as on a Super Famicom controller: B or Circle confirms, A or Cross cancels."}},
+  {kMilGroup_Comfort, "MenuSounds", "Menu sounds", ALONE, kNeed_Nothing, SWITCH,
+   {"Plays the game's own menu sounds in the settings, the database and the map."}},
 
   {kMilGroup_Intel, "EnemyInfo", "Enemy info", {0, 0, 1}, kNeed_Wide, {"Off", "Known", "All"},
    {"Shows only the enemy's name.",
@@ -161,6 +162,12 @@ static const MilOption kOptions[] = {
     "Spells, items and armor do what they say, blows keep growing with Tarukaja, spells with a chance can miss, and Y "
     "no longer freezes a battle."}},
 
+  {kMilGroup_Controls, kLayoutKey, "Controller layout", ALONE, kNeed_Nothing, {"A confirms", "Super Famicom"},
+   {"A or Cross confirms. B or Circle cancels.",
+    "Buttons are placed as on a Super Famicom controller: B or Circle confirms, A or Cross cancels."}},
+  {kMilGroup_Controls, kResetKey, "Reset to defaults", ALONE, kNeed_Nothing, {NULL},
+   {"Restores the default key and button for everything below, and the controller layout. Presets do not change these."}},
+
   {kMilGroup_Accessibility, "LessFlashing", "Less flashing", ALONE, kNeed_Nothing, SWITCH,
    {"Softens full-screen flashes."}},
   {kMilGroup_Accessibility, "ReadableFont", "Readable font", ALONE, kNeed_Nothing, SWITCH,
@@ -175,7 +182,7 @@ enum { kOptionCount = sizeof(kOptions) / sizeof(*kOptions) };
 
 const char *MilOptions_GroupName(MilGroup group) {
   static const char *const kNames[kMilGroupCount] = {"Display", "Comfort", "Intel", "Challenge", "Rules",
-                                                        "Accessibility", "Language"};
+                                                        "Controls", "Accessibility", "Language"};
   return kNames[group];
 }
 
@@ -194,7 +201,9 @@ int MilOptions_Count(MilGroup group) {
 /* ---- One option ---- */
 
 static bool IsScript(const MilOption *o) { return o->key == kScriptKey; }
-static bool IsPercent(const MilOption *o) { return !o->values[0] && !IsScript(o); }
+/* Not a setting, but something to do. */
+static bool IsReset(const MilOption *o) { return o->key == kResetKey; }
+static bool IsPercent(const MilOption *o) { return !o->values[0] && !IsScript(o) && !IsReset(o); }
 
 static int Stored(const MilOption *o) {
   const int *value = MilConfig_Find(o->key);
@@ -237,7 +246,12 @@ static int After(const MilOption *o, int by, bool around) {
 const char *MilOption_Label(const MilOption *o) { return o->label; }
 
 const char *MilOption_Value(const MilOption *o) {
-  static char percent[16];
+  static char percent[24];
+  if (IsReset(o)) {
+    if (!MilControls_Changes()) return "Nothing changed";
+    snprintf(percent, sizeof(percent), "%d changed", MilControls_Changes());
+    return percent;
+  }
   if (IsScript(o)) {
     const char *names[kMilMaxChoices];
     MilScriptChoice_List(names);
@@ -263,11 +277,11 @@ const char *MilOptions_Losses(void) {
   return text;
 }
 
-const char *MilOption_Help(const MilOption *o) {
+static const char *HelpOf(const MilOption *o) {
   if (IsScript(o))
     return MilPlayerFile_Refused() ? MilPlayerFile_Refused()
-           : "Play in Japanese or in Millennium's own English, which was translated by an AI. Press T to switch between the "
-             "two. More translations appear here once you add their files.";
+           : "Play in Japanese or in Millennium's own English, which was translated by an AI. Press {Language} to switch "
+             "between the two. More translations appear here once you add their files.";
   if (IsRun(o) && MilRun_IsNuzlocke() && MilRun_Lost()) {
     static char text[400];
     snprintf(text, sizeof(text), "%s Demons lost: %d.", o->help[1], MilRun_Lost());
@@ -289,6 +303,8 @@ const char *MilOption_Help(const MilOption *o) {
   return help;
 }
 
+const char *MilOption_Help(const MilOption *o) { return MilControls_Fill(HelpOf(o)); }
+
 const char *MilOption_Blocked(const MilOption *o) {
   static const char kWide[] = "Modern UI only";
   if (IsRun(o) && !MilRun_IsNuzlocke()) {
@@ -305,21 +321,28 @@ const char *MilOption_Blocked(const MilOption *o) {
 }
 
 bool MilOption_CanStep(const MilOption *o, int by) {
-  return !MilOption_Blocked(o) && After(o, by, false) != Now(o);
+  return !IsReset(o) && !MilOption_Blocked(o) && After(o, by, false) != Now(o);
 }
 
 bool MilOption_Step(const MilOption *o, int by, bool around) {
   if (MilOption_Blocked(o)) return false;
+  if (IsReset(o)) {
+    if (!around) return false;
+    MilControls_Reset();
+    return true;
+  }
   const int now = Now(o), next = After(o, by, around);
   if (next == now) return false;
   if (IsScript(o)) MilScriptChoice_Set(next);
   else MilConfig_Set(o->key, next);
+  if (o->key == kLayoutKey) MilControls_LayoutChanged();
   if (IsRun(o) && next) MilRun_BeginNuzlocke();
   else if (IsRun(o)) MilRun_EndNuzlocke();
   return true;
 }
 
 const char *MilOption_Question(const MilOption *o) {
+  if (IsReset(o)) return MilControls_Changes() ? "Restore the default keys, buttons and controller layout?" : NULL;
   return IsRun(o) && MilRun_IsNuzlocke()
       ? "Turn this Nuzlocke run into a standard game? This also changes its saves, and you cannot undo it." : NULL;
 }

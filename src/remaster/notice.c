@@ -6,6 +6,7 @@
 #include "config/runtime_config.h"
 #include "remaster/ui.h"
 #include "snes_osd.h"
+#include "ui/speed.h"
 
 /* Short notices at the top of the picture. */
 
@@ -30,8 +31,21 @@ void MilUi_NotifyWhile(const char *text, uint32_t color) {
   if (on) s_notice.start = snes_frame_counter - start > kFade ? snes_frame_counter - kFade : start;
 }
 
+/* For as long as the game runs faster. */
+static void SpeedSign(MilPaint *p) {
+  const float fade = p->fade, middle = p->width * 0.72f; /* between the enemies and the map */
+  const char *sign = MilSpeed_Sign();
+  if (!sign) return;
+  const float half = MilPaint_TextWidth(p, kMilFace_Strong, 27, sign) / 2 + 18;
+  p->fade = 1;
+  MilUi_Box(p, kMilBox_Tag, middle - half, 5, 2 * half, 38, MilTheme_Gold());
+  MilPaint_Text(p, kMilFace_Strong, 27, middle, 8, kMilAlign_Center, MilTheme_Text(), sign);
+  p->fade = fade;
+}
+
 void MilUi_Notices(MilFrame *f) {
   MilPaint *p = &f->paint;
+  SpeedSign(p);
   MilUi_WatchAlignment(f);
   const int age = snes_frame_counter - s_notice.start;
   if (age < 0 || age > kNoticeFrames) s_notice.on = false;

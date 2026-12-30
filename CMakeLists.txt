@@ -133,9 +133,11 @@ set(MIL_SOURCES
     src/script/patch_text.c
     src/ui/canvas.c
     src/ui/capture.c
+    src/ui/controls.c
     src/ui/menufont.c
     src/ui/menu_pad.c
     src/ui/music.c
+    src/ui/sounds.c
     src/ui/overlay.c
     src/ui/script.c
     src/ui/script_choice.c
@@ -143,6 +145,7 @@ set(MIL_SOURCES
     src/ui/narrate.c
     src/ui/sandbox.c
     src/ui/speech.c
+    src/ui/speed.c
     src/ui/text.c
     src/ui/text_layer.c
     src/ui/status_words.c

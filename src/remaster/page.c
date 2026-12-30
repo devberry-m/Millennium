@@ -395,6 +395,26 @@ int MilPage_Lines(int layer, bool english, const MilLine **lines) {
   return count;
 }
 
+/* What points into the page itself, or into the rows read for it, points into the copies. */
+static const void *Moved(const void *at, const MilNames *names) {
+  const uintptr_t from = (uintptr_t)&s_names, place = (uintptr_t)at;
+  return place >= from && place < from + sizeof(s_names) ? (const char *)names + (place - from) : at;
+}
+
+static void CopyWords(MilWords *to, const MilWords *from, const MilNames *names) {
+  *to = *from;
+  to->cells = Moved(from->cells, names), to->brief = Moved(from->brief, names);
+  to->text = from->text == from->latin ? to->latin : Moved(from->text, names);
+}
+
+void MilPage_Copy(MilPage *to, MilNames *names, const MilPage *page) {
+  *names = s_names;
+  *to = *page;
+  for (int i = 0; i < page->lines; i++)
+    for (int k = 0; k < page->line[i].count; k++) CopyWords(&to->line[i].piece[k], &page->line[i].piece[k], names);
+  for (int i = 0; i < kMilMembers; i++) CopyWords(&to->member[i].name, &page->member[i].name, names);
+}
+
 const MilPage *MilPage_Read(const MilLayers *layers, bool english) {
   MilPage *page = &s_page;
   memset(page, 0, sizeof(*page));

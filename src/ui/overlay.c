@@ -1,3 +1,6 @@
+#include "patches/roster.h"
+#include "ui/controls.h"
+#include "ui/menu_pad.h"
 #include "ui/capture.h"
 #include "ui/overlay.h"
 
@@ -29,6 +32,7 @@
 #include "ui/script_choice.h"
 #include "ui/second_window.h"
 #include "ui/settings_menu.h"
+#include "ui/speed.h"
 #include "ui/text.h"
 
 /* The game's 256-wide field is enlarged by a whole number so its pixels stay
@@ -217,11 +221,13 @@ static MilPreview Preview(const uint8_t *field, int field_width, int field_heigh
 /* The settings take up the window in both layouts. */
 static bool PresentMenu(const uint8_t *field, int field_width, int field_height, int drawable_width,
                         int drawable_height, SnesDesktopPresentSurface *out) {
-  enum { kLeast = 480, kMost = 1440 };
+  enum { kLeast = 480, kMost = 1440, kMostWide = 7680 };
   static MilPaint paint;
   if (drawable_width <= 0 || drawable_height <= 0) return false;
   const int height = drawable_height < kLeast ? kLeast : drawable_height > kMost ? kMost : drawable_height;
-  const int width = (int)lroundf((float)drawable_width * (float)height / (float)drawable_height);
+  int width = (int)lroundf((float)drawable_width * (float)height / (float)drawable_height);
+  if (width < 1) width = 1;
+  if (width > kMostWide) width = kMostWide;
   MilMenuView view;
   MilMenu_View(&view);
   if (!MilUi_BeginOptions(&paint, width, height)) return false;
@@ -268,41 +274,82 @@ void MilOverlay_ComputeViewport(int width, int height, int drawable_width, int d
   *view = (SnesDisplayViewport){0, 0, drawable_width, drawable_height};
 }
 
-/* A key that the player has made a game button is only that. */
-static bool IsGameButton(int key) {
-  enum { kConsoleButtons = 12 };
-  const SDL_Scancode pressed = snesrecomp_sdl_scancode_from_key(key);
-  for (int button = 0; button < kConsoleButtons; button++)
-    if (keybinds_get_button(1, button) == pressed) return true;
-  return false;
+extern void SnesHostCommand(int command, bool pressed);
+
+void MilOverlay_EndFastForward(void) {
+  SnesHostCommand(MilControls_HostCommand(kMilAction_FastForward), false);
+}
+
+bool MilOverlay_Do(MilAction action) {
+  const bool playing = !MilMenu_IsOpen() && !MilBook_IsOpen(), wide = MilRemaster_FillsWindow();
+  MilRuntimeConfig *config = &g_mil_config;
+  switch (action) {
+    case kMilAction_Screenshot: case kMilAction_HostScreenshot: /* the host's own works with one display only */
+      MilCapture_Shot();
+      return true;
+    case kMilAction_Video: MilCapture_Video(); return true;
+    case kMilAction_Settings: return MilMenu_Open();
+    default: break;
+  }
+  if (!playing) return false;
+  switch (action) {
+    case kMilAction_Toggle15: case kMilAction_Toggle2: case kMilAction_Toggle3: return MilSpeed_Toggle(action);
+    case kMilAction_Hold15: case kMilAction_Hold2: case kMilAction_Hold3: return true; /* see ui/speed.c */
+    case kMilAction_Database: return MilBook_Show();
+    case kMilAction_Map:
+      if (MilBook_ShowMap()) return true;
+      return !wide && MilOriginal_ToggleMap();
+    case kMilAction_Heal: return MilRemaster_Heal();
+    case kMilAction_Walk: return wide && config->auto_walk && MilWalk_Resume();
+    case kMilAction_Minimap:
+      if (!config->area_map) return false;
+      config->area_map = config->area_map == kMilAreaMap_Corner ? kMilAreaMap_Page : kMilAreaMap_Corner;
+      break;
+    case kMilAction_StatusBar:
+      if (wide) return false; /* the wide screen has no status strip */
+      config->hud = !config->hud;
+      break;
+    case kMilAction_Language: config->english = !config->english; break;
+    default:
+      if (MilControls_HostCommand(action)) SnesHostCommand(MilControls_HostCommand(action), true);
+      return true;
+  }
+  MilConfig_Save();
+  return true;
+}
+
+/* The settings want to know which key. Ctrl, Alt and Shift can begin a combination, so they count once let go of. */
+static bool Answer(const union SDL_Event *event) {
+  static int alone;
+  if (!MilControls_Asks() || (event->type != SDL_KEYDOWN && event->type != SDL_KEYUP)) return false;
+  const int key = MilControls_KeyOf(event);
+  if (event->type == SDL_KEYUP) {
+    if (key && key == alone) MilMenu_TakeKey(key);
+    alone = 0;
+    return false; /* the game still has to hear about keys let go of */
+  }
+  if (event->key.repeat) return true;
+  alone = MilControls_IsModifier(key) ? key : 0;
+  if (!alone) MilMenu_TakeKey(key);
+  return true;
 }
 
 int MilOverlay_HandleEvent(const union SDL_Event *event) {
+  if (Answer(event)) return 1;
   if (MilSecond_HandleEvent(event)) return 1;
-  if (event->type == SDL_KEYDOWN && !IsGameButton(SNESRECOMP_SDL_EVENT_KEY(*event)) &&
-      MilCapture_HandleEvent(event)) return 1;
+  const bool pages = MilMenu_IsOpen() || MilBook_IsOpen(), down = event->type == SDL_KEYDOWN;
+  const MilAction action = down ? MilControls_ForKey(MilControls_KeyOf(event), pages) : kMilAction_None;
+  if (action == kMilAction_Screenshot || action == kMilAction_HostScreenshot || action == kMilAction_Video)
+    return event->key.repeat || MilOverlay_Do(action);
+  if (action == kMilAction_Fullscreen) return 0;
   if ((MilBook_IsOpen() && MilBook_HandleEvent(event)) || MilMenu_HandleEvent(event)) return 1;
-  if (event->type != SDL_KEYDOWN || event->key.repeat || IsGameButton(SNESRECOMP_SDL_EVENT_KEY(*event))) return 0;
-  if (SNESRECOMP_SDL_EVENT_MOD(*event) & (KMOD_CTRL | KMOD_ALT | KMOD_GUI)) return 0;
-  if (MilBook_HandleEvent(event)) return 1;
-  int *setting;
-  switch (SNESRECOMP_SDL_EVENT_KEY(*event)) {
-    case SDLK_d: return !MilMenu_IsOpen() && MilRemaster_Heal();
-    case SDLK_g: return !MilMenu_IsOpen() && MilRemaster_FillsWindow() && MilWalk_Resume();
-    case SDLK_m:
-      if (!g_mil_config.area_map) return 0;
-      g_mil_config.area_map = g_mil_config.area_map == kMilAreaMap_Corner ? kMilAreaMap_Page : kMilAreaMap_Corner;
-      MilConfig_Save();
-      return 1;
-    case SDLK_h:
-      if (MilRemaster_FillsWindow()) return 0; /* the wide screen has no status strip */
-      setting = &g_mil_config.hud;
-      break;
-    case SDLK_n: return !MilRemaster_FillsWindow() && MilOriginal_ToggleMap();
-    case SDLK_t: setting = &g_mil_config.english; break;
-    default: return 0;
+  if (down && !pages && action == kMilAction_None) {
+    /* The keys for the tabs turn the status page as well, where they have no other use. */
+    const MilAction turn = MilControls_ForKey(MilControls_KeyOf(event), true);
+    return (turn == kMilAction_Previous || turn == kMilAction_Next) && !event->key.repeat &&
+           MilRoster_Turn(turn == kMilAction_Next);
   }
-  *setting = !*setting;
-  MilConfig_Save();
-  return 1;
+  if (!down || action == kMilAction_None || MilControls_IsGame(action) || MilControls_HostCommand(action))
+    return 0;
+  return event->key.repeat || MilOverlay_Do(action);
 }

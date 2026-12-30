@@ -6,16 +6,16 @@
 #include <string.h>
 
 #include "common_rtl.h"
-#include "config.h"
 #include "config/runtime_config.h"
-#include "patches/roster.h"
 #include "remaster/log.h"
 #include "remaster/pages.h"
 #include "remaster/remaster.h"
 #include "sdl_compat.h"
 #include "ui/cells.h"
+#include "ui/controls.h"
 #include "ui/menu_pad.h"
 #include "ui/settings_menu.h"
+#include "ui/sounds.h"
 #include "ui/speech.h"
 
 static struct {
@@ -78,13 +78,14 @@ static void Open(MilTab tab) {
   s_book.row[kMilTab_Map] = -1; /* the floor the party is on */
   s_book.row[kMilTab_Log] = 0;
   MilMapPage_Open();
+  MilSounds_Play(kMilSound_Confirm);
 }
 
 void MilBook_Close(void) {
   if (s_book.open) s_book.open = false, s_book.leaving = true;
 }
 
-static void Press(MilKey key) {
+static void DoPress(MilKey key) {
   enum { kPage = 12 };
   int *row = &s_book.row[s_book.tab];
   if (s_book.tab == kMilTab_Map && MilMapPage_Press(key)) return;
@@ -107,6 +108,30 @@ static void Press(MilKey key) {
   }
 }
 
+/* The sounds of the game's own menus. A choice that is not possible sounds like going back there. Where a list ends is
+ * only known once it has been drawn, so a step through one is heard then. */
+static struct { bool stepped; int row; } s_sound;
+
+static void Press(MilKey key) {
+  const MilTab tab = s_book.tab;
+  const int row = s_book.row[tab], spot = MilMapPage_Spot();
+  const bool pointing = spot >= 0;
+  DoPress(key);
+  const int now = MilMapPage_Spot();
+  if (!s_book.open) MilSounds_Play(key == kMilKey_Choose ? kMilSound_Confirm : kMilSound_Cancel);
+  else if (tab != s_book.tab) MilSounds_Play(kMilSound_Move);
+  else if (pointing != (now >= 0)) MilSounds_Play(pointing ? kMilSound_Cancel : kMilSound_Confirm);
+  else if (pointing && key == kMilKey_Choose) MilSounds_Play(kMilSound_Cancel);
+  else if (pointing) MilSounds_Play(spot != now ? kMilSound_Move : kMilSound_None);
+  else if (key == kMilKey_Choose && tab == kMilTab_Demons) MilSounds_Play(kMilSound_Confirm);
+  else if (row != s_book.row[tab] && !s_sound.stepped) s_sound.stepped = true, s_sound.row = row;
+}
+
+static void SoundSteps(void) {
+  if (s_sound.stepped && s_sound.row != s_book.row[s_book.tab]) MilSounds_Play(kMilSound_Move);
+  s_sound.stepped = false;
+}
+
 /* ---- Input ---- */
 
 static bool Allowed(void) {
@@ -126,105 +151,48 @@ bool MilBook_ShowMap(void) {
 bool MilBook_CanShow(void) { return MilConfig_IsWide() && MilRemaster_Ready(); }
 
 bool MilBook_HandleEvent(const union SDL_Event *event) {
-  if (event->type != SDL_KEYDOWN) return false;
-  const int key = SNESRECOMP_SDL_EVENT_KEY(*event), held = SNESRECOMP_SDL_EVENT_MOD(*event);
-  if (!s_book.open) {
-    if (event->key.repeat || MilMenu_IsOpen()) return false;
-    if ((key == SDLK_q || key == SDLK_e) && !(held & (KMOD_CTRL | KMOD_ALT | KMOD_GUI)))
-      return MilRoster_Turn(key == SDLK_e);
-    if (!Allowed()) return false;
-    if (key == SDLK_b) Open(s_book.tab);
-    else if (key == SDLK_n && Offered(kMilTab_Map)) Open(kMilTab_Map);
-    else return false;
-    return true;
-  }
-  if (FindCmdForSdlKey(key, held) == kKeys_Fullscreen) return false;
-  if (held & (KMOD_CTRL | KMOD_ALT | KMOD_GUI)) return true;
-  switch (key) {
-    case SDLK_UP: Press(kMilKey_Up); break;
-    case SDLK_DOWN: Press(kMilKey_Down); break;
-    case SDLK_LEFT: Press(kMilKey_Left); break;
-    case SDLK_RIGHT: Press(kMilKey_Right); break;
-    case SDLK_q: Press(kMilKey_Previous); break;
-    case SDLK_e: Press(kMilKey_Next); break;
-    case SDLK_n: Press(kMilKey_Map); break;
-    case SDLK_RETURN: case SDLK_SPACE: if (!event->key.repeat) Press(kMilKey_Choose); break;
-    case SDLK_b: case SDLK_ESCAPE: if (!event->key.repeat) Press(kMilKey_Close); break;
+  if (event->type != SDL_KEYDOWN || !s_book.open) return false;
+  const bool again = event->key.repeat;
+  switch (MilControls_ForKey(MilControls_KeyOf(event), true)) {
+    case kMilAction_Up: Press(kMilKey_Up); break;
+    case kMilAction_Down: Press(kMilKey_Down); break;
+    case kMilAction_Left: Press(kMilKey_Left); break;
+    case kMilAction_Right: Press(kMilKey_Right); break;
+    case kMilAction_Previous: Press(kMilKey_Previous); break;
+    case kMilAction_Next: Press(kMilKey_Next); break;
+    case kMilAction_Map: Press(kMilKey_Map); break;
+    case kMilAction_Confirm: if (!again) Press(kMilKey_Choose); break;
+    case kMilAction_Database: case kMilAction_Cancel: if (!again) Press(kMilKey_Close); break;
+    case kMilAction_Settings: if (!again) MilMenu_Open(); break;
     default: break;
   }
   return true;
 }
 
-static bool s_pad, s_held;
+static bool s_held;
 bool MilBook_KeysHeld(void) { return s_held; }
-bool MilBook_PadThere(void) { return s_pad; }
 
-static bool Held(SDL_GameController *pad, int button) {
-  return button >= 0 && SDL_GameControllerGetButton(pad, (SDL_GameControllerButton)button) != 0;
-}
-
-/* What is written on the button that accepts, or goes back. */
-static const char *s_accept = "A", *s_back = "B";
-const char *MilBook_PadName(bool accept) { return accept ? s_accept : s_back; }
+/* The keys for the tabs do it as well, if they have no other use in the game (see MilOverlay_HandleEvent). */
 const char *MilBook_TurnName(bool next) {
-  return s_pad ? next ? "R1" : "L1" : next ? "E" : "Q";
-}
-static const char *NameOf(SDL_GameController *pad, int button, const char *otherwise) {
-#if SNESRECOMP_SDL3
-  static const char *const kLabels[] = {NULL, "A", "B", "X", "Y", "Cross", "Circle", "Square", "Triangle"};
-  const int label = button < 0 ? 0 : (int)SDL_GetGamepadButtonLabel(pad, (SDL_GamepadButton)button);
-  if (label > 0 && label < (int)(sizeof(kLabels) / sizeof(kLabels[0]))) return kLabels[label];
-#endif
-  (void)pad;
-  static const char *const kUsual[] = {"A", "B", "X", "Y"};
-  return button >= 0 && button < 4 ? kUsual[button] : otherwise;
+  const int key = MilControls_Get(next ? kMilAction_Next : kMilAction_Previous, kMilDevice_Keyboard);
+  if (!MilMenuPad_IsThere() && key && MilControls_ForKey(key, false) == kMilAction_None)
+    return MilControls_NameOf(kMilDevice_Keyboard, key);
+  const char *name = MilControls_Name(next ? kMilAction_R : kMilAction_L);
+  return name ? name : next ? "R" : "L";
 }
 
-/* The pads the host has opened. Not all have a player number. */
-static int Pads(SDL_GameController **pads, int max) {
-  int count = 0, all = 0;
-#if SNESRECOMP_SDL3
-  SDL_JoystickID *ids = SDL_GetGamepads(&all);
-  for (int i = 0; ids && i < all && count < max; i++)
-    if ((pads[count] = SDL_GetGamepadFromID(ids[i]))) count++;
-  SDL_free(ids);
-#else
-  all = SDL_NumJoysticks();
-  for (int i = 0; i < all && count < max; i++)
-    if ((pads[count] = SDL_GameControllerFromInstanceID(SDL_JoystickGetDeviceInstanceID(i)))) count++;
-#endif
-  return count;
-}
-
-/* The host keeps gamepad events to itself, so look at the pads. A held direction repeats. */
+/* Looks at the controllers, for a held direction repeats. */
 void MilBook_Poll(void) {
-  enum { kFirst = 400, kNext = 70, kPulled = 16000, kMaxPads = 8 };
-  static const struct { SDL_GameControllerButton button; MilKey key; } kButtons[] = {
-    {SDL_CONTROLLER_BUTTON_DPAD_UP, kMilKey_Up}, {SDL_CONTROLLER_BUTTON_DPAD_DOWN, kMilKey_Down},
-    {SDL_CONTROLLER_BUTTON_DPAD_LEFT, kMilKey_Left}, {SDL_CONTROLLER_BUTTON_DPAD_RIGHT, kMilKey_Right},
-    {SDL_CONTROLLER_BUTTON_LEFTSHOULDER, kMilKey_Previous}, {SDL_CONTROLLER_BUTTON_RIGHTSHOULDER, kMilKey_Next}};
+  enum { kFirst = 400, kNext = 70 };
+  static const MilAction kActions[kMilKeyCount] = {
+    [kMilKey_Up] = kMilAction_Up, [kMilKey_Down] = kMilAction_Down, [kMilKey_Left] = kMilAction_Left,
+    [kMilKey_Right] = kMilAction_Right, [kMilKey_Choose] = kMilAction_Confirm, [kMilKey_Close] = kMilAction_Cancel,
+    [kMilKey_Previous] = kMilAction_Previous, [kMilKey_Next] = kMilAction_Next, [kMilKey_Map] = kMilAction_Map,
+    [kMilKey_Book] = kMilAction_Database};
   static bool before[kMilKeyCount];
   static uint32_t next[kMilKeyCount];
   bool now[kMilKeyCount] = {false}, any = false;
-  SDL_GameController *pads[kMaxPads];
-  const int count = Pads(pads, kMaxPads);
-  s_pad = count > 0;
-  if (count) s_accept = NameOf(pads[0], MilMenuPad_Accept(), "A"),
-      s_back = NameOf(pads[0], MilMenuPad_Back(), "B");
-  for (int i = 0; i < count; i++) {
-    SDL_GameController *pad = pads[i];
-    for (int b = 0; b < (int)(sizeof(kButtons) / sizeof(kButtons[0])); b++)
-      now[kButtons[b].key] |= SDL_GameControllerGetButton(pad, kButtons[b].button) != 0;
-    now[kMilKey_Choose] |= Held(pad, MilMenuPad_Accept());
-    now[kMilKey_Close] |= Held(pad, MilMenuPad_Back());
-    now[kMilKey_Map] |= MilMenuPad_TriggerFree(false) && SDL_GameControllerGetAxis(pad,
-            SDL_CONTROLLER_AXIS_TRIGGERLEFT) > kPulled;
-    now[kMilKey_Book] |= MilMenuPad_TriggerFree(true) && SDL_GameControllerGetAxis(pad,
-            SDL_CONTROLLER_AXIS_TRIGGERRIGHT) > kPulled;
-    /* With Back held the sticks are the host's. */
-    now[kMilKey_Heal] |= MilMenuPad_LeftStickFree() && Held(pad, SDL_CONTROLLER_BUTTON_LEFTSTICK) &&
-        !Held(pad, SDL_CONTROLLER_BUTTON_BACK);
-  }
+  for (int k = 0; k < kMilKeyCount; k++) now[k] = MilMenuPad_HoldsOnPage(kActions[k]);
   const uint32_t time = SDL_GetTicks();
   for (int k = 0; k < kMilKeyCount; k++) {
     any |= now[k];
@@ -234,11 +202,7 @@ void MilBook_Poll(void) {
     if (again) next[k] = time + kNext;
     before[k] = now[k];
     if (!pressed && !again) continue;
-    if (k == kMilKey_Heal) {
-      if (!s_book.open && Allowed()) MilRemaster_Heal();
-    } else if (s_book.open) Press((MilKey)k);
-    else if (Allowed() && !s_book.leaving && ((k == kMilKey_Map && Offered(kMilTab_Map)) || k == kMilKey_Book))
-      Open(k == kMilKey_Map ? kMilTab_Map : s_book.tab);
+    if (s_book.open) Press((MilKey)k);
   }
   /* A key that chose something here, such as Enter, must not reach the game as well. */
   int keys = 0;
@@ -269,8 +233,21 @@ int MilPages_Scroll(MilTab tab, int count, int room) {
 void MilPages_Bar(MilPaint *p, float x, float y, float w, float h) { MilUi_Cursor(p, x - 14, y, w + 28, h); }
 
 void MilPages_Empty(MilPaint *p, float x, float y, float w, const char *text) {
+  s_book.row[s_book.tab] = 0;
   MilPages_Tell("%s", text);
   MilPaint_Paragraph(p, kMilFace_Text, 32, x + kMilPagePad, y + 24, w - 2 * kMilPagePad, MilTheme_Dim(), text, -1, true);
+}
+
+static bool EndsWithColon(const char *text) {
+  enum { kCellColon = 0x95 };
+  const size_t len = strlen(text);
+  if (!len) return false;
+  if (text[len - 1] == ':') return true;
+  if (len >= kMilCell_Bytes) {
+    const int cell = MilCell_At(text + len - kMilCell_Bytes);
+    if (cell && MilCell_Tile(cell) == kCellColon) return true;
+  }
+  return false;
 }
 
 static void LogPage(MilFrame *f, float x, float y, float w, float h) {
@@ -290,34 +267,40 @@ static void LogPage(MilFrame *f, float x, float y, float w, float h) {
   const float inner = fminf(w - 2 * kMilPagePad, 1300);
   for (int i = -*row; i < count; i++) {
     const char *text = MilLog_Line(i);
+    if (!*text) continue;
     const float tall = MilPaint_Paragraph(p, kMilFace_Text, 30, 0, 0, inner, 0, text, -1, false) + 10;
     if (bottom - tall < y + 14) break;
     bottom -= tall;
-    MilPaint_Paragraph(p, kMilFace_Text, 30, x + kMilPagePad, bottom, inner, text[strlen(text) - 1] == ':'
-                          ? MilTheme_Gold()
-                          : MilTheme_Text(),
-                          text, -1, true);
+    MilPaint_Paragraph(p, kMilFace_Text, 30, x + kMilPagePad, bottom, inner, EndsWithColon(text) ? MilTheme_Gold()
+                          : MilTheme_Text(), text, -1, true);
   }
 }
 
 void MilBook_Draw(MilFrame *f) {
+  enum { kGap = 14, kSmallGap = 8, kLeast = 96 };
   if (!s_book.open) return;
   *s_row = 0;
   MilPaint *p = &f->paint;
   char help[64];
-  snprintf(help, sizeof(help), "%s: page    %s: close", s_pad ? "Shoulders" : "Q, E", s_pad ? s_back : "Esc");
+  snprintf(help, sizeof(help), "%s: page    %s: close", MilControls_Turning(),
+           MilControls_OnPage(kMilAction_Cancel));
   p->fade = 1;
   MilUi_Ground(p, 0, 0, p->width, p->height);
-  float x = 40;
+  /* The help beside the tabs is longer or shorter with the names of the keys. */
+  int tabs = 0;
+  for (int i = 0; i < kMilTabCount; i++) tabs += Offered((MilTab)i);
+  const float room = p->width - 80 - MilPaint_TextWidth(p, kMilFace_Text, 24, help) - 24;
+  float tab = 200, gap = kGap, x = 40;
+  if (tabs && (float)tabs * tab + (float)(tabs - 1) * gap > room)
+    gap = kSmallGap, tab = fmaxf(kLeast, (room - (float)(tabs - 1) * gap) / (float)tabs);
   for (int i = 0; i < kMilTabCount; i++) {
-    enum { kTab = 200 };
     if (!Offered((MilTab)i)) continue;
-    MilUi_Box(p, i == (int)s_book.tab ? kMilBox_Chosen : kMilBox_Button, x, 28, kTab, 56, 0);
-    MilPaint_TextFit(p, kMilFace_Strong, 34, x + kTab / 2.0f, 37, kTab - 24, kMilAlign_Center,
-                        MilTheme_Text(), kNames[i]);
-    x += kTab + 14;
+    MilUi_Box(p, i == (int)s_book.tab ? kMilBox_Chosen : kMilBox_Button, x, 28, tab, 56, 0);
+    MilPaint_TextFit(p, kMilFace_Strong, 34, x + tab / 2, 37, tab - 24, kMilAlign_Center, MilTheme_Text(), kNames[i]);
+    x += tab + gap;
   }
-  MilPaint_Text(p, kMilFace_Text, 24, p->width - 40, 36, kMilAlign_Right, MilTheme_Dim(), help);
+  MilPaint_TextFit(p, kMilFace_Text, 24, p->width - 40, 36, fmaxf(120, p->width - 48 - x), kMilAlign_Right,
+                   MilTheme_Dim(), help);
   const float top = 112, h = p->height - top - 28, w = p->width - 80;
   switch (s_book.tab) {
     case kMilTab_Map: MilMapPage_Draw(f, 40, top, w, h); break;
@@ -326,5 +309,6 @@ void MilBook_Draw(MilFrame *f) {
     case kMilTab_Fusions: MilFusionPage_Draw(f, 40, top, w, h); break;
     default: LogPage(f, 40, top, w, h); break;
   }
+  SoundSteps();
   Speak();
 }

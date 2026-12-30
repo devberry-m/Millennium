@@ -2,6 +2,7 @@
 #include <stdbool.h>
 
 #include "config/options.h"
+#include "ui/controls.h"
 
 union SDL_Event;
 
@@ -12,6 +13,7 @@ typedef enum MilPress {
   kMilPress_Up, kMilPress_Down, kMilPress_Left, kMilPress_Right,
   kMilPress_Previous, kMilPress_Next, /* group */
   kMilPress_Accept, kMilPress_Back,
+  kMilPress_Remove, /* what is set in this place */
 } MilPress;
 
 /* Where the cursor is. */
@@ -24,7 +26,7 @@ typedef enum MilMenuPlace {
 typedef struct MilMenuTarget {
   MilMenuPlace place;
   int index; /* the group, row, card or button */
-  int by;
+  int by;    /* or, on a row with a key and a button, which of the two and 1 */
   bool around;
 } MilMenuTarget;
 
@@ -37,6 +39,8 @@ typedef struct MilMenuView {
   MilMenuPlace place;
   MilGroup group;
   int row;                    /* in the group */
+  MilAction action;           /* the one in this row, or None if it is an option */
+  MilDevice device;           /* and whether the cursor is on its key or its button */
   MilPreset card;         /* the one looked at */
   int button;                 /* the one under the cursor, if it is there */
   int buttons;
@@ -47,12 +51,20 @@ typedef struct MilMenuView {
 } MilMenuView;
 
 bool MilMenu_IsOpen(void);
+/* Also while the key that closed it is still held. */
+bool MilMenu_HoldsGame(void);
 bool MilMenu_Open(void);
 void MilMenu_Close(void);
 void MilMenu_View(MilMenuView *out);
 /* One press while the menu is open. */
 void MilMenu_Press(MilPress press);
+/* The answer to MilControls_Ask. */
+void MilMenu_TakeKey(int key);
+void MilMenu_TakeButton(int button);
 bool MilMenu_HandleEvent(const union SDL_Event *event);
+/* The options of a group and, below those of the controls, a row for everything that has a key or a button. */
+int MilMenu_Rows(MilGroup group);
+MilAction MilMenu_ActionAt(MilGroup group, int row);
 /* Host hook: nonzero asks the host to switch between paused and running. */
 int MilMenu_PollPause(int paused);
 /* Reads out what the cursor is on. To be called for every picture that shows the menu. */

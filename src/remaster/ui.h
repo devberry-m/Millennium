@@ -162,5 +162,6 @@ void MilUi_ForgetNotices(void);
 void MilUi_ForgetAlignment(void);
 void MilUi_ForgetMessages(void);
 void MilUi_ForgetParty(void);
+void MilUi_ForgetFusion(void);
 void MilUi_NotifyWhile(const char *text, uint32_t color);
 void MilUi_Notices(MilFrame *f);

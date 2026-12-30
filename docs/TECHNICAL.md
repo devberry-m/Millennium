@@ -259,8 +259,10 @@ figures and wrote the file at a Terminal. The script chose level, demons, gear a
 A save file holds what a player has and has done, and no part of the ROM.
 
 `src/ui/sandbox.c` puts the player's save aside, moves the save folder to `saves/sandbox`,
-restarts the console and goes through the title to the file without showing it. While it
-is on, no settings are written.
+restarts the console and goes through the title to the file without showing it. It uses the
+Experimental preset with normal rules, and keeps the language, the controls and the
+accessibility settings. While it is on, no settings are written. The rewind history is
+cleared on the way in and out, so that it never leads from one save to the other.
 
 ## Settings and presets
 

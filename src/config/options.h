@@ -10,6 +10,7 @@ typedef enum MilGroup {
   kMilGroup_Intel,     /* what the original kept hidden */
   kMilGroup_Challenge,
   kMilGroup_Rules,
+  kMilGroup_Controls,
   kMilGroup_Accessibility,
   kMilGroup_Language,
   kMilGroupCount,

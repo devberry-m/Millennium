@@ -74,7 +74,7 @@ A preset just fills in your starting settings. You can change any of them later.
 | **Experimental** | Everything in Enhanced, plus known enemy weaknesses, quests, auto-walk, faster walking and Law/Chaos dialogue markers. |
 | **Custom** | Opens the settings menu so you can build your own setup. |
 
-Language, controller layout, second screen, accessibility and everything under [Challenge](docs/CHALLENGE-MODE.md) are outside presets. Damage forecasts and negotiation hints are off in all of them, and all Rules sliders stay at 100% until you change them.
+Language, controller layout, second screen, menu sounds, accessibility and everything under [Challenge](docs/CHALLENGE-MODE.md) are outside presets. Damage forecasts and negotiation hints are off in all of them, and all Rules sliders stay at 100% until you change them.
 
 ---
 
@@ -170,7 +170,7 @@ Press **`N`** to open a map of every floor you have explored, plus all three ove
 | | |
 |---|---|
 | **Bug fixes** | Sukukaja, Dekaja and other broken spells work properly, armor resistances actually apply and Tarukaja no longer overflows strong attacks. [Full bug fix list](docs/GAMEPLAY-AND-ACCESSIBILITY.md#bug-fixes) |
-| **Quality of life** | Faster text and combat, one-button quick heal, auto-sorted inventory and returning to the title screen after saving |
+| **Quality of life** | 1.5x, 2x and 3x speed, keys and buttons you can all change, the game's own menu sounds in the settings, faster text and combat, one-button quick heal, auto-sorted inventory and returning to the title screen after saving |
 | **Accessibility** | Readable font, high contrast mode, reduced flashing and screen-reader speech for menus, dialogue and navigation |
 | **Capture** | Screenshots (`I`) and video recording (`O`, requires [FFmpeg](https://ffmpeg.org/)) |
 | **Framework features** | Save states, rewind, fast-forward, fullscreen and shaders |
@@ -207,8 +207,10 @@ These pages come with every download, in `docs/`:
 | **Screenshot, video** | `I`, `O` | Select + L, Select + left stick |
 | **Save states, rewind** | `F11`, `F12` | Select + R, Select + right stick |
 | **Fast-forward, fullscreen** | `Tab`, `Alt+Enter` |  |
+| **1.5x, 2x and 3x speed**, hold or toggle | Your choice | Your choice |
 
-The keys for the game's own buttons can be changed in the launcher.
+These are the defaults. You can change every key and button in the game: press `Esc` and go to
+**Controls**. **Reset to defaults** brings these back.
 
 ---
 

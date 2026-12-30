@@ -17,3 +17,5 @@ const uint32_t *MilLower_Picture(int pixel_width, int pixel_height);
 unsigned MilLower_Drawn(void);
 /* A tap on it, as parts of its width and height. */
 void MilLower_Tap(float x, float y);
+/* Until the next picture there is nothing to draw or to tap. */
+void MilLower_Forget(void);

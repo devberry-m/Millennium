@@ -68,15 +68,27 @@ static uint32_t Judge(const Made *m, char *text, size_t size) {
 
 /* ---- The right side ---- */
 
+/* What was asked last, for as long as the party stays in the house. Its levels and the moon decide as well. */
+static struct {
+  bool any;
+  MilHouse shown;              /* the last list that was complete: the game takes it away and writes the next line by line */
+  int rows[kMilHouseRows + 3]; /* the list that `made` is about */
+  int outcomes[3];             /* the parts of a random result */
+  MilHouse partners;
+} s_asked;
+
+void MilUi_ForgetFusion(void) { memset(&s_asked, 0, sizeof(s_asked)); }
+
 static void Outcomes(MilPaint *p, const MilHouse *h, float x, float y, float w) {
   enum { kMost = 16 };
-  /* The same question again for as long as the cursor stays. */
-  static int asked[3] = {-1, -1, -1}, count;
+  static int count;
   static MilOutcome out[kMost];
   int part[3] = {h->picked[0], h->picked[1], kNobody};
   part[h->stage] = h->rows[h->cursor];
-  if (memcmp(asked, part, sizeof(asked)))
-    memcpy(asked, part, sizeof(asked)), count = MilFusion_Outcomes(part[0], part[1], part[2], out, kMost);
+  int key[3];
+  for (int i = 0; i < 3; i++) key[i] = part[i] + 2; /* nobody is no 0 */
+  if (memcmp(s_asked.outcomes, key, sizeof(key)))
+    memcpy(s_asked.outcomes, key, sizeof(key)), count = MilFusion_Outcomes(part[0], part[1], part[2], out, kMost);
   MilPaint_Text(p, kMilFace_Strong, 36, x, y, kMilAlign_Left, MilTheme_Gold(), "Random result");
   y += 58;
   for (int i = 0; i < count; i++, y += 38) {
@@ -112,13 +124,12 @@ static void Result(MilPaint *p, const MilHouse *h, const Made *m, float x, float
 /* The first of two: what it makes with each of the others. */
 static void Partners(MilPaint *p, const MilHouse *h, float x, float y, float w) {
   enum { kLine = 46 };
-  static MilHouse asked;
   static int with[kMilHouseRows], count;
   static Made made[kMilHouseRows];
   const bool swords = h->demons == 0;
-  if (memcmp(&asked, h, sizeof(asked))) {
+  if (memcmp(&s_asked.partners, h, sizeof(*h))) {
     int stock[kMilStock], demons = h->swords == 1 ? MilDemon_Stock(stock) : 0;
-    asked = *h, count = 0;
+    s_asked.partners = *h, count = 0;
     for (int i = 0; i < (h->swords == 1 ? demons : h->count); i++) {
       if (h->swords != 1 && i == h->cursor) continue;
       const int part[3] = {h->rows[h->cursor], with[count] = h->swords == 1 ? stock[i] : h->rows[i], kNobody};
@@ -160,22 +171,22 @@ static void Rows(MilPaint *p, const MilHouse *h, const Made *made, float x, floa
 }
 
 bool MilUi_Fusion(MilFrame *f) {
-  static MilHouse shown; /* the last list that was complete: the game takes it away and writes the next line by line */
-  static bool any;
   static Made made[kMilHouseRows];
-  static int asked_rows[kMilHouseRows + 3];
   MilHouse now;
-  if (!MilFusion_House(&now)) return any = false;
-  if (now.listed) shown = now, any = true;
+  if (!MilFusion_House(&now)) {
+    if (s_asked.any) MilUi_ForgetFusion();
+    return false;
+  }
+  if (now.listed) s_asked.shown = now, s_asked.any = true;
   MilPaint *p = &f->paint;
   MilUi_Ground(p, 0, 0, p->width, p->height);
-  if (!any) return true;
-  const MilHouse *h = &shown;
+  if (!s_asked.any) return true;
+  const MilHouse *h = &s_asked.shown;
   int key[kMilHouseRows + 3] = {h->demons * 100 + h->swords * 10 + h->stage, h->stage ? h->picked[0] : 0,
                                 h->stage > 1 ? h->picked[1] : 0};
   for (int i = 0; i < h->count; i++) key[3 + i] = h->rows[i] + 1;
-  if (g_mil_config.fusion_results && IsLast(h) && memcmp(key, asked_rows, sizeof(key))) {
-    memcpy(asked_rows, key, sizeof(key));
+  if (g_mil_config.fusion_results && IsLast(h) && memcmp(key, s_asked.rows, sizeof(key))) {
+    memcpy(s_asked.rows, key, sizeof(key));
     for (int i = 0; i < h->count; i++) made[i] = WithRow(h, i);
   }
   p->fade = 1; /* the game goes dark between its lists */

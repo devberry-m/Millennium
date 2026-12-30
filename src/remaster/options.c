@@ -5,8 +5,9 @@
 #include <string.h>
 
 #include "config/runtime_config.h"
-#include "remaster/book.h"
 #include "remaster/ui.h"
+#include "ui/controls.h"
+#include "ui/menu_pad.h"
 #include "ui/second_window.h"
 
 /* The pages are laid out on 1920 by 1080 units, which go to the middle of windows of another shape. */
@@ -15,7 +16,7 @@ static float s_left, s_top;
 
 /* ---- What can be clicked ---- */
 
-enum { kMostSpots = 64 };
+enum { kMostSpots = 96 };
 static struct {
   float width, height;
   int count;
@@ -99,12 +100,10 @@ static void Value(MilPaint *p, const MilOption *o, bool asks, float right, float
 
 /* The way to say "Esc" and the like for the device in use. */
 static const char *Keys(char *out, size_t size, bool settings, bool back) {
-  if (MilBook_PadThere())
-    snprintf(out, size, "D-pad: Navigate    %s: Select%s%s%s", MilBook_PadName(true), settings
-             ? "    Shoulders: Group" : "", back ? "    " : "", back ? MilBook_PadName(false) : "");
-  else snprintf(out, size, "Arrows: Navigate    Enter: Select%s%s", settings ? "    Q, E: Group" : "", back ? "    Esc"
-                : "");
-  if (back) snprintf(out + strlen(out), size - strlen(out), ": Back");
+  const char *turning = settings ? MilControls_Turning() : "";
+  snprintf(out, size, "%s: Navigate    %s: Select%s%s%s%s%s%s", MilMenuPad_IsThere() ? "D-pad" : "Arrows",
+           MilControls_OnPage(kMilAction_Confirm), *turning ? "    " : "", turning, *turning ? ": Group" : "",
+           back ? "    " : "", back ? MilControls_OnPage(kMilAction_Cancel) : "", back ? ": Back" : "");
   return out;
 }
 
@@ -136,27 +135,126 @@ static void GroupNotes(MilPaint *p, MilGroup group, float x, float y, float w) {
   Note(p, x, y, w, MilTheme_Text(), "Known demons are those you have beaten or that have been in your party.");
 }
 
+static void OptionRow(MilPaint *p, const MilMenuView *v, int i, float x, float line, float w, float step) {
+  const MilOption *o = MilOptions_At(v->group, i);
+  const MilMenuTarget row = {kMilMenuPlace_Rows, i, 0, false};
+  const bool here = v->place == kMilMenuPlace_Rows && i == v->row, blocked = MilOption_Blocked(o) != NULL;
+  const uint32_t faint = (MilTheme_Dim() & 0xFFFFFF) | 0xA0000000;
+  const uint32_t ink = here ? MilTheme_Text() : blocked ? faint : MilOption_IsOff(o) ? MilTheme_Dim()
+      : MilTheme_Good();
+  const float into = (step - 38) / 2;
+  if (here) MilUi_Cursor(p, x + 12, line, w - 24, step);
+  if (MilOption_Changed(o)) MilPaint_Fill(p, x + 26, line + into + 14, 11, 11, MilTheme_Gold());
+  Spot(x + 12, line, w - 24, step, row);
+  MilPaint_TextFit(p, kMilFace_Text, kText, x + 52, line + into, w * 0.46f, kMilAlign_Left,
+                   blocked && !here ? faint : MilTheme_Text(), MilOption_Label(o));
+  Value(p, o, here && v->question, x + w - 24, line + into, w * 0.4f, here, ink, row);
+}
+
 static void Rows(MilPaint *p, const MilMenuView *v, float x, float y, float w, float h) {
   MilUi_Box(p, kMilBox_Inset, x, y, w, h, MilTheme_Edge());
+  const int count = MilOptions_Count(v->group);
+  const float step = fminf(kRow, (h - 24) / (float)(count ? count : 1));
   float line = y + 12;
-  const MilOption *o;
-  int count = 0;
-  while (MilOptions_At(v->group, count)) count++;
-  const float step = fminf(kRow, (h - 24) / (float)(count ? count : 1)), into = (step - 38) / 2;
-  for (int i = 0; (o = MilOptions_At(v->group, i)); i++, line += step) {
-    const MilMenuTarget row = {kMilMenuPlace_Rows, i, 0, false};
-    const bool here = v->place == kMilMenuPlace_Rows && i == v->row, blocked = MilOption_Blocked(o) != NULL;
-    const uint32_t faint = (MilTheme_Dim() & 0xFFFFFF) | 0xA0000000;
-    const uint32_t ink = here ? MilTheme_Text() : blocked ? faint : MilOption_IsOff(o) ? MilTheme_Dim()
-        : MilTheme_Good();
-    if (here) MilUi_Cursor(p, x + 12, line, w - 24, step);
-    if (MilOption_Changed(o)) MilPaint_Fill(p, x + 26, line + into + 14, 11, 11, MilTheme_Gold());
-    Spot(x + 12, line, w - 24, step, row);
-    MilPaint_TextFit(p, kMilFace_Text, kText, x + 52, line + into, w * 0.46f, kMilAlign_Left,
-                        blocked && !here ? faint : MilTheme_Text(), MilOption_Label(o));
-    Value(p, o, here && v->question, x + w - 24, line + into, w * 0.4f, here, ink, row);
-  }
+  for (int i = 0; i < count; i++, line += step) OptionRow(p, v, i, x, line, w, step);
   GroupNotes(p, v->group, x + 26, line + 20, w - 52);
+}
+
+/* ---- The list of what has a key and a button ---- */
+
+enum { kCell = 236, kKeysAt = 440, kButtonsAt = 684, kLines = 12, kMostLines = 80 };
+
+static void HeadingRow(MilPaint *p, const char *text, float x, float line, float w) {
+  MilPaint_Fill(p, x + 26, line + kRow - 4, w - 66, MilPaint_Dot(p, 1), MilTheme_Edge());
+  MilPaint_Text(p, kMilFace_Strong, 28, x + 26, line + 12, kMilAlign_Left, MilTheme_Gold(), text);
+  MilPaint_Text(p, kMilFace_Text, 24, x + kKeysAt + kCell / 2.0f, line + 16, kMilAlign_Center,
+                   MilTheme_Dim(), "Keyboard");
+  MilPaint_Text(p, kMilFace_Text, 24, x + kButtonsAt + kCell / 2.0f, line + 16, kMilAlign_Center,
+                   MilTheme_Dim(), "Controller");
+}
+
+static void ActionRow(MilPaint *p, const MilMenuView *v, int i, float x, float line, float w) {
+  const MilAction action = MilMenu_ActionAt(v->group, i);
+  const bool here = v->place == kMilMenuPlace_Rows && i == v->row;
+  if (here) MilPaint_Fill(p, x + 12, line, w - 40, kRow, (MilTheme_Text() & 0xFFFFFF) | 0x18000000);
+  Spot(x + 12, line, w - 40, kRow, (MilMenuTarget){kMilMenuPlace_Rows, i, 0, false});
+  MilPaint_TextFit(p, kMilFace_Text, kText, x + 52, line + 9, kKeysAt - 64, kMilAlign_Left, MilTheme_Text(),
+                      MilControls_Label(action));
+  for (int d = 0; d < kMilDeviceCount; d++) {
+    const float cell = x + (d == kMilDevice_Controller ? kButtonsAt : kKeysAt);
+    const bool chosen = here && d == (int)v->device, asks = chosen && MilControls_Asks();
+    const int value = MilControls_Get(action, (MilDevice)d);
+    if (chosen) MilUi_Cursor(p, cell, line + 2, kCell, kRow - 4);
+    if (MilControls_IsChanged(action, (MilDevice)d))
+      MilPaint_Fill(p, cell + 8, line + 23, 11, 11, MilTheme_Gold());
+    MilPaint_TextFit(p, kMilFace_Text, kText, cell + kCell / 2.0f, line + 9, kCell - (asks ? 24 : 48), kMilAlign_Center,
+                        chosen ? MilTheme_Text() : value ? MilTheme_Good() : MilTheme_Dim(),
+                        asks ? d == kMilDevice_Controller ? "Press a button" : "Press a key"
+                        : value ? MilControls_NameOf((MilDevice)d, value) : "-");
+    Spot(cell, line, kCell, kRow, (MilMenuTarget){kMilMenuPlace_Rows, i, d + 1, false});
+  }
+}
+
+/* Longer than the page. The heading of the first row that is shown stays at the top. */
+static void Actions(MilPaint *p, const MilMenuView *v, float x, float y, float w, float h) {
+  static int first;
+  struct { int row; const char *heading; } lines[kMostLines];
+  const char *heading = NULL;
+  int count = 0, cursor = 0;
+  MilUi_Box(p, kMilBox_Inset, x, y, w, h, MilTheme_Edge());
+  for (int i = 0; i < MilMenu_Rows(v->group) && count + 1 < kMostLines; i++) {
+    const MilAction action = MilMenu_ActionAt(v->group, i);
+    const char *next = action == kMilAction_None ? NULL : MilControls_Heading(action);
+    if (next) heading = next, lines[count].row = -1, lines[count++].heading = heading;
+    if (i == v->row) cursor = count;
+    lines[count].row = i, lines[count++].heading = heading;
+  }
+  if (first > cursor - 1) first = cursor - 1;
+  if (first < cursor - kLines + 1) first = cursor - kLines + 1;
+  if (first > count - kLines) first = count - kLines;
+  if (first < 0) first = 0;
+  for (int i = first; i < first + kLines && i < count; i++) {
+    const float line = y + 12 + (float)(i - first) * kRow;
+    const bool action = lines[i].row >= 0 && MilMenu_ActionAt(v->group, lines[i].row) != kMilAction_None;
+    if (lines[i].row < 0 || (i == first && action)) HeadingRow(p, lines[i].heading, x, line, w);
+    else if (action) ActionRow(p, v, lines[i].row, x, line, w);
+    else OptionRow(p, v, lines[i].row, x, line, w - 16, kRow);
+  }
+  /* The bar at the right; a click on it goes there. */
+  const float track = kLines * kRow, bar = track * kLines / (float)count, part = track / kLines;
+  MilPaint_Fill(p, x + w - 22, y + 12, 8, track, (MilTheme_Dim() & 0xFFFFFF) | 0x40000000);
+  MilPaint_Fill(p, x + w - 22, y + 12 + track * (float)first / (float)count, 8, bar, MilTheme_Gold());
+  for (int i = 0; i < kLines; i++)
+    Spot(x + w - 28, y + 12 + (float)i * part, 28, part,
+         (MilMenuTarget){kMilMenuPlace_Rows, i * (MilMenu_Rows(v->group) - 1) / (kLines - 1), 0, false});
+}
+
+/* What the player can do about the key or button under the cursor, or did. */
+static void AboutAction(MilPaint *p, const MilMenuView *v, float x, float y, float w) {
+  const bool button = v->device == kMilDevice_Controller, asks = MilControls_Asks();
+  char text[200];
+  if (MilControls_Note()) y += MilPaint_Paragraph(p, kMilFace_Text, 28, x, y, w, MilTheme_Gold(),
+                                                        MilControls_Note(), -1, true) + 12;
+  if (asks && button && !MilMenuPad_IsThere())
+    snprintf(text, sizeof(text), "Connect a controller first. Any key cancels.");
+  else if (asks && button) snprintf(text, sizeof(text), "Press the button you want%s. Any key cancels.",
+                               MilControls_IsGame(v->action) ? "" : ", or hold Select and press one");
+  else if (asks) snprintf(text, sizeof(text), "Press the key you want%s.%s", MilControls_IsGame(v->action) ? ""
+                          : ", or hold Ctrl, Alt or Shift and press one", v->action == kMilAction_Settings ? ""
+                          : " Esc cancels.");
+  else {
+    const bool pad = MilMenuPad_IsThere();
+    const int first = MilControls_First(v->action, v->device);
+    snprintf(text, sizeof(text), "%s: Change", MilControls_OnPage(kMilAction_Confirm));
+    if (MilControls_Get(v->action, v->device) && v->action != kMilAction_Settings)
+      snprintf(text + strlen(text), sizeof(text) - strlen(text), "    %s: Remove",
+               pad ? MilControls_Say(kMilAction_X) : "Delete");
+    if (MilControls_IsChanged(v->action, v->device))
+      snprintf(text + strlen(text), sizeof(text) - strlen(text), "    Default: %s",
+               first ? MilControls_NameOf(v->device, first) : "none");
+  }
+  MilPaint_Paragraph(p, kMilFace_Text, asks ? 28 : 26, x, y, w, asks ? MilTheme_Text() : MilTheme_Dim(),
+                        text, -1, true);
 }
 
 /* What the button under the cursor does, instead of an option. */
@@ -169,8 +267,10 @@ static void AboutButton(MilPaint *p, const MilMenuView *v, float x, float y, flo
 
 static void Details(MilPaint *p, const MilMenuView *v, const MilPreview *preview, float x, float y, float w,
                     float h) {
-  const MilOption *o = MilOptions_At(v->group, v->row);
-  const char *blocked = MilOption_Blocked(o);
+  /* From the tabs or the buttons nothing in the list is chosen yet, or it is the row that was left. */
+  const MilAction action = MilMenu_ActionAt(v->group, v->row);
+  const MilOption *o = action == kMilAction_None ? MilOptions_At(v->group, v->row) : NULL;
+  const char *blocked = o ? MilOption_Blocked(o) : NULL;
   MilUi_Box(p, kMilBox_Inset, x, y, w, h, MilTheme_Edge());
   if (preview->pixels) {
     const float pw = (float)preview->width / p->scale, ph = (float)preview->height / p->scale;
@@ -179,12 +279,15 @@ static void Details(MilPaint *p, const MilMenuView *v, const MilPreview *preview
     y += kMilPreviewHeight + 12;
   }
   y += 16;
-  MilPaint_Text(p, kMilFace_Strong, 32, x + 26, y, kMilAlign_Left, MilTheme_Gold(), MilOption_Label(o));
+  MilPaint_Text(p, kMilFace_Strong, 32, x + 26, y, kMilAlign_Left, MilTheme_Gold(),
+                o ? MilOption_Label(o) : MilControls_Label(action));
   if (blocked) MilPaint_Text(p, kMilFace_Text, 28, x + w - 26, y + 3, kMilAlign_Right, MilTheme_Bad(),
                                 blocked);
   y += 48;
-  MilPaint_Paragraph(p, kMilFace_Text, 28, x + 26, y, w - 52, MilTheme_Text(),
-                        v->question ? v->question : MilOption_Help(o), -1, true);
+  if (!MilControls_Asks()) /* what to press now takes its place */
+    y += MilPaint_Paragraph(p, kMilFace_Text, 28, x + 26, y, w - 52, MilTheme_Text(), v->question ? v->question
+                               : o ? MilOption_Help(o) : MilControls_Help(action), -1, true) + 12;
+  if (v->action != kMilAction_None) AboutAction(p, v, x + 26, y, w - 52);
 }
 
 static void Settings(MilPaint *p, const MilMenuView *v, const MilPreview *preview) {
@@ -206,13 +309,14 @@ static void Settings(MilPaint *p, const MilMenuView *v, const MilPreview *previe
                             MilPreset_Name(now)) + 12;
   MilPaint_Text(p, kMilFace_Text, kText, right, s_top + 38, kMilAlign_Right, MilTheme_Dim(), "Preset:");
   for (int i = 0; i < kMilGroupCount; i++) {
-    const float x = s_left + 40 + (float)i * 264;
+    const float x = s_left + 40 + (float)i * 231;
     const bool here = i == (int)v->group;
-    Button(p, x, s_top + 142, 256, here, here && v->place == kMilMenuPlace_Groups,
+    Button(p, x, s_top + 142, 223, here, here && v->place == kMilMenuPlace_Groups,
            MilOptions_GroupName((MilGroup)i));
-    Spot(x, s_top + 142, 256, 60, (MilMenuTarget){kMilMenuPlace_Groups, i, 0, false});
+    Spot(x, s_top + 142, 223, 60, (MilMenuTarget){kMilMenuPlace_Groups, i, 0, false});
   }
-  Rows(p, v, s_left + 40, s_top + 232, 960, 706);
+  if (v->group == kMilGroup_Controls) Actions(p, v, s_left + 40, s_top + 232, 960, 706);
+  else Rows(p, v, s_left + 40, s_top + 232, 960, 706);
   if (v->about) AboutButton(p, v, s_left + 1036, s_top + 232, 844, 706);
   else Details(p, v, preview, s_left + 1036, s_top + 232, 844, 706);
   static const float kX[] = {40, 320, 600, 880}, kW[] = {250, 250, 250, 250};
@@ -253,7 +357,7 @@ static void Presets(MilPaint *p, const MilMenuView *v) {
   Header(p, MilTheme_Text(), "How do you want to play?", &title);
   snprintf(text, sizeof(text), "You can change every setting at any time: %s opens the settings.",
            MilSecond_ShowsButtons() ? "the Settings button"
-           : MilBook_PadThere() ? "a click of the right stick" : "Esc");
+           : MilControls_Say(kMilAction_Settings));
   const float right = s_left + kWidth - 48;
   MilPaint_TextFit(p, kMilFace_Text, 28, right, s_top + 40, right - title - 40, kMilAlign_Right,
                       MilTheme_Dim(), text);
@@ -269,7 +373,8 @@ static void Presets(MilPaint *p, const MilMenuView *v) {
                                        MilTheme_Text(), MilOption_Label(language));
   if (!MilSecond_ShowsButtons())
     MilPaint_Text(p, kMilFace_Text, 26, x + 26 + label + 40, y + 15, kMilAlign_Left,
-                     MilTheme_RowInk(here, MilTheme_Dim()), "Press T to switch at any time");
+                     MilTheme_RowInk(here, MilTheme_Dim()),
+                     MilControls_Fill("Press {Language} to switch at any time"));
   Value(p, language, false, x + 1780, y + 12, 600, true, here ? MilTheme_Text() : MilTheme_Good(), row);
 
   for (int i = 0; i < kMilPresetCount; i++)

@@ -57,7 +57,10 @@ invitation waiting. The hero is level 20 alongside level 18 Hiroko, Nekomata, Un
 Dvergr and Jack Frost, with Hannya in the COMP (and room for one more), 50,000 Macca and
 6,000 Magnetite. Shops, the Cathedral of Shadows, the bar and the slums are right nearby.
 
-The sandbox uses its own folder, `saves/sandbox/`. Your real saves stay untouched, and any
+The sandbox starts with the Experimental preset and without any Challenge options. Your
+language, controls, menu sounds and accessibility settings stay as they are.
+
+It uses its own folder, `saves/sandbox/`. Your real saves stay untouched, and any
 settings you change in the sandbox revert when you choose **Leave sandbox**. **Start
 over** resets the sandbox back to its initial save.
 
@@ -103,7 +106,8 @@ screen and asks for a second press so you don't lose unsaved progress by acciden
 
 ## Controls
 
-The game's own buttons can be changed in the launcher. At first they are:
+You can change every key and button while you play, see [below](#changing-keys-and-buttons).
+The tables list the defaults. The game's own buttons:
 
 | Super Famicom | Keyboard |
 |---|---|
@@ -126,6 +130,8 @@ Millennium's own keys:
 | Go on walking | `G` | | After auto-walk was stopped |
 | Japanese or English | `T` | | |
 | Show or hide the status bar | `H` | | Classic UI |
+| 1.5x, 2x or 3x speed while held | Your choice | Your choice | See below |
+| 1.5x, 2x or 3x speed on and off | Your choice | Your choice | See below |
 | Screenshot | `I` or `Print Screen` | Select + L | Goes to `captures/` |
 | Start and stop a video | `O` | Select + left stick | Goes to `captures/`, needs ffmpeg |
 
@@ -144,6 +150,38 @@ From the framework:
 | Fullscreen | `Alt+Enter` | |
 | Window size | `Ctrl+Up`, `Ctrl+Down` | |
 | Pause, frames per second, reset | `P`, `F`, `Ctrl+R` | |
+
+### Changing keys and buttons
+
+![The Controls tab in the settings, with a key and a controller button for every action](images/controls.png)
+
+Open the settings and go to **Controls**. Every action has one key and one controller
+button, from the game's own buttons to save states.
+
+1. Choose the action, then *Keyboard* or *Controller* with Left and Right.
+2. Press `Enter` (or the button that confirms), then the key or button you want. You can
+   also click it with the mouse.
+
+- **Combinations**: hold `Ctrl`, `Alt` or `Shift` and press a key, or hold Select and press
+  a button, such as Select + right trigger. The game's own buttons take single keys and
+  buttons only.
+- **Already in use**: the two actions swap, and the settings tell you what changed.
+- **Removing**: press `Delete`, or the game's X button on a controller (Y or Triangle by
+  default).
+- **Starting over**: **Reset to defaults** at the top restores all keys, all buttons and the
+  controller layout. It asks first.
+- **Always available**: *Settings* always keeps a key and a button. The arrow keys, `Enter`
+  and `Esc` always work in menus, and the Guide button always opens the settings.
+
+Changed keys and buttons have a gold mark, and hints on the screen show your own choice.
+Presets never change your controls.
+
+### Playing faster
+
+Give **1.5x**, **2x** or **3x** speed a key or button in the settings, under **Controls**.
+*Hold* lasts as long as you hold it. *Toggle* switches it on and off, and another speed
+takes over directly. The screen shows the speed while it is on. Music and sounds keep their
+tempo and pitch, and the settings, the database and the map are not affected.
 
 If you close the game right after confirming a save at a Terminal, Millennium finishes
 that save first. It makes no save state during those few frames and refuses older states

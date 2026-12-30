@@ -141,7 +141,7 @@ def main() -> int:
         if not text.strip():
             report("empty", key)
         if re.match(r"[0-9A-F]{4}\.\d+$", key):
-            wants, has = (sorted(set(re.findall(r"\{\w+\}", t))) for t in (japanese[key], text))
+            wants, has = (sorted(re.findall(r"\{\w+\}", t)) for t in (japanese[key], text))
             if wants != has:
                 report("inserts differ", f"{key} wants {' '.join(wants) or 'none'}: {text}")
             lines = font.lines(text)

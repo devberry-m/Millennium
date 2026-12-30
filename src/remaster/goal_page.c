@@ -19,7 +19,7 @@ static void GoalMark(MilPaint *p, Goal goal, float x, float y) {
 
 /* What the marks before the goals mean. */
 static void GoalKey(MilPaint *p, float x, float y, float w) {
-  static const char *const kWords[] = {"To do", "Optional", "Done"};
+  static const char *const kWords[] = {"In progress", "Optional", "Done"};
   MilPaint_Fill(p, x, y, w, 1.5f, MilTheme_Edge());
   for (int i = kGoal_Open; i <= kGoal_Done; i++) {
     const float at = x + w * (float)i / 3;
@@ -61,7 +61,7 @@ void MilGoalPage_Draw(MilFrame *f, float x, float y, float w, float h) {
                       MilUi_WithSides(e->title));
   char text[96];
   snprintf(text, sizeof(text), "%s%s", e->chapter ? e->chapter : "", e->done ? "  \xC2\xB7  done" : e->side
-           ? "  \xC2\xB7  can be left undone" : "");
+           ? "  \xC2\xB7  optional" : "");
   MilPaint_Text(p, kMilFace_Text, 25, rx + kMilPagePad, y + 74, kMilAlign_Left, MilTheme_Dim(), text);
   static MilJournalEntry told[kMilJournalMax]; /* the voice is English */
   if (g_mil_config.speech) {

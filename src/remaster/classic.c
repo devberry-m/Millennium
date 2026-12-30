@@ -31,8 +31,10 @@ typedef struct Grid { float x, y, w, h; } Grid;
 typedef struct Colors { uint32_t ground, light; } Colors;
 
 static bool s_fills;
+static int s_drawn_at; /* the last frame that was put together anew, or 0 */
 
 void MilClassic_Reset(void) { s_fills = false; }
+void MilClassic_Forget(void) { s_fills = false, s_drawn_at = 0; }
 bool MilClassic_FillsWindow(void) { return s_fills; }
 
 static Grid Moved(const Grid *g, float across, float down) {
@@ -423,16 +425,16 @@ static float PixelAspect(void) {
 
 bool MilClassic_Present(const uint32_t *field, const MilCanvas *whole, int drawable_width, int drawable_height,
                         MilCorner *corner, SnesDesktopPresentSurface *out) {
-  enum { kLeast = 540, kMost = 1440, kFrameX = 3, kFrameY = 60, kGap = 6 };
+  enum { kLeast = 540, kMost = 1440, kMostWide = 7680, kFrameX = 3, kFrameY = 60, kGap = 6 };
   static MilPaint paint;
-  static int drawn_at; /* the last frame that was put together anew, or 0 */
   MilPaint *p = &paint;
   *corner = (MilCorner){0};
   s_fills = false;
   const MilLayers *l = MilLayers_Get();
   if (!l || drawable_width < drawable_height || drawable_height <= 0) return false;
   const int height = drawable_height < kLeast ? kLeast : drawable_height > kMost ? kMost : drawable_height;
-  const int width = (int)lroundf((float)drawable_width * (float)height / (float)drawable_height);
+  int width = (int)lroundf((float)drawable_width * (float)height / (float)drawable_height);
+  if (width > kMostWide) width = kMostWide;
   const bool same_size = p->pixel_width == width && p->pixel_height == height;
   if (!MilPaint_Begin(p, width, height)) return false;
   p->fade = 1; /* the colors here are the game's, and dark when it is */
@@ -443,11 +445,11 @@ bool MilClassic_Present(const uint32_t *field, const MilCanvas *whole, int drawa
   const Colors colors = {ground, Lit(ground)};
   const bool anew = ground && (view || (scene && page->screen == kMilScreen_World));
   const int now = snes_frame_counter;
-  if (!anew && page->screen == kMilScreen_None && same_size && drawn_at && now >= drawn_at && now - drawn_at <= kGap) {
+  if (!anew && page->screen == kMilScreen_None && same_size && s_drawn_at && now >= s_drawn_at && now - s_drawn_at <= kGap) {
     Hand(p, out); /* the game only clears its screen for the next page: the last picture stays */
     return true;
   }
-  drawn_at = anew && !MilMenu_IsOpen() ? now : 0;
+  s_drawn_at = anew && !MilMenu_IsOpen() ? now : 0;
   if (!anew) DrawWhole(p, l, page, whole, aspect);
   else if (scene) DrawScene(p, l, page, field, whole, aspect, &colors, corner);
   else if (!DrawFrame(p, l, page, field, whole, aspect, &colors, corner)) DrawWhole(p, l, page, whole, aspect);

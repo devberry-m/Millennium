@@ -53,7 +53,8 @@ def tracked(folder, repo=ROOT):
 
 def content(target, sdl):
     """The files the game reads, in the places where a build for the desktop puts them."""
-    files = {p.relative_to(ROOT).as_posix(): p for folder in ('fonts', 'translations', 'mods') for p in tracked(folder)}
+    files = {p.relative_to(ROOT).as_posix(): p for folder in ('fonts', 'translations', 'mods') for p in tracked(folder)
+             if p.name != 'glossary.md'}  # for translators, the game does not read it
     ui = ROOT / 'recomp-ui'
     for folder in LAUNCHER:
         files |= {f'assets/{p.parent.name}/{p.name}': p for p in tracked(f'assets/{folder}', ui) if p.suffix != '.md'}
@@ -129,15 +130,18 @@ def main():
             apk.write(library, library.relative_to(stage).as_posix(), zipfile.ZIP_STORED)
     run(tools / 'zipalign', '-f', '-P', '16', '4', stage / 'bare.apk', stage / 'aligned.apk')
 
-    store, password = os.environ.get('MIL_KEYSTORE'), os.environ.get('MIL_KEYSTORE_PASSWORD', 'android')
+    store = os.environ.get('MIL_KEYSTORE')
+    password = os.environ.get('MIL_KEYSTORE_PASSWORD', 'android') if store else 'android'
     name = f'millennium-{version}-android.apk' if store else f'millennium-{version}-android-test.apk'
     if not store:
         store = out / 'test.keystore'
         if not store.exists():
-            run(java / 'keytool', '-genkeypair', '-keystore', store, '-storepass', password, '-alias', 'millennium',
-                '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000', '-dname', 'CN=Millennium test')
+            run(java / 'keytool', '-genkeypair', '-keystore', store, '-storepass:env', 'KEY', '-alias', 'millennium',
+                '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000', '-dname', 'CN=Millennium test',
+                env=dict(env, KEY=password))
     run(tools / 'apksigner', 'sign', '--ks', store, '--ks-key-alias', 'millennium', '--ks-pass', 'env:KEY', '--out',
         out / name, stage / 'aligned.apk', env=dict(env, KEY=password))
+    run(sys.executable, ROOT / 'scripts/scan_release.py', out / name)
     print(out / name, f'{(out / name).stat().st_size / 1e6:.1f} MB')
 
 

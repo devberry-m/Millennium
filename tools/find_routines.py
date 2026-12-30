@@ -117,7 +117,7 @@ class Rom:
         if value is None or (after - 1) & 0xFF0000 != bank:
             return None
         target = None
-        if kind in "fl":
+        if kind in "fl" and op != "PER":
             sign = 1 << 8 * size - 1
             target = bank | (after + (value ^ sign) - sign) & 0xFFFF
         elif op in ("JSR", "JMP"):

@@ -65,7 +65,7 @@ for a preset again.
 | Equipment preview | `StatPreview` | 0, 1 | |
 | After saving | `TitleAfterSave` | 0 Original, 1 Title screen | |
 | Key hints | `KeyHints` | 0, 1 | Modern UI |
-| Controller layout | `PadLayout` | 0 A confirms, 1 Super Famicom | |
+| Menu sounds | `MenuSounds` | 0, 1 | |
 | **Intel** | | | |
 | Enemy info | `EnemyInfo` | 0 Off, 1 Known, 2 All | Modern UI |
 | Damage forecast | `DamageForecast` | 0 Off, 1 Known, 2 All | Modern UI |
@@ -92,6 +92,9 @@ for a preset again.
 | Fiends | `Fiends` | 0 Original, 1 Always appear | |
 | Magnetite use | `MagnetiteUse` | 0 to 200 | |
 | [Bug fixes](GAMEPLAY-AND-ACCESSIBILITY.md#bug-fixes) | `Bugfixes` | 0, 1 | |
+| **Controls** | | | |
+| Controller layout | `PadLayout` | 0 A confirms, 1 Super Famicom | |
+| Keys and buttons | See below the table | | |
 | **Accessibility** | | | |
 | Less flashing | `LessFlashing` | 0, 1 | |
 | Readable font | `ReadableFont` | 0, 1 | |
@@ -100,3 +103,8 @@ for a preset again.
 | **Language** | `English` | 0 Japanese, 1 English | |
 | Which English | `Script` | 0 The last there is of 1 and 2, or else 3; 1 Aeon Genesis, 2 A Friendly Irin, 3 Millennium | English |
 | **Preset** | `Ruleset` | 0 Original, 1 Enhanced, 2 Experimental | |
+
+Keys and buttons are easiest to change in the settings, under **Controls**.
+`millennium.ini` lists only those that differ from the default, as a name with `Key` or
+`Button`, such as `SpeedToggleKey = 43` (0 is none). The game's own keys are in
+`keybinds.ini`. The game's own buttons and the framework's keys are in `config.ini`.

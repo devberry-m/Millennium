@@ -1,15 +1,28 @@
 #pragma once
 #include <stdbool.h>
+#include <stdint.h>
+
+#include "ui/controls.h"
 
 struct SDL_Window;
 
-/* Host hook, once SDL is up: lets a controller open and drive the settings
- * menu, and keeps those presses from the game. */
-void MilMenuPad_Attach(struct SDL_Window *window);
+/* Controllers: what the player does with one goes to the settings, to the player's pages, to what this port adds, or
+ * to the game. Buttons are numbered as in ui/controls.h. */
 
-/* What the player uses as the game's A and B, as buttons of SDL, or -1. */
-int MilMenuPad_Accept(void);
-int MilMenuPad_Back(void);
-/* Whether a click of the left stick, or a trigger, is free: the player has given it no use of its own. */
-bool MilMenuPad_LeftStickFree(void);
-bool MilMenuPad_TriggerFree(bool right);
+/* Host hook, once SDL is up. */
+void MilMenuPad_Attach(struct SDL_Window *window);
+/* Does what was asked for by a button since the last call. To be called once for every turn of the host's loop. */
+void MilMenuPad_Poll(void);
+
+bool MilMenuPad_IsThere(void);
+/* Whether the button for this is held on any controller: one that was pressed for it while the game ran, or any on the
+ * player's pages. */
+bool MilMenuPad_IsHeld(MilAction action);
+bool MilMenuPad_HoldsOnPage(MilAction action);
+
+/* What is written on a button, as far as it is known. Up to four such names can be in use at a time. */
+const char *MilMenuPad_NameOf(int button);
+/* What config.ini calls it, or NULL if the host does not know it. */
+const char *MilMenuPad_HostName(int button);
+/* What config.ini has the host do with it, or 0. */
+int MilMenuPad_HostCommand(int button);

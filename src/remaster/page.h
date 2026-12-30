@@ -3,6 +3,7 @@
 #include <stdint.h>
 
 #include "gfx/layers.h"
+#include "ui/names.h"
 #include "ui/script.h"
 
 /* What the game shows on its screen, as things rather than as pixels: its windows line by line, its buttons, the
@@ -92,6 +93,8 @@ typedef struct MilPage {
 
 /* Reads the page of the current frame. Valid until the next call. */
 const MilPage *MilPage_Read(const MilLayers *layers, bool english);
+/* Copies that page so that it outlasts the next call. `names` gets the rows that its words point into. */
+void MilPage_Copy(MilPage *to, MilNames *names, const MilPage *page);
 /* The bar that glows faster the likelier each step here leads to a fight. False if it is not there. */
 bool MilPage_DangerBar(const MilLayers *layers, bool outdoors, MilArea *bar);
 /* Whether the game shows nothing but a picture now, as in the ending. */

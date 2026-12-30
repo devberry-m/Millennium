@@ -15,5 +15,6 @@ struct SnesDesktopPresentSurface;
 bool MilClassic_Present(const uint32_t *field, const MilCanvas *whole, int drawable_width, int drawable_height,
                         MilCorner *corner, struct SnesDesktopPresentSurface *out);
 void MilClassic_Reset(void);
+void MilClassic_Forget(void);
 /* Whether the last picture shown was one of these, which fill the window by themselves. */
 bool MilClassic_FillsWindow(void);

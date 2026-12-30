@@ -11,6 +11,7 @@
 #include "remaster/book.h"
 #include "remaster/pages.h"
 #include "sdl_compat.h"
+#include "ui/controls.h"
 #include "ui/cells.h"
 #include "ui/script.h"
 
@@ -143,7 +144,7 @@ void MilDemonPage_Draw(MilFrame *f, float x, float y, float w, float h) {
   char text[128];
   snprintf(text, sizeof(text), "Sorted by %s", kOrders[order]);
   MilPaint_Text(p, kMilFace_Strong, 24, x + kMilPagePad, y + 18, kMilAlign_Left, MilTheme_Gold(), text);
-  snprintf(text, sizeof(text), "%s: sort by %s", MilBook_PadThere() ? MilBook_PadName(true) : "Enter",
+  snprintf(text, sizeof(text), "%s: sort by %s", MilControls_OnPage(kMilAction_Confirm),
            kOrders[(order + 1) % kMilOrderCount]);
   MilPaint_Text(p, kMilFace_Text, 22, x + left - kMilPagePad, y + 20, kMilAlign_Right, MilTheme_Dim(), text);
   for (int i = first; i < count && i < first + room; i++, line += kMilPageRow) {

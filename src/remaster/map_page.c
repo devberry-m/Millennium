@@ -9,6 +9,7 @@
 #include "remaster/book.h"
 #include "remaster/map.h"
 #include "remaster/pages.h"
+#include "ui/controls.h"
 
 /* The map of any floor the party has been on, with a cursor to ask what is where and to walk there. */
 
@@ -50,6 +51,8 @@ static void Jump(int by) {
 }
 
 void MilMapPage_Point(void) { s_map.at.pointing = s_map.work_out = s_map.at.right >= s_map.at.left; }
+
+int MilMapPage_Spot(void) { return s_map.at.pointing ? (s_map.at.y & 0xFFFF) << 8 | (s_map.at.x & 0xFF) : -1; }
 
 bool MilMapPage_Press(MilKey key) {
   if (!s_map.at.pointing) return false;
@@ -130,7 +133,7 @@ static void Info(MilPaint *p, float x, float bottom, float w, const char *what, 
   else if (length == 0) snprintf(text, sizeof(text), "You are here");
   else if (!MilWalk_Enabled()) snprintf(text, sizeof(text), "%d step%s away", length, length == 1 ? "" : "s");
   else snprintf(text, sizeof(text), "%d step%s  \xC2\xB7  %s: go there", length, length == 1 ? "" : "s",
-                MilBook_PadThere() ? MilBook_PadName(true) : "Enter");
+                MilControls_OnPage(kMilAction_Confirm));
   Line(p, x, bottom, w, what, text, s_map.at.here && length > 0 ? MilTheme_Good() : MilTheme_Dim());
 }
 
@@ -175,10 +178,9 @@ void MilMapPage_Draw(MilFrame *f, float x, float y, float w, float h) {
   float line = y + 20;
   const int area = Floors(p, here, x, &line, kSide);
   char keys[80];
-  const bool pad = MilBook_PadThere();
-  if (s_map.at.pointing) snprintf(keys, sizeof(keys), "%s: next marker   %s: back", pad ? "Shoulders" : "Q, E",
-                               pad ? MilBook_PadName(false) : "Esc");
-  else snprintf(keys, sizeof(keys), "%s: choose a spot", pad ? MilBook_PadName(true) : "Enter");
+  if (s_map.at.pointing) snprintf(keys, sizeof(keys), "%s: next marker   %s: back", MilControls_Turning(),
+                                  MilControls_OnPage(kMilAction_Cancel));
+  else snprintf(keys, sizeof(keys), "%s: choose a spot", MilControls_OnPage(kMilAction_Confirm));
   MilPaint_Text(p, kMilFace_Text, 22, x + kPad, y + h - 40, kMilAlign_Left, MilTheme_Dim(), keys);
   if (area < kWorlds) MilMap_DrawLegend(p, area, x + kPad, line + 24, y + h - 80);
 
@@ -211,7 +213,8 @@ void MilMapPage_Draw(MilFrame *f, float x, float y, float w, float h) {
   MilMapView view = {.area = area, .x = mx, .y = my, .w = mw, .h = mh, .cell = cell,
                      .center_x = (float)(l + r + 1) / 2, .center_y = (float)(t + b + 1) / 2,
                      .here_x = on ? s->x : -1, .here_y = s->y, .facing = s->facing};
-  s_map.at.left = l - 1, s_map.at.top = t - 1, s_map.at.right = r + 1, s_map.at.bottom = b + 1, s_map.at.here = on;
+  s_map.at.left = l > 0 ? l - 1 : 0, s_map.at.right = r + 1 < kMilMapWidth ? r + 1 : r;
+  s_map.at.top = t > 0 ? t - 1 : 0, s_map.at.bottom = b + 1 < kMilMapHeight ? b + 1 : b, s_map.at.here = on;
   if (!s_map.at.pointing) {
     s_map.at.x = on ? s->x : (l + r) / 2, s_map.at.y = on ? s->y : (t + b) / 2;
     MilMap_DrawFloor(p, &view);

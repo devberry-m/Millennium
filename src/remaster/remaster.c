@@ -17,6 +17,7 @@
 #include "remaster/log.h"
 #include "remaster/lower.h"
 #include "remaster/ui.h"
+#include "ui/controls.h"
 #include "ui/overlay.h"
 
 /* The part of the game's picture that its frame leaves open for the view. */
@@ -166,10 +167,12 @@ static bool DrawWhole(MilFrame *f) {
 }
 
 static void Walk(void) {
-  static const char *const kEnds[] = {NULL, "You have arrived", NULL, "Stopped  \xC2\xB7  G: go on", "No known route from here"};
+  static const char *const kEnds[] = {NULL, "You have arrived", NULL, "Stopped", "No known route from here"};
   const MilWalkEnd end = MilWalk_TakeEnd();
-  if (kEnds[end]) MilUi_Notify(end == kMilWalkEnd_Interrupted && MilBook_PadThere() ? "Stopped" : kEnds[end],
-                               end == kMilWalkEnd_Arrived ? MilTheme_Good() : MilTheme_Gold());
+  const char *key = end == kMilWalkEnd_Interrupted ? MilControls_Name(kMilAction_Walk) : NULL;
+  char stopped[96];
+  snprintf(stopped, sizeof(stopped), "Stopped  \xC2\xB7  %s: go on", key ? key : "");
+  if (kEnds[end]) MilUi_Notify(key ? stopped : kEnds[end], end == kMilWalkEnd_Arrived ? MilTheme_Good() : MilTheme_Gold());
   if (MilWalk_Active()) MilUi_NotifyWhile("On the way  \xC2\xB7  any button stops", MilTheme_Dim());
 }
 
@@ -177,7 +180,7 @@ bool MilRemaster_Ready(void) { return s_ready; }
 
 bool MilRemaster_Present(const uint32_t *field, int drawable_width, int drawable_height,
                          SnesDesktopPresentSurface *out) {
-  enum { kLeast = 540, kMost = 1440 };
+  enum { kLeast = 540, kMost = 1440, kMostWide = 7680 };
   static MilFrame frame;
   MilFrame *f = &frame;
   s_fills = false;
@@ -185,7 +188,8 @@ bool MilRemaster_Present(const uint32_t *field, int drawable_width, int drawable
   f->layers = MilLayers_Get();
   if (!f->layers) return false; /* the first frame after switching on */
   const int height = drawable_height < kLeast ? kLeast : drawable_height > kMost ? kMost : drawable_height;
-  const int width = (int)lroundf((float)drawable_width * (float)height / (float)drawable_height);
+  int width = (int)lroundf((float)drawable_width * (float)height / (float)drawable_height);
+  if (width > kMostWide) width = kMostWide;
   if (width < height) {
     MilBook_Close();
     return false;

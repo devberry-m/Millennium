@@ -12,8 +12,10 @@
 #include "remaster/map.h"
 #include "remaster/pages.h"
 #include "remaster/remaster.h"
+#include "ui/script.h"
 #include "ui/second_window.h"
 #include "ui/settings_menu.h"
+#include "ui/sounds.h"
 
 /* In units. A handheld is held closer than a monitor stands, but its lower screen is small: letters are half as large
  * again as on the upper one. There is always room for this much. */
@@ -31,6 +33,9 @@ typedef struct Key {
 
 static struct {
   MilFrame frame;
+  MilPage page; /* of the frame, for the game's next one can come before the picture is drawn */
+  MilNames names;
+  unsigned version; /* of the script that its texts are from */
   bool there, idle, stale; /* there: a frame to draw from */
   Mode mode;
   int waited, age;
@@ -59,22 +64,33 @@ static Mode ModeOf(MilFrame *f, bool ready) {
   return MilBattle_On() ? kMode_Battle : kMode_Walk;
 }
 
+void MilLower_Forget(void) {
+  s_low.there = s_low.idle = s_low.stale = false;
+  s_low.mode = kMode_Title, s_low.waited = s_low.age = 0;
+  s_low.areas = 0, s_low.map.w = 0;
+  memset(&s_low.key, 0, sizeof(s_low.key));
+}
+
 void MilLower_Update(const MilFrame *f, bool ready, bool idle) {
   enum { kSettle = 8, kOften = 10 };
   const MilPage *page = f->page;
   if (!MilLower_IsOn()) {
-    s_low.there = false;
+    MilLower_Forget();
     return;
   }
   MilTap_See(page);
   s_low.idle = idle;
   /* Between two pages the last picture stays. */
   if (s_low.there && page->screen == kMilScreen_None) return;
-  s_low.frame = *f;
-  const Mode mode = ModeOf(&s_low.frame, ready);
+  MilFrame next = *f;
+  const Mode mode = ModeOf(&next, ready);
   /* A menu often goes only to make room for the next one. */
   if (s_low.there && mode < s_low.mode && ++s_low.waited < kSettle) return;
   s_low.waited = 0, s_low.mode = mode, s_low.there = true;
+  s_low.frame = next;
+  MilPage_Copy(&s_low.page, &s_low.names, page);
+  s_low.frame.page = &s_low.page;
+  s_low.version = MilScript_Version();
   static Key key;
   key = (Key){.mode = (int)mode,
               .page = {page->lines, page->buttons, page->chosen, page->cursor_line, page->cursor_first,
@@ -224,17 +240,17 @@ static bool Above(MilFrame *f, float room) {
   return any;
 }
 
-static float ListPage(MilFrame *f) {
+static float ListPage(MilFrame *f, bool last_try) {
   enum { kLeastAbove = 200, kLeastMap = 240 };
   MilPaint *p = &f->paint;
   float list_w, list_h;
   if (!MilUi_OpenList(f, &list_w, &list_h)) return p->height;
   const float w = p->width - 2 * kPad, bottom = p->height - kPad - kBar - 6, room = bottom - list_h - kGap;
-  if (room < kLeastAbove - 1 || list_w > w + 1)
-    return fmaxf(p->height + kLeastAbove - room, p->height * list_w / w);
+  if (!last_try && (room < kLeastAbove - 1 || list_w > w + 1))
+    return fmaxf(p->height + kLeastAbove - room, p->height * list_w / fmaxf(w, 1));
   s_low.areas = MilUi_DrawOpenList(f, kPad + (w - list_w) / 2, bottom, s_low.area, kMostAreas - 1);
   Knob(p, kPad, 180, "Back", kMilTap_Press, kMilPress_B);
-  if (Above(f, room)) return p->height;
+  if (room > 0 && Above(f, room)) return p->height;
   const float top = kPad + MilUi_PlaceBand(f, kPad, kPad, w) + kGap;
   if (room - top >= kLeastMap) Map(f, kPad, top, w, room - top, true);
   s_low.map.w = 0; /* the list is what is asked for */
@@ -249,13 +265,15 @@ static float TitlePage(MilFrame *f) {
 }
 
 const uint32_t *MilLower_Picture(int pixel_width, int pixel_height) {
-  enum { kTries = 4 };
+  enum { kTries = 4, kMostSide = 8192 };
+  if (pixel_width <= 0 || pixel_height <= 0 || pixel_width > kMostSide || pixel_height > kMostSide) return NULL;
   if (!s_low.pixels || s_low.width != pixel_width || s_low.height != pixel_height) {
     free(s_low.pixels);
     s_low.pixels = calloc((size_t)pixel_width * (size_t)pixel_height, sizeof(*s_low.pixels));
     s_low.width = pixel_width, s_low.height = pixel_height, s_low.stale = true;
   }
-  if (!s_low.pixels || !s_low.stale || !s_low.there) return s_low.pixels;
+  if (!s_low.pixels || !MilLower_IsOn() || !s_low.stale || !s_low.there || s_low.version != MilScript_Version())
+    return s_low.pixels;
   s_low.stale = false;
   MilFrame *f = &s_low.frame;
   MilPaint *p = &f->paint;
@@ -265,8 +283,8 @@ const uint32_t *MilLower_Picture(int pixel_width, int pixel_height) {
     p->scale = scale, p->width = (float)pixel_width / scale, p->height = (float)pixel_height / scale;
     s_low.areas = 0, s_low.map.w = 0;
     MilUi_Ground(p, 0, 0, p->width, p->height);
-    const float needed = s_low.mode == kMode_Title ? TitlePage(f) : s_low.mode == kMode_List ? ListPage(f)
-        : MenuPage(f);
+    const float needed = s_low.mode == kMode_Title ? TitlePage(f) : s_low.mode == kMode_List
+        ? ListPage(f, i + 1 == kTries) : MenuPage(f);
     if (needed <= p->height + 1) break;
     scale *= p->height / needed;
   }
@@ -286,6 +304,7 @@ static void Do(Own what) {
   } else if (MilMenu_IsOpen()) {
     return;
   } else if (MilBook_IsOpen()) {
+    MilSounds_Play(kMilSound_Cancel);
     MilBook_Close();
   } else if (what == kOwn_Heal) {
     MilRemaster_Heal();

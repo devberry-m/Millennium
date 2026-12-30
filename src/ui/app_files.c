@@ -17,6 +17,9 @@ void MilAppFiles_Path(char *out, size_t size, const char *folder, const char *ti
   snprintf(out, size, "%s/chosen/%s%s", folder, n ? name : "file", ending);
 }
 
+static bool s_soon;
+void MilAppFiles_SaveSoon(void) { s_soon = true; }
+
 void MilAppFiles_KeepSaves(const uint8_t *now, size_t size, int (*write)(void)) {
   enum { kOften = 30, kAgain = 300 };
   static uint8_t *written; /* what the file has in it */
@@ -31,7 +34,8 @@ void MilAppFiles_KeepSaves(const uint8_t *now, size_t size, int (*write)(void)) 
     wait = kOften;
     return;
   }
-  if (--wait > 0) return;
+  if (--wait > 0 && !s_soon) return;
+  s_soon = false;
   wait = kOften;
   if (!memcmp(written, now, size)) return;
   if (write()) memcpy(written, now, size);

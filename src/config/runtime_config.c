@@ -1,7 +1,9 @@
 #include "config/runtime_config.h"
 
 #include <errno.h>
+#include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -9,6 +11,7 @@
 #endif
 
 #include "config/options.h"
+#include "ui/controls.h"
 #include "ui/script.h"
 
 #define MIL_CONFIG_FILE "millennium.ini"
@@ -16,7 +19,7 @@
 
 /* What every option is without an entry in the file: the original. */
 #define USUAL {.encounter_rate = 100, .magnetite_use = 100, .difficulty = 1, .damage_taken = 100, .damage_dealt = 100, \
-               .experience = 100, .money = 100}
+               .experience = 100, .money = 100, .menu_sounds = 1}
 MilRuntimeConfig g_mil_config = USUAL;
 static bool s_new = true;
 static struct { bool on; MilRuntimeConfig before; } s_held;
@@ -56,6 +59,7 @@ static const struct {
   {"LessFlashing", &g_mil_config.less_flashing, 1},
   {"ReadableFont", &g_mil_config.readable_font, 1},
   {"Speech", &g_mil_config.speech, 1},
+  {"MenuSounds", &g_mil_config.menu_sounds, 1},
   {"Ruleset", &g_mil_config.preset, kMilPreset_Custom - 1},
   {"OwnRules", &g_mil_config.own_rules, 1},
   {"Remaster", &g_mil_config.remaster, kMilScreenMode_Count - 1},
@@ -109,7 +113,16 @@ static bool NextSetting(FILE *f, char key[64], int *value) {
       int ch;
       while ((ch = fgetc(f)) != EOF && ch != '\n') {}
     }
-    if (sscanf(line, " %63[A-Za-z] = %d", key, value) == 2) return true;
+    /* Some editors put a mark at the start of the file. */
+    int used = 0;
+    if (sscanf(!strncmp(line, "\xEF\xBB\xBF", 3) ? line + 3 : line, " %63[A-Za-z0-9] = %n", key, &used) != 1 || !used)
+      continue;
+    const char *number = strchr(line, '=') + 1;
+    char *end;
+    const long read = strtol(number, &end, 10);
+    if (end == number) continue;
+    *value = read < INT_MIN ? INT_MIN : read > INT_MAX ? INT_MAX : (int)read;
+    return true;
   }
   return false;
 }
@@ -131,7 +144,8 @@ void MilConfig_Load(void) {
   if (has_ruleset && !own_rules && preset >= 0 && preset < kMilPreset_Custom)
     MilPreset_Use((MilPreset)preset);
   rewind(f);
-  while (NextSetting(f, key, &value)) MilConfig_Set(key, value);
+  while (NextSetting(f, key, &value))
+    if (!MilConfig_Set(key, value)) MilControls_Restore(key, value);
   fclose(f);
 }
 
@@ -148,15 +162,17 @@ static void ReportSaveFailure(void) {
   else fprintf(stderr, "[millennium] cannot write %s\n", MIL_CONFIG_FILE);
 }
 
+/* The controls are the player's, whatever the other settings are held for. */
+static void KeepControls(void) { s_held.before.pad_layout = g_mil_config.pad_layout; }
+
 void MilConfig_Hold(bool on) {
   if (on == s_held.on) return;
   if (on) s_held.before = g_mil_config;
-  else g_mil_config = s_held.before;
+  else KeepControls(), g_mil_config = s_held.before;
   s_held.on = on;
 }
 
-void MilConfig_Save(void) {
-  if (s_held.on) return;
+static void Write(void) {
   errno = 0;
   FILE *f = fopen(MIL_CONFIG_TEMP, "w");
   if (!f) {
@@ -167,6 +183,7 @@ void MilConfig_Save(void) {
                        "docs/FEATURES.md lists them all.\n") >= 0;
   for (size_t i = 0; ok && i < SETTING_COUNT; i++)
     ok = fprintf(f, "%s = %d\n", kSettings[i].key, *kSettings[i].value) >= 0;
+  ok = ok && MilControls_Write(f);
   ok = ok && fflush(f) == 0 && !ferror(f);
   if (fclose(f) != 0) ok = false;
   if (!ok || !ReplaceConfigFile(MIL_CONFIG_TEMP, MIL_CONFIG_FILE)) {
@@ -175,4 +192,18 @@ void MilConfig_Save(void) {
     errno = saved_errno;
     ReportSaveFailure();
   }
+}
+
+void MilConfig_Save(void) {
+  if (!s_held.on) {
+    Write();
+    s_new = false;
+    return;
+  }
+  if (s_new) return; /* there is no file yet, and a new player is still to be asked */
+  const MilRuntimeConfig now = g_mil_config;
+  KeepControls();
+  g_mil_config = s_held.before;
+  Write();
+  g_mil_config = now;
 }

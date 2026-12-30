@@ -3,16 +3,19 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "config/runtime_config.h"
 #include "ui/cells.h"
+#include "ui/script.h"
 
 enum { kLines = 240, kLength = 512 };
 
 static char s_lines[kLines][kLength];
 static char s_before[sizeof(((MilPage *)0)->message)];
-static int s_count, s_next;
+static int s_count, s_next, s_language = -1;
 
 void MilLog_Forget(bool clear_all) {
   s_before[0] = 0;
+  s_language = -1;
   if (clear_all) s_count = s_next = 0;
 }
 
@@ -37,12 +40,19 @@ static void Add(const char *text, size_t length) {
 
 /* The box keeps what stood in it while more comes in below, so only what it did not hold the last time counts. */
 void MilLog_Note(const MilPage *page) {
+  const int language = (int)MilScript_Version() << 1 | (g_mil_config.english != 0);
+  const bool switched = s_language >= 0 && s_language != language;
+  s_language = language;
   if (!page->box || !page->known || page->window) {
     *s_before = 0;
     return;
   }
   const char *text = page->message;
   const size_t old = strlen(s_before);
+  if (switched && old) { /* the same once more, in other words */
+    if (page->shown >= (int)strlen(text)) memcpy(s_before, page->message, sizeof(s_before));
+    return;
+  }
   if (!strcmp(text, s_before) || page->shown < (int)strlen(text)) return;
   if (old && !strncmp(text, s_before, old) && text[old]) text += old + (text[old] == ' ' || text[old] == '\n');
   char line[sizeof(s_before)];

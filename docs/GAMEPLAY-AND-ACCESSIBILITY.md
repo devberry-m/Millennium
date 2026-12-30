@@ -52,6 +52,20 @@ The sliders for encounters, Magnetite, damage, EXP and Macca are covered under
   you to power off the console and halts. `Title screen` returns to the title instead.
 - **Key hints**: shows extra hotkeys along the bottom of the Modern UI while exploring (shows
   button prompts when using a controller).
+
+## Controls
+
+- **Keys and buttons**: every key and controller button can be changed, including those for
+  save states, rewind and the window. **Reset to defaults** restores them all.
+  [How to change them](GETTING-STARTED.md#changing-keys-and-buttons)
+- **Menu sounds**: the settings, the database and the map use the game's own sounds for
+  moving, confirming and canceling. They follow the volume, and the game's music continues
+  where it stopped when you close the settings.
+- **1.5x, 2x and 3x speed**: the whole game runs faster while you hold a key or button, or
+  until you press it again. Useful for long walks or fights you know by heart. The picture
+  stays at 60 frames per second, and music and sounds keep their normal tempo and pitch. The
+  framework's fast-forward (`Tab`) is different: it runs as fast as your computer can,
+  without sound.
 - **Controller layout**: choose whether A or B confirms.
 
 ## Screenshots and videos

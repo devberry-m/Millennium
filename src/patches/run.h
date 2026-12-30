@@ -61,5 +61,8 @@ int MilRun_Lost(void);
 /* The latest first. Returns how many of them were written; only the last ones are kept. */
 int MilRun_LostDemons(int *demons, int max);
 
-/* Between two frames: puts a loss, or the end of a run, on the disk at once. Tries again later if that fails. */
+/* Between two frames: puts a loss, an area that is used now or the end of a run on the disk at once. Tries again later
+ * if that fails. */
 void MilRun_Store(void);
+/* The same without waiting for the next try, before the program or this game ends. */
+void MilRun_FlushStore(void);
