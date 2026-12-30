@@ -1,5 +1,6 @@
 #include "patches/messages.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 #include "common_rtl.h"
@@ -13,7 +14,7 @@ enum {
   kMapX = 0x0418,
   kBits = 0x0502,      /* left in the byte that is read, less one */
   kCode = 0x0504,
-  kCursorX = 0x0508, kCursorY = 0x050A,
+  kCursorX = 0x0508, kCursorY = 0x050A, kBottom = 0x050E,
   kItem = 0x0566, kPlace = 0x056E, kDemon = 0x056F, kDemon2 = 0x0571, kTalker = 0x0573, kWho = 0x0578,
   kNumber = 0x057A, kNumber2 = 0x057C, kSkill = 0x057E, kStat = 0x0678,
   kReading = 0x00B0,   /* 24-bit */
@@ -34,10 +35,13 @@ typedef struct Messages {
   int32_t sayings, runs;
   bool read;
   uint8_t page;
+  uint8_t leaving;     /* so many sayings are on their way out of the box; none of them counts in `sayings` */
+  uint8_t steps;       /* that the box has moved up since it began to be emptied, and one more; 0 once something is said */
   MilSaying saying[kSayings];
   Run run[kRuns];
 } Messages;
 static Messages s_now;
+static int s_moved;  /* the frame in which the box last moved up */
 static bool s_lost; /* a state was loaded that does not tell what is in the box */
 
 static int Word(int at) { return g_ram[at] | g_ram[at + 1] << 8; }
@@ -93,6 +97,7 @@ static void Empty(void) {
   s_now.sayings = 0;
   s_now.read = false;
   s_now.page = 0;
+  s_now.leaving = s_now.steps = 0;
   s_lost = false;
   for (int i = 0; i < s_now.runs; i++) s_now.run[i].saying = -1;
 }
@@ -140,7 +145,7 @@ static void Say(Run *run, const MilMessage *m, int at) {
   if (run->saying >= 0 && s_now.saying[run->saying].piece != piece) run->saying = -1;
   if (run->saying < 0) {
     if (!letter) return;
-    if (s_now.read || (!Word(kCursorX) && !Word(kCursorY))) Empty();
+    if (s_now.read || s_now.steps || (!Word(kCursorX) && !Word(kCursorY))) Empty();
     if (s_now.sayings == kSayings) {
       memmove(s_now.saying, s_now.saying + 1, (kSayings - 1) * sizeof(s_now.saying[0]));
       s_now.sayings--;
@@ -201,9 +206,30 @@ uint32 MilHook_ButtonAwaited(CpuState *cpu, uint32 pc24) {
 
 uint32 MilHook_BoxEmptied(CpuState *cpu, uint32 pc24) {
   (void)cpu, (void)pc24;
+  if (s_now.steps == 1) return 0; /* the hook ran again */
+  const uint8_t leaving = (uint8_t)s_now.sayings, page = s_now.page;
   Empty();
+  s_now.leaving = leaving, s_now.page = page, s_now.steps = 1;
+  s_moved = snes_frame_counter;
   return 0;
 }
+
+void MilMessages_Scrolled(int step) {
+  enum { kSteps = 8 }; /* for a line */
+  if (!s_now.steps || s_now.steps == UINT8_MAX || (s_now.steps - 1) % kSteps == step % kSteps) return;
+  s_now.steps++;
+  s_moved = snes_frame_counter;
+}
+
+int MilMessages_Leaving(const MilSaying **sayings, int *gone) {
+  enum { kStep = 2, kStalled = 8, kShown = 2 }; /* pixels; frames without a step, and until the last one is on the screen */
+  const int all = Word(kBottom) & ~15, since = abs(snes_frame_counter - s_moved); /* a rollback turns the time back */
+  *sayings = s_now.saying;
+  *gone = s_now.steps ? (s_now.steps - 1) * kStep : 0;
+  return since <= (*gone < all ? kStalled : kShown) ? s_now.leaving : 0;
+}
+
+bool MilMessages_Emptied(void) { return s_now.steps != 0; }
 
 void MilMessages_Update(void) {
   int codes = 0;
@@ -242,7 +268,7 @@ void MilMessages_Loaded(const void *data, size_t size) {
   s_lost = true;
   if (!data || size != sizeof(read)) return;
   memcpy(&read, data, sizeof(read));
-  bool sound = read.sayings >= 0 && read.sayings <= kSayings && read.runs >= 0 && read.runs <= kRuns;
+  bool sound = read.sayings >= 0 && read.sayings <= kSayings && read.leaving <= kSayings && read.runs >= 0 && read.runs <= kRuns;
   for (int i = 0; sound && i < read.runs; i++) sound = read.run[i].saying < read.sayings;
   if (sound) s_now = read, s_lost = false;
 }

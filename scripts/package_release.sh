@@ -92,6 +92,8 @@ for required in (
     "translations/en/names.txt",
     "translations/en/journal.txt",
     "fonts/AtkinsonHyperlegible-Regular.ttf",
+    "recomplauncher.json",
+    "tools/prepare.py",
 ):
     if required not in tracked:
         sys.exit(f"package_release.sh: {required} is not tracked in git (stage files first)")

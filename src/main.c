@@ -12,6 +12,7 @@
 #include "config/runtime_config.h"
 #include "patches/gameplay.h"
 #include "rom/accept.h"
+#include "setup.h"
 #ifdef __ANDROID__
 #include "ui/android.h"
 #endif
@@ -115,6 +116,10 @@ int main(int argc, char **argv)
 {
 #ifdef __ANDROID__
     MilAndroid_Start();
+#endif
+#ifdef SNESRECOMP_SETUP_HOST
+    const int code = MilSetup_Run(argc, argv);
+    if (code >= 0) return code;
 #endif
     MilAccept_Tell(&s_host);
     return snesrecomp_desktop_main(&s_host, argc, argv);

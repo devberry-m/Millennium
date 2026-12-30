@@ -25,6 +25,20 @@ game on your computer from your own ROM.
    `millennium`, not the one in `build/`, and click `Generate & rebuild…` once more. Your
    saves and settings in `build/` stay.
 
+## With RecompLauncher
+
+[RecompLauncher](https://recomplauncher.com) can do the setup for you. Pick your ROM as `.sfc`, `.smc` or a `.zip` with
+it, and it builds the game and starts it directly from then on. After an update it builds the game again by itself, from
+a copy of the ROM that it keeps beside the game.
+
+- **Settings:** the most important ones are on the game's page. All of them are in the game under **`Esc`**. Millennium still asks
+  for a preset on the first start; what you set in RecompLauncher before that stays.
+- **Millennium's own launcher** has the button setup, mods and other English scripts. To open it first, choose
+  **Start With › Millennium's launcher**.
+- **Saves and settings** are in the game's folder under `recompdata/build/`, with the saves in `saves/`. To bring those of
+  an earlier Millennium folder along, copy `saves`, `millennium.ini`, `config.ini` and `keybinds.ini` from its `build/` to this one.
+- **On Windows**, the library folder needs a path with only plain English letters, as for the package itself.
+
 ## On Android
 
 The app requires Android 9 or later and contains no game data. There is no code-generation

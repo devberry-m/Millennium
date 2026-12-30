@@ -62,6 +62,14 @@ static void PutBack(MilCanvas *c, int scale, int layer, Area a) {
     }
 }
 
+/* All pixels of these rows, whatever is in front. */
+static void PutBackRows(MilCanvas *c, int scale, int x0, int x1, int y0, int y1) {
+  if (!s_kept) return;
+  for (int i = (y0 < 0 ? 0 : y0) * scale; i < y1 * scale && i < c->height; i++)
+    memcpy(c->pixels + (size_t)i * c->width + (size_t)(x0 * scale), s_kept + (size_t)i * c->width + (size_t)(x0 * scale),
+           (size_t)((x1 - x0) * scale) * sizeof(*s_kept));
+}
+
 /* Paints over the letters in one cell with what is behind them, and returns their colour if it is brighter than `ink`.
  * Only on lines that show `row` of the map: some pages push the rows into each other. `mark`: the cell above the letters
  * may also have the edge of a card in it, a line without a gap. */
@@ -145,9 +153,11 @@ static void DrawMore(MilCanvas *c, int scale, int right, int bottom, uint32_t in
 static void DrawBox(MilCanvas *c, int scale) {
   static char whole[3 * kMilMaxEnglish];
   static Lines w;
+  static uint32_t last_ink = 0xFF000000;
   const int height = c->height / scale, size = kTextSize * scale;
-  int left = 0, top = 0, right = 0, bottom = 0, shown = 0;
-  if (!MilBox_Find(&s_layer[0], height, &left, &top, &right, &bottom) || !MilBox_Text(whole, sizeof(whole), &shown)) return;
+  int left = 0, top = 0, right = 0, bottom = 0, shown = 0, gone = 0; /* pixels that the text has moved up, on its way out */
+  if (!MilBox_Find(&s_layer[0], height, &left, &top, &right, &bottom)) return;
+  if (!MilBox_Text(whole, sizeof(whole), &shown) && !MilBox_Leaving(whole, sizeof(whole), &shown, &gone)) return;
   const Area area = {left, top, right, bottom};
   uint32_t ink = 0xFF000000;
   Keep(c);
@@ -157,6 +167,8 @@ static void DrawBox(MilCanvas *c, int scale) {
       if (IsOfBox(x, y)) ink = Wipe(c, scale, 0, s_layer[0].source[y] >> 3, x, y, ink, false);
       else over_left = x < over_left ? x : over_left, over_top = y < over_top ? y : over_top;
     }
+  if (gone && ink == 0xFF000000) ink = last_ink; /* the original may have fewer lines, and be out already */
+  last_ink = ink;
   if (ink == 0xFF000000 || !shown) return; /* the window is still opening, or was opened anew */
 
   /* Three lines as the game has them, or more that are closer together; and narrower letters if that is not enough. */
@@ -181,12 +193,14 @@ static void DrawBox(MilCanvas *c, int scale) {
       while (cut > 0 && ((uint8_t)w.line[i][cut] & 0xC0) == 0x80) cut--;
       w.line[i][cut] = 0;
     }
-    const int y = top + (i - first) * pitch + (pitch - kLetterHeight) / 2;
+    const int y = top + (i - first) * pitch + (pitch - kLetterHeight) / 2 - gone;
+    if (y + kLetterHeight + kAbove <= top) continue;
     MilCanvas_Text(c, left * scale, (y - kAbove) * scale - scale / 2, size, ink, w.line[i]);
   }
   MilFont_Tighten(kMilLetters_Usual);
+  if (gone) PutBackRows(c, scale, left, right, top - kTextSize, top);
   PutBack(c, scale, 0, area);
-  if (MilBox_HasMore()) DrawMore(c, scale, right, bottom, ink);
+  if (!gone && MilBox_HasMore()) DrawMore(c, scale, right, bottom, ink);
 }
 
 /* ---- Names ---- */

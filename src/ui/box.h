@@ -16,6 +16,8 @@ enum {
 bool MilBox_Find(const MilTextLayer *l, int height, int *left, int *top, int *right, int *bottom);
 /* All that the box holds in English, and how much of it has been typed. False if there is no English for some of it. */
 bool MilBox_Text(char *whole, size_t size, int *shown);
+/* What is moving up and out of the box while the game empties it, and by how many pixels it has. False if there is nothing. */
+bool MilBox_Leaving(char *whole, size_t size, int *shown, int *gone);
 /* The same as the game writes it, in its own characters. False if some of it is not known. */
 bool MilBox_Original(char *whole, size_t size, int *shown);
 /* Whether the English that is in the box now goes on, on another page. */

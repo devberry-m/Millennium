@@ -170,6 +170,7 @@ static void Greet(void) {
   s_menu.greeting = true;
   s_menu.chosen = false;
   MilScriptChoice_Set(1); /* the first after Japanese: Mil's own is always there */
+  MilConfig_UseEarly();
   Begin();
   ShowPresets();
 }
@@ -228,6 +229,7 @@ static void Choose(MilPreset preset) {
   /* The player's own rules begin as the preset that is in force, for a new player as Enhanced. */
   if (preset == kMilPreset_Custom && s_menu.greeting && !s_menu.chosen) MilPreset_Use(kMilPreset_Enhanced);
   if (preset != MilPreset_Now()) MilPreset_Use(preset);
+  if (s_menu.greeting) MilConfig_UseEarly();
   s_menu.chosen = true;
   Keep();
 }

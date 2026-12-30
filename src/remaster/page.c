@@ -5,6 +5,7 @@
 #include "common_rtl.h"
 #include "gfx/unpack.h"
 #include "patches/game_state.h"
+#include "patches/messages.h"
 #include "snes/ppu.h"
 #include "rom/release.h"
 #include "ui/box.h"
@@ -267,13 +268,26 @@ static void ReadAnswer(MilPage *page) {
     }
 }
 
+/* Whether the box is empty as the game draws it, or is about to be. */
+static bool IsEmpty(const MilPage *page, int right) {
+  enum { kPaper = 1 }; /* the letters have the colours above it */
+  const MilSaying *saying;
+  int gone;
+  if (!MilMessages_Emptied()) return false;
+  if (MilMessages_Leaving(&saying, &gone)) return true;
+  for (int y = page->box_top; y < page->box_bottom; y++)
+    for (int x = page->box_left; x < right; x++)
+      if (MilTextLayer_Pixel(&s_box, x, y) > kPaper) return false;
+  return true;
+}
+
 static void ReadBox(MilPage *page, bool english) {
   int right;
   page->box = s_box.tiles == kFont &&
               MilBox_Find(&s_box, kMilFieldHeight, &page->box_left, &page->box_top, &right, &page->box_bottom);
   if (!page->box) return;
   page->known = (english ? MilBox_Text : MilBox_Original)(page->message, sizeof(page->message), &page->shown);
-  if (!page->known) *page->message = 0;
+  if (!page->known) *page->message = 0, page->shown = 0, page->known = IsEmpty(page, right);
   /* A question is answered when all of it has been read. */
   const bool more = english && page->known && MilBox_HasMore();
   page->waiting = more || MilGameState_Wait() == kMilWait_Message;

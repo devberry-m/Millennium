@@ -21,7 +21,7 @@
 #define USUAL {.encounter_rate = 100, .magnetite_use = 100, .difficulty = 1, .damage_taken = 100, .damage_dealt = 100, \
                .experience = 100, .money = 100, .menu_sounds = 1}
 MilRuntimeConfig g_mil_config = USUAL;
-static bool s_new = true;
+static bool s_new = true, s_early;
 static struct { bool on; MilRuntimeConfig before; } s_held;
 
 static const struct {
@@ -127,6 +127,22 @@ static bool NextSetting(FILE *f, char key[64], int *value) {
   return false;
 }
 
+/* RecompLauncher can write settings before the program has run once: only those the player changed, without a preset. */
+static bool HasLauncher(void) {
+  const char *value = getenv("RECOMPLAUNCHER");
+  return value && *value && strcmp(value, "0");
+}
+
+void MilConfig_UseEarly(void) {
+  FILE *f = s_early ? fopen(MIL_CONFIG_FILE, "r") : NULL;
+  char key[64];
+  int value;
+  if (!f) return;
+  while (NextSetting(f, key, &value))
+    if (!MilConfig_Set(key, value)) MilControls_Restore(key, value);
+  fclose(f);
+}
+
 void MilConfig_Load(void) {
   const int second_screen = g_mil_config.second_screen; /* a handheld that has two starts with it on */
   g_mil_config = (MilRuntimeConfig)USUAL;
@@ -136,11 +152,12 @@ void MilConfig_Load(void) {
   if (!f) return;
   char key[64];
   int value, preset = kMilPreset_Original;
-  bool has_ruleset = false, own_rules = false;
+  bool has_ruleset = false, has_own = false, own_rules = false;
   while (NextSetting(f, key, &value)) {
     if (!strcmp(key, "Ruleset")) preset = value, has_ruleset = true;
-    else if (!strcmp(key, "OwnRules")) own_rules = value != 0;
+    else if (!strcmp(key, "OwnRules")) own_rules = value != 0, has_own = true;
   }
+  s_early = s_new = !has_ruleset && !has_own && HasLauncher();
   if (has_ruleset && !own_rules && preset >= 0 && preset < kMilPreset_Custom)
     MilPreset_Use((MilPreset)preset);
   rewind(f);

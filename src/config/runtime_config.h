@@ -72,6 +72,8 @@ static inline bool MilConfig_IsClassic(void) { return g_mil_config.remaster > kM
 void MilConfig_Load(void);
 /* Whether there was no file to load: the program runs for the first time. */
 bool MilConfig_IsNew(void);
+/* Puts in what the player chose in RecompLauncher before the first start, over a preset. */
+void MilConfig_UseEarly(void);
 void MilConfig_Save(void);
 /* From true to false only the controls are saved, and then the other settings are again as they were at first. */
 void MilConfig_Hold(bool on);

@@ -160,8 +160,12 @@ uint32 MilHook_LetterPause(CpuState *cpu, uint32 pc24) {
   return MilRelease_To(pc24, 0xB22B);
 }
 
-/* $03:B6F7. The text moves up in eight steps, counted on the stack; every other one is shown. */
-uint32 MilHook_ScrollStep(CpuState *cpu, uint32 pc24) { return g_ram[(cpu->S + 1) & 0x1FFF] & 1 ? MilRelease_To(pc24, 0xB6FF) : 0; }
+/* $03:B6F7. The text moves up in eight steps, counted down to 0 on the stack; a faster message speed shows every other one. */
+uint32 MilHook_ScrollStep(CpuState *cpu, uint32 pc24) {
+  const int left = g_ram[(cpu->S + 1) & 0x1FFF];
+  MilMessages_Scrolled(8 - left);
+  return g_mil_config.message_speed && left & 1 ? MilRelease_To(pc24, 0xB6FF) : 0;
+}
 
 /* $03:B6FB, another frame for each of them. */
 uint32 MilHook_ScrollPause(CpuState *cpu, uint32 pc24) {
@@ -215,7 +219,7 @@ void MilGameplay_BeforeFrame(void) {
   applied = *c;
   ARM(true, 0x0483A3, 0x0483C2);
   ARM(true, 0x2A956A, 0x2A9600, 0x3BB6ED, 0x3BB745, 0x3BB80E);
-  ARM(true, 0x03B081, 0x03B0C3, 0x03B0CF, 0x03B691, 0x03B6D0);
+  ARM(true, 0x03B081, 0x03B0C3, 0x03B0CF, 0x03B691, 0x03B6D0, 0x03B6F7);
   ARM(c->encounter_rate != 100, 0x3BBFCB);
   ARM(c->fiends, 0x03C2D7, 0x03C2F7);
   ARM(c->magnetite_use != 100, 0x02929E, 0x0292BB);
@@ -224,7 +228,7 @@ void MilGameplay_BeforeFrame(void) {
   MilBugfixes_Arm(c->bugfixes);
   MilDifficulty_Apply();
   MilLimits_Apply();
-  ARM(c->message_speed != 0, 0x03B21E, 0x03B227, 0x03B6F7, 0x03B6FB, 0x00AD9B, 0x00ADB5, 0x3BE806);
+  ARM(c->message_speed != 0, 0x03B21E, 0x03B227, 0x03B6FB, 0x00AD9B, 0x00ADB5, 0x3BE806);
   MilArm_Operand(c->message_speed != 0, 0x04A4A2, 0);
   MilArm_Operand(c->message_speed != 0, 0x03E0B2, (uint16)(kBattlePause >> c->message_speed));
 }

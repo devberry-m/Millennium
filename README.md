@@ -15,6 +15,10 @@ It is the sequel to **[Pascal](https://github.com/devberry-m/pascal)**, which do
 > **You need your own dump of the Japanese cartridge.** Neither this repository nor any release download contains a ROM, game assets or code generated from the ROM. The screenshots on these pages show Millennium running with a stock Japanese ROM.
 
 <p align="center">
+  <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+</p>
+
+<p align="center">
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="#choose-a-preset"><b>Presets</b></a> ·
   <a href="#what-millennium-adds"><b>Features</b></a> ·
@@ -55,6 +59,8 @@ Code generated from the ROM is never distributed, so Millennium ships as a **set
 2. **Launch `millennium`** and select your ROM: the [Japanese original](#supported-rom) in any of its three versions, unpatched, as `.sfc` or `.smc`.
 3. **Click `Generate & rebuild…`.** This only runs once and takes about 4 minutes on a fast computer, 10 to 15 on an older one. The folder then takes about 2 GB, with the build tools and the finished game. The launcher comes back when it is done.
 4. **Click `PLAY`** and pick a preset. Next time, launch `build/millennium` (`build\millennium.exe` on Windows), or run the top-level `millennium` launcher again.
+
+**With [RecompLauncher](https://recomplauncher.com)** you only pick your ROM, which may also be zipped. It builds the game, starts it directly and shows Millennium's main settings on the game's page. See [With RecompLauncher](docs/GETTING-STARTED.md#with-recomplauncher).
 
 > [!TIP]
 > **Just want to look around? Try the demo sandbox.** You can launch it from the first screen or under **`Esc`**. It loads a ready-made save right after becoming champion of Valhalla: level 20, with Hiroko, four active demons, one in the COMP, 50,000 Macca and 6,000 Magnetite. Your own saves and settings stay untouched.

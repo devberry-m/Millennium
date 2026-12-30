@@ -62,8 +62,8 @@ static char Parting(const char *before, const char *text, bool same_line) {
   return MilPages_Fits(both) ? parting : '\f';
 }
 
-/* Leaves only the page that is on, and the part of it that has been typed. */
-static void TakePage(char *whole, int *shown) {
+/* Leaves only the page that is on, and the part of it that has been typed. One that is `leaving` is not turned any more. */
+static void TakePage(char *whole, int *shown, bool leaving) {
   const size_t length = strlen(whole);
   const bool typed = *shown >= (int)length;
   char *page = whole, *end;
@@ -73,9 +73,11 @@ static void TakePage(char *whole, int *shown) {
   }
   for (int left = MilMessages_Page(); left && (end = strchr(page, '\f')) != NULL; left--) page = end + 1;
   if ((end = strchr(page, '\f')) != NULL) *end = 0;
-  s_box.more = end && typed;
-  s_box.seen = snes_frame_counter;
-  TurnBySelf();
+  if (!leaving) {
+    s_box.more = end && typed;
+    s_box.seen = snes_frame_counter;
+    TurnBySelf();
+  }
   const int size = (int)strlen(page), before = (int)(page - whole);
   *shown = *shown < before ? 0 : *shown - before > size ? size : *shown - before;
   memmove(whole, page, (size_t)size + 1);
@@ -90,9 +92,7 @@ static bool IsPage(const MilSaying *saying, int count, char *whole, size_t size)
   return MilDescribe_Page(numbers, count < 8 ? count : 8, whole, size);
 }
 
-bool MilBox_Text(char *whole, size_t size, int *shown) {
-  const MilSaying *saying;
-  const int count = MilMessages_Now(&saying);
+static bool Say(const MilSaying *saying, int count, bool leaving, char *whole, size_t size, int *shown) {
   size_t n = 0;
   if (IsPage(saying, count, whole, size)) {
     *shown = (int)strlen(whole);
@@ -123,8 +123,20 @@ bool MilBox_Text(char *whole, size_t size, int *shown) {
     }
     n += strlen(whole + n);
   }
-  TakePage(whole, shown);
+  TakePage(whole, shown, leaving);
   return n != 0;
+}
+
+bool MilBox_Text(char *whole, size_t size, int *shown) {
+  const MilSaying *saying;
+  const int count = MilMessages_Now(&saying);
+  return Say(saying, count, false, whole, size, shown);
+}
+
+bool MilBox_Leaving(char *whole, size_t size, int *shown, int *gone) {
+  const MilSaying *saying;
+  const int count = MilMessages_Leaving(&saying, gone);
+  return count && Say(saying, count, true, whole, size, shown);
 }
 
 bool MilBox_Original(char *whole, size_t size, int *shown) {

@@ -4,7 +4,7 @@
   "system": "SNES",
   "type": "recomp",
   "toolchain": "snesrecomp",
-  "status": "exploring",
+  "status": "released",
   "project": "millennium",
   "original": {
     "region": "JPN",

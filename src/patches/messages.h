@@ -33,6 +33,14 @@ void MilMessages_Update(void);
 /* Whether the code that comes after the one being printed is a letter too. */
 bool MilMessages_LetterFollows(void);
 
+/* The game empties a box by moving its lines up and out, which takes most of a second. Gives what is still on its way,
+ * the oldest first, and the pixels it has gone. */
+int MilMessages_Leaving(const MilSaying **sayings, int *gone);
+/* Whether nothing was said since the box was emptied. */
+bool MilMessages_Emptied(void);
+/* Step 1 to 8 of moving the box up by a line. */
+void MilMessages_Scrolled(int step);
+
 /* For save states: see state_tail.h. */
 const void *MilMessages_State(size_t *size);
 void MilMessages_Loaded(const void *data, size_t size);

@@ -43,7 +43,7 @@ void MilLog_Note(const MilPage *page) {
   const int language = (int)MilScript_Version() << 1 | (g_mil_config.english != 0);
   const bool switched = s_language >= 0 && s_language != language;
   s_language = language;
-  if (!page->box || !page->known || page->window) {
+  if (!page->box || !page->known || !*page->message || page->window) {
     *s_before = 0;
     return;
   }

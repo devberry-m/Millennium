@@ -595,6 +595,8 @@ endfunction()
 #   changed. Compare SOURCE_REVISIONS instead, which CMakeLists.txt copies beside
 #   the finished game, and compile everything anew if the objects are of another
 #   version. Ninja does so when its log is gone.
+# - Under RecompLauncher nothing is downloaded or looked up: it keeps the whole
+#   package up to date.
 function(mil_correct_setup target)
     mil_correct_source(${target} ${SNESRECOMP_ROOT}/host/snesrecomp_codegen_host.c
 [=[static void rmtree_path(const char* path) {
@@ -704,6 +706,12 @@ static int unreadable_path(char* why, size_t why_cap) {
 #endif
 }
 
+/* RecompLauncher installs and updates all that comes with the game, the build tools too. */
+static int has_a_launcher(void) {
+    const char* value = getenv("RECOMPLAUNCHER");
+    return value && value[0] && strcmp(value, "0") != 0;
+}
+
 /* What downloading the tools again would not help. */
 static int unusable_place(char* why, size_t why_cap) {
     return broken_pack_links(g_toolchain_root, why, why_cap) || unreadable_path(why, why_cap);
@@ -741,7 +749,16 @@ static int host_ensure_toolchain_with_progress(
     if (!force && resolve_tools(why, sizeof(why)))
         return 1;
     if (!force && unusable_place(err_msg, err_cap))
-        return 0;]=]
+        return 0;
+    if (has_a_launcher()) {
+        snprintf(err_msg, err_cap, "The build tools come with the game. Install the game again in RecompLauncher.");
+        return 0;
+    }]=]
+[=[    local_ver[0] = '\0';
+    remote_ver[0] = '\0';]=]
+[=[    local_ver[0] = '\0';
+    remote_ver[0] = '\0';
+    if (has_a_launcher()) return 0;]=]
 [=[    static char script[] =
         "if [ -n \"$0\" ] && [ -f \"$0/env.sh\" ]; then . \"$0/env.sh\"; fi; exec \"$@\"";
     if (argc_in + 5 > cap_out) return 0;
