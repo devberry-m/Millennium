@@ -10,7 +10,8 @@
 
 The original game shows the viewport in a small box with the party below it and draws
 menus on top of both. The Modern UI rebuilds the HUD to fit a wide window while leaving the
-underlying game untouched.
+underlying game untouched. Its look is made from the game itself: the slate of the frame,
+the green grid of the COMP, and the moon, icons and scenes, which are read from your ROM.
 
 - **The party** stays visible with level, race, HP, MP, status ailments and a color stripe
   for Law, Neutral or Chaos.
@@ -23,12 +24,12 @@ underlying game untouched.
   affect this bar.
 - **Menus** open beside the viewport, with descriptions for the selected item, spell or
   demon next to them.
-- **In battle**, the active party member's card highlights in gold while the rest display
-  their queued commands. **SWORD** and **GUN** show equipped weapons, and **TALK** notes
-  whether negotiation can work if hints are enabled. The current action stays visible
-  above its result. Ally names are blue and enemy names are red. Translucent enemies,
-  which flickered every other frame on SNES hardware, render as steady semi-transparent
-  sprites.
+- **In battle**, the commands stand at the upper right, clear of the enemies. The active
+  party member's card has a red frame while the rest display their queued commands.
+  **SWORD** and **GUN** show equipped weapons, and **TALK** notes whether negotiation
+  can work if hints are enabled. The current action stays visible above its result. Ally
+  names are blue and enemy names are red. Translucent enemies, which flickered every
+  other frame on SNES hardware, render as steady semi-transparent sprites.
 - **Macca and Magnetite** sit along the bottom alongside your party's MAG cost per step.
   When you have fewer than 500 steps of MAG left, the step count turns red.
 
@@ -47,9 +48,9 @@ window (taller than wide), Millennium falls back to the Classic UI in 4:3.
 
 **Status** puts everything on one screen: portrait, HP, MP, EXP, alignment, base stats,
 derived combat stats, equipment and skills. Each skill shows its cost (MP for spells, or
-HP for physical skills, which spend a share of max HP). Level-up stat points are spent on
-the same screen. Use `Q` and `E` (or L and R) to cycle through the party and then the
-demons in your COMP.
+HP for physical skills, which spend a share of max HP), and its name is green or orange
+to match. Level-up stat points are spent on the same screen. Use `Q` and `E` (or L and
+R) to cycle through the party and then the demons in your COMP.
 
 ![A weaker sword is chosen, and attack would drop from 55 to 38](images/equipment.png)
 

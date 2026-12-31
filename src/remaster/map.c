@@ -172,7 +172,7 @@ void MilMap_DrawFloor(MilPaint *p, const MilMapView *v) {
   if (v->here_x < 0) return;
   const float mx = ox + ((float)v->here_x + 0.5f) * v->cell, my = oy + ((float)v->here_y + 0.5f) * v->cell;
   if (mx > v->x && my > v->y && mx < v->x + v->w && my < v->y + v->h)
-    MilIcon_DrawTurned(p, kMilIcon_Arrow, mx, my, v->cell * 0.9f, 0xFFFFFFFF, v->facing);
+    MilIcon_DrawTurned(p, kMilIcon_Arrow, mx, my, v->cell * 0.9f, 0xFFFFEF00, v->facing);
 }
 
 bool MilMap_KnownBounds(int area, int *left, int *top, int *right, int *bottom) {
@@ -197,6 +197,21 @@ bool MilMap_SquareAt(const MilMapView *v, float x, float y, int *square_x, int *
   return true;
 }
 
+/* As the original's automap has it: the way the party looks is lit. */
+static void Compass(MilPaint *p, float x, float y, int facing) {
+  enum { kAcross = 64 };
+  static const char *const kLetters[] = {"N", "E", "S", "W"};
+  const float d = MilPaint_Dot(p, 1), mid = kAcross / 2.0f;
+  MilPaint_Fill(p, x, y, kAcross, kAcross, 0xD0000000);
+  for (int i = 0; i < 4; i++) {
+    MilPaint_Fill(p, i & 1 ? x + kAcross - 4 * d : x, i & 2 ? y + kAcross - d : y, 4 * d, d, 0xFF087B00);
+    MilPaint_Fill(p, i & 1 ? x + kAcross - d : x, i & 2 ? y + kAcross - 4 * d : y, d, 4 * d, 0xFF087B00);
+    const float lx = x + mid + (i == 1 ? 21 : i == 3 ? -21 : 0), ly = y + mid + (i == 0 ? -21 : i == 2 ? 21 : 0);
+    MilPaint_Text(p, kMilFace_Strong, 18, lx, ly - 12, kMilAlign_Center, i == facing ? 0xFFFF6B00 : 0xFF3973C6, kLetters[i]);
+  }
+  MilIcon_DrawTurned(p, kMilIcon_Arrow, x + mid, y + mid, 20, 0xFFBDE7E7, facing);
+}
+
 /* A few squares around the party, in the corner of the view. */
 void MilUi_Minimap(MilFrame *f) {
   enum { kSize = 272, kAcross = 11, kEdge = 9 };
@@ -204,9 +219,11 @@ void MilUi_Minimap(MilFrame *f) {
   if (g_mil_config.area_map != kMilAreaMap_Corner || !s->exploring || s->outdoors || f->page->lines || !MilPlaces_Visited(s->x, s->y)) return;
   MilPaint *p = &f->paint;
   const float x = f->view_x + f->view_w - f->margin - kSize, y = f->margin, inner = kSize - 2 * kEdge;
-  MilUi_Box(p, kMilBox_Glass, x, y, kSize, kSize, MilTheme_Edge());
+  MilUi_Box(p, kMilBox_Plate, x, y, kSize, kSize, MilTheme_Edge());
+  MilUi_MapScreen(p, x + kEdge - 3, y + kEdge - 3, inner + 6, inner + 6);
   const MilMapView view = {.area = MilPlaces_Area(s->x, s->y), .x = x + kEdge, .y = y + kEdge, .w = inner, .h = inner,
                            .cell = inner / kAcross, .center_x = (float)s->x + 0.5f, .center_y = (float)s->y + 0.5f,
                            .here_x = s->x, .here_y = s->y, .facing = s->facing};
   MilMap_DrawFloor(p, &view);
+  Compass(p, x + kSize - kEdge - 66, y + kEdge + 2, s->facing);
 }

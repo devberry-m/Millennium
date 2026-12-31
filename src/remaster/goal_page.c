@@ -36,6 +36,7 @@ void MilGoalPage_Draw(MilFrame *f, float x, float y, float w, float h) {
   const float left = w * 0.44f, rx = x + left + 16, rw = w - left - 16;
   MilUi_Box(p, kMilBox_Inset, x, y, left, h, MilTheme_Edge());
   MilUi_Box(p, kMilBox_Inset, rx, y, rw, h, MilTheme_Edge());
+  MilUi_Face(p, rx + rw / 2, y + h - 321, 6);
   /* What is open first, then what is done, the latest first. */
   for (int i = 0; i < count; i++) if (!entry[i].done && entry[i].current) order[n++] = i;
   for (int i = 0; i < count; i++) if (!entry[i].done && !entry[i].current) order[n++] = i;

@@ -5,9 +5,9 @@
  * from the game. */
 
 enum { kW = kMilCardWidth, kH = kMilCardHeight };
-static const uint32_t kStone = 0xFF394239, kEdge = 0xFF637B73, kLine = 0xFFE7E7E7, kShade = 0xFF636363,
-    kGold = 0xFFFFD642, kGood = 0xFF7BE75A, kBlue = 0xFF5282E6, kDim = 0xFF84B5C6, kRed = 0xFFD60000,
-    kNavy = 0xFF000031, kPanel = 0xFF101839, kPanelEdge = 0xFF184A6B, kBlack = 0xFF000000;
+static const uint32_t kSlate = 0xFF212929, kSlateLit = 0xFF5A6B73, kLine = 0xFFE7E7E7, kGold = 0xFFFFB529, kGood = 0xFF39DE84,
+    kBlue = 0xFF5282E6, kDim = 0xFFA3B8B5, kTab = 0xFF63737B, kCursor = 0xFFC60808, kCursorGround = 0xFF2B0204,
+    kArrow = 0xFFFFEF00, kBlack = 0xFF000000;
 
 /* A rectangle by its first and last pixels, and one with a line around it. */
 static void Rect(MilPaint *p, int x0, int y0, int x1, int y1, uint32_t color) {
@@ -22,6 +22,25 @@ static void Framed(MilPaint *p, int x0, int y0, int x1, int y1, uint32_t fill, u
 static void Box(MilPaint *p, int x0, int y0, int x1, int y1, uint32_t fill, uint32_t line) {
   Rect(p, x0 - 1, y0 - 1, x1 + 1, y1 + 1, kBlack);
   Framed(p, x0, y0, x1, y1, fill, line);
+}
+
+/* A plate of the frame, lit from the upper left. */
+static void Plate(MilPaint *p, int x0, int y0, int x1, int y1) {
+  Rect(p, x0 - 1, y0 - 1, x1 + 1, y1 + 1, kBlack);
+  Rect(p, x0, y0, x1, y1, kSlateLit);
+  Rect(p, x0 + 1, y0 + 1, x1, y1, kSlate);
+}
+
+/* A screen of the computer: a grid that is green toward the bottom. */
+static void Screen(MilPaint *p, int x0, int y0, int x1, int y1) {
+  enum { kCell = 6, kSteps = 4 };
+  static const uint32_t kLight[] = {0xFF000000, 0xFF001000, 0xFF001C00, 0xFF002900, 0xFF003600};
+  Rect(p, x0 - 1, y0 - 1, x1 + 1, y1 + 1, kSlateLit);
+  for (int y = y0; y <= y1; y++) {
+    const int up = kSteps - (y1 - y) / kCell, step = up < 0 ? 0 : up;
+    Rect(p, x0, y, x1, y, (y1 - y) % kCell ? kLight[step] : kLight[step < 1 ? 1 : step == kSteps ? kSteps : step + 1]);
+    for (int x = x0 + kCell - 1; x <= x1; x += kCell) Rect(p, x, y, x, y, kLight[step < 1 ? 1 : step == kSteps ? kSteps : step + 1]);
+  }
 }
 
 /* A line of writing seen from afar: the lengths of its words, up to a 0. */
@@ -55,37 +74,37 @@ static void Hall(MilPaint *p, int left, int top, int w, int h) {
   Rect(p, middle + 3, (int)((y0 + y1) / 2) + 2, middle + 3, (int)((y0 + y1) / 2) + 2, kGold);
 }
 
-static void Original(MilPaint *p) {
-  enum { kLeft = 25 };
-  static const int kNames[] = {18, 14, 22, 12};
-  Rect(p, 0, 0, kW - 1, kH - 1, kBlack);
-  Framed(p, kLeft, 0, kLeft + 145, kH - 1, kStone, kEdge);
-  Rect(p, kLeft + 9, 4, kLeft + 136, 57, kBlack);
-  Hall(p, kLeft + 10, 5, 126, 52);
-  Rect(p, kLeft + 13, 8, kLeft + 41, 28, 0xFF182864);
-  WORDS(kLeft + 16, 12, kLine, 9, 8);
-  WORDS(kLeft + 16, 20, kLine, 7, 10);
-  Box(p, kLeft + 6, 64, kLeft + 139, kH - 6, kBlack, kLine);
-  WORDS(kLeft + 12, 69, kLine, 4);
-  WORDS(kLeft + 24, 69, kLine, 16);
-  WORDS(kLeft + 66, 69, kLine, 26);
-  WORDS(kLeft + 108, 69, kLine, 22);
-  for (int i = 0; i < 4; i++) {
-    const int y = 76 + i * 7;
-    WORDS(kLeft + 12, y, kDim, 3);
-    WORDS(kLeft + 24, y, kLine, kNames[i]);
-    WORDS(kLeft + 66, y, kLine, 11, 11);
-    WORDS(kLeft + 108, y, kShade, 2, 2, 2, 2, 2);
-  }
-}
-
 /* The moon, a quest and the party as the game shows them, in as many dots as fit here. */
-static void Moon(MilPaint *p, int x, int y) {
+static void Moon(MilPaint *p, int x, int y, bool full) {
   static const int kHalf[] = {4, 4, 3, 3, 1}, kDark[] = {5, 5, 4, 4, 1}; /* from the middle on */
   for (int row = -4; row <= 4; row++) {
     const int half = kHalf[abs(row)], dark = kDark[abs(row)];
-    Rect(p, x - half, y + row, x + half, y + row, 0xFFF3E7B8);
-    Rect(p, x - half, y + row, x - half + dark - 1, y + row, 0xFF464E72);
+    Rect(p, x - half, y + row, x + half, y + row, row < -1 ? 0xFFE7DF94 : row < 1 ? 0xFFD6AD73 : 0xFF9C7331);
+    if (!full) Rect(p, x - half, y + row, x - half + dark - 1, y + row, 0xFF3A3A3C);
+  }
+  if (full) Rect(p, x - 2, y - 2, x, y - 1, kLine);
+}
+
+/* The screen of 1994. */
+static void Original(MilPaint *p) {
+  enum { kLeft = 25, kWide = 146, kAcross = 3, kCards = 6, kCardWide = 43, kCardHigh = 17 };
+  static const int kNames[] = {15, 12, 18, 10};
+  Rect(p, 0, 0, kW - 1, kH - 1, kBlack);
+  Plate(p, kLeft, 0, kLeft + kWide - 1, kH - 1);
+  Hall(p, kLeft + 9, 5, 128, 55);
+  Plate(p, kLeft + 1, 1, kLeft + 36, 17);
+  Moon(p, kLeft + 27, 9, true);
+  WORDS(kLeft + 5, 8, kLine, 13);
+  Plate(p, kLeft + 104, 1, kLeft + 144, 17);
+  WORDS(kLeft + 110, 5, kLine, 9, 14);
+  WORDS(kLeft + 110, 11, kLine, 12, 11);
+  for (int i = 0; i < kCards; i++) {
+    const int x = kLeft + 6 + i % kAcross * (kCardWide + 2), y = 68 + i / kAcross * (kCardHigh + 3);
+    Plate(p, x, y, x + kCardWide, y + kCardHigh);
+    if (i >= 4) continue;
+    WORDS(x + 4, y + 3, kLine, kNames[i]);
+    WORDS(x + 14, y + 8, kLine, 3, 10);
+    WORDS(x + 14, y + 13, kLine, 3, 10);
   }
 }
 
@@ -94,21 +113,23 @@ static void Quest(MilPaint *p, int x, int y) {
 }
 
 static void Party(MilPaint *p, int x, int y) {
-  for (int row = 0; row < 6; row++) Rect(p, x - row / 2, y + row, x + row / 2, y + row, kLine);
+  for (int row = 0; row < 6; row++) Rect(p, x - row / 2, y + row, x + row / 2, y + row, kArrow);
 }
 
 static void Wide(MilPaint *p, bool experimental) {
   static const int kWay[][2] = {{156, 34}, {156, 24}, {166, 24}, {166, 12}, {182, 12}, {182, 28}, {174, 28}};
   enum { kTurns = sizeof(kWay) / sizeof(*kWay) };
   static const int kNames[] = {15, 12, 18, 10}, kMagic[] = {27, 20, 27, 24};
-  Rect(p, 0, 0, kW - 1, kH - 1, kStone);
+  Rect(p, 0, 0, kW - 1, kH - 1, kSlate);
   Hall(p, 0, 0, kW, 76);
-  Rect(p, 0, 76, kW - 1, 76, kEdge);
-  Box(p, 4, 4, 48, 19, kPanel, kPanelEdge);
-  Moon(p, 11, 11);
+  Rect(p, 0, 76, kW - 1, 76, kBlack);
+  Rect(p, 0, 77, kW - 1, 77, kSlateLit);
+  Plate(p, 4, 4, 48, 19);
+  Moon(p, 11, 11, false);
   WORDS(19, 8, kGold, 14, 9);
   WORDS(19, 13, kLine, 7, 11);
-  Box(p, 148, 4, 191, 41, kPanel, kPanelEdge);
+  Plate(p, 148, 4, 191, 41);
+  Screen(p, 151, 7, 188, 38);
   for (int pass = 0; pass < 1 + experimental; pass++)
     for (int i = 0; i + 1 < kTurns; i++) {
       const int *a = kWay[i], *b = kWay[i + 1];
@@ -120,12 +141,12 @@ static void Wide(MilPaint *p, bool experimental) {
       }
     }
   if (experimental) {
-    Rect(p, 171, 25, 177, 31, kPanel);
+    Rect(p, 171, 25, 177, 31, kBlack);
     Quest(p, 174, 28);
-    Box(p, 4, 24, 60, 33, kPanel, kPanelEdge);
+    Plate(p, 4, 24, 60, 33);
     Quest(p, 8, 28);
     WORDS(13, 28, kLine, 10, 14, 16);
-    Box(p, 4, 38, 48, 68, kPanel, kPanelEdge);
+    Plate(p, 4, 38, 48, 68);
     WORDS(8, 42, kLine, 20);
     Rect(p, 8, 46, 43, 47, 0xFFD24637);
     for (int i = 0; i < 3; i++) {
@@ -137,7 +158,7 @@ static void Wide(MilPaint *p, bool experimental) {
   Party(p, 156, 32);
   for (int i = 0; i < 6; i++) {
     const int x = 3 + i * 32;
-    Framed(p, x, 80, x + 30, kH - 4, kBlack, kEdge);
+    Plate(p, x, 81, x + 29, kH - 4);
     if (i >= 4) continue;
     WORDS(x + 3, 84, kLine, kNames[i]);
     Rect(p, x + 3, 92, x + 27, 93, kGood);
@@ -149,16 +170,17 @@ static void Custom(MilPaint *p) {
   static const struct { int name[2], steps, at; bool off; } kRows[] = {
     {{22, 14}, 2, 1, false}, {{18}, 2, 0, true}, {{26, 10}, 3, 2, false}, {{16, 20}, 4, 1, false}, {{30}, 2, 1, false},
     {{14, 18}, 2, 0, true}};
-  Rect(p, 0, 0, kW - 1, kH - 1, kStone);
+  Rect(p, 0, 0, kW - 1, kH - 1, kSlate);
   for (int i = 0; i < 5; i++) {
     const int x = 5 + i * 38;
-    Framed(p, x, 5, x + 33, 15, i == 2 ? kRed : kNavy, kLine);
+    if (i == 2) Box(p, x, 5, x + 33, 15, kTab, kLine);
+    else Plate(p, x, 5, x + 33, 15);
     WORDS(x + 7, 9, kLine, 20);
   }
-  Box(p, 5, 21, 190, 104, kBlack, kEdge);
+  Screen(p, 5, 21, 190, 104);
   for (int i = 0; i < 6; i++) {
     const int y = 27 + i * 13;
-    if (i == 3) Framed(p, 8, y - 4, 187, y + 7, 0xFF1884CE, 0xFF00428C);
+    if (i == 3) Framed(p, 8, y - 4, 187, y + 7, kCursorGround, kCursor);
     Words(p, 14, y, (const int[]){kRows[i].name[0], kRows[i].name[1], 0}, kLine);
     for (int k = 0; k < kRows[i].steps; k++) {
       const int x = 182 - (kRows[i].steps - k) * 14;

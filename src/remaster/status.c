@@ -6,6 +6,7 @@
 #include "config/runtime_config.h"
 #include "game/demons.h"
 #include "game/describe.h"
+#include "game/screen_art.h"
 #include "patches/roster.h"
 #include "remaster/book.h"
 #include "remaster/ui.h"
@@ -159,8 +160,7 @@ static void Stats(MilPaint *p, const Sheet *s, float x, float y, float w) {
     if (s->sharing && !s->asking && g_ram[kPointRow] == i) MilUi_Cursor(p, x - 14, y - 1, w + 28, kRow - 5);
     MilPaint_Text(p, kMilFace_Text, 28, x, y + 2, kMilAlign_Left, MilTheme_Text(), kStatNames[i]);
     if (extra > 0) MilUi_Gauge(p, x + name, y + 14, bar, 12, (float)value / kMost, 0xFFB88A2C, MilTheme_Gold());
-    MilUi_Gauge(p, x + name, y + 14, extra > 0 ? bar * (float)own / kMost : bar, 12, extra > 0 ? 1 : (float)value / kMost,
-                0xFF2E9E62, MilTheme_Good());
+    MilUi_AbilityGauge(p, x + name, y + 14, extra > 0 ? bar * (float)own / kMost : bar, 12, extra > 0 ? 1 : (float)value / kMost);
     snprintf(text, sizeof(text), "%d", value);
     MilPaint_Text(p, kMilFace_Strong, 31, x + w, y, kMilAlign_Right, extra > 0 ? MilTheme_Gold() : MilTheme_Text(), text);
   }
@@ -177,10 +177,11 @@ static void Fighting(MilPaint *p, const Sheet *s, float x, float y, float w, flo
     const char *name = s->person ? kRows[i].person : kRows[i].demon;
     char text[16];
     if (!name) continue;
-    MilPaint_Text(p, kMilFace_Text, 28, x, y, kMilAlign_Left, MilTheme_Text(), name);
     const int now = Word(s->record + kFigures + kRows[i].at), then = s->changing ? s->then[kRows[i].at / 2] : -1;
     snprintf(text, sizeof(text), "%d", now);
-    MilPaint_Text(p, kMilFace_Strong, 30, x + w * (s->changing ? 0.68f : 1), y - 1, kMilAlign_Right, MilTheme_Text(), text);
+    const float to = w * (s->changing ? 0.68f : 1);
+    const float used = MilPaint_Text(p, kMilFace_Strong, 30, x + to, y - 1, kMilAlign_Right, MilTheme_Text(), text);
+    MilPaint_TextFit(p, kMilFace_Text, 28, x, y, to - used - 10, kMilAlign_Left, MilTheme_Text(), name);
     if (then >= 0 && then != now) {
       const uint32_t ink = then > now ? MilTheme_Good() : MilTheme_Bad();
       MilIcon_Draw(p, then > now ? kMilIcon_Up : kMilIcon_Down, x + w * 0.77f, y + 18, 22, ink);
@@ -192,11 +193,12 @@ static void Fighting(MilPaint *p, const Sheet *s, float x, float y, float w, flo
 }
 
 static void Worn(MilPaint *p, const Sheet *s, int chosen, float x, float y, float w, float h) {
+  enum { kMiddle = 29 /* of the two lines */, kDot = 4 };
   const float row = h / kSlots;
   for (int i = 0; i < kSlots; i++, y += row) {
     const int item = s->record[kWorn + i];
     if (i == chosen) MilUi_Cursor(p, x - 12, y - 3, w + 24, 42);
-    MilPaint_Text(p, kMilFace_Text, 22, x, y + 6, kMilAlign_Left, MilTheme_Dim(), kSlot[i]);
+    MilUi_GearIcon(p, i, x, y + kMiddle, fminf(kDot, (row - 4) / kMilGearHeight));
     if (item == kNothing) {
       MilPaint_Fill(p, x + 104, y + 20, 22, 2, MilTheme_Dim());
       continue;
@@ -221,7 +223,7 @@ static float Cost(MilPaint *p, const Sheet *s, int skill, float right, float y) 
   if (!cost) return 0;
   snprintf(text, sizeof(text), "%d %s", cost, in_hp ? "HP" : "MP");
   return MilPaint_Text(p, kMilFace_Strong, 26, right, y + 3, kMilAlign_Right,
-                       in_hp ? MilTheme_Good() : MilTheme_Law(), text) + 12;
+                       MilTheme_Skill(in_hp), text) + 12;
 }
 
 /* A demon's skills, with their descriptions if those fit in `h`. Returns the height. */
@@ -246,7 +248,7 @@ static float Skills(MilPaint *p, const Sheet *s, float x, float y, float w, floa
     char facts[256];
     const char *name = MilScript_Shown(kMilThing_Skill, skill);
     MilDescribe_SkillFacts(skill, facts, sizeof(facts));
-    MilPaint_TextFit(p, kMilFace_Strong, 30, x, y, w - cost, kMilAlign_Left, MilTheme_Gold(), name ? name : "?");
+    MilPaint_TextFit(p, kMilFace_Strong, 30, x, y, w - cost, kMilAlign_Left, MilUi_SkillInk(skill), name ? name : "?");
     MilPaint_TextFit(p, kMilFace_Text, 23, x, y + 35, w, kMilAlign_Left, MilTheme_Dim(), facts);
     y += 74;
   }
@@ -462,7 +464,8 @@ bool MilUi_Status(MilFrame *f) {
   const float wa = all * 0.31f, wb = all * 0.33f, wc = all - wa - wb, xa = m, xb = xa + wa + kGap, xc = xb + wb + kGap;
   char text[128], name[48] = "", nature[24] = "";
 
-  MilUi_Ground(p, 0, 0, p->width, p->height);
+  MilUi_SetTone(kMilTone_Person);
+  MilUi_Page(p);
   MilUi_Header(p, 104);
   MilPaint_Fill(p, 0, 0, 10, 104 - MilPaint_Dot(p, 2), MilTheme_Alignment(side));
   const char *known = name;

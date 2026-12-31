@@ -169,7 +169,7 @@ static const MilOption kOptions[] = {
    {"Restores the default key and button for everything below, and the controller layout. Presets do not change these."}},
 
   {kMilGroup_Accessibility, "LessFlashing", "Less flashing", ALONE, kNeed_Nothing, SWITCH,
-   {"Softens full-screen flashes."}},
+   {"Softens full-screen flashes. The moon and the portraits stand still."}},
   {kMilGroup_Accessibility, "ReadableFont", "Readable font", ALONE, kNeed_Nothing, SWITCH,
    {"Uses larger letters that are easier to tell apart."}},
   {kMilGroup_Accessibility, "Speech", "Speech", ALONE, kNeed_Nothing, SWITCH, {"Reads menus and messages aloud."}},

@@ -69,7 +69,7 @@ static float Homes(MilPaint *p, int demon, float x, float y, float w) {
     n += snprintf(text + n, sizeof(text) - (size_t)n, "%s%s %d%%", n ? ", " : "", place, home[i].chance);
   }
   if (!count) return y;
-  MilPaint_Text(p, kMilFace_Strong, 24, x, y, kMilAlign_Left, MilTheme_Gold(), "Appears in");
+  MilPaint_TextFit(p, kMilFace_Strong, 24, x, y, kWords - 10, kMilAlign_Left, MilTheme_Gold(), "Appears in");
   return y + MilPaint_Paragraph(p, kMilFace_Text, 24, x + kWords, y, w - kWords, MilTheme_Text(), text, -1, true);
 }
 
@@ -95,7 +95,7 @@ static void Recipes(MilPaint *p, int demon, float x, float y, float w, float bot
     qsort(pair, (size_t)count, sizeof(*pair), ByReach);
   }
   char text[64];
-  MilPaint_Text(p, kMilFace_Strong, 24, x, y, kMilAlign_Left, MilTheme_Gold(), "Fused from");
+  MilPaint_TextFit(p, kMilFace_Strong, 24, x, y, kWords - 10, kMilAlign_Left, MilTheme_Gold(), "Fused from");
   if (done < 100 || !count) {
     snprintf(text, sizeof(text), done < 100 ? "working it out, %d%%" : "no pair of demons", done);
     MilPaint_Text(p, kMilFace_Text, 24, x + kWords, y, kMilAlign_Left, MilTheme_Dim(), text);

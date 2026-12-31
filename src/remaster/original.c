@@ -25,7 +25,7 @@ static void Corner(MilPaint *p, const MilGameState *s, const MilCorner *place) {
   const float x = given ? (float)place->left / p->scale : p->width - kSize - kRight, y = given ? (float)place->top / p->scale : kTop;
   const float size = given ? (float)place->side / p->scale : kSize, inner = size - 2 * kEdge;
   if (inner < kAcross * 4) return;
-  MilUi_Box(p, kMilBox_Glass, x, y, size, size, MilTheme_Edge());
+  MilUi_Box(p, kMilBox_Plate, x, y, size, size, MilTheme_Edge());
   const MilMapView view = {.area = MilPlaces_Area(s->x, s->y), .x = x + kEdge, .y = y + kEdge, .w = inner, .h = inner,
                            .cell = inner / kAcross, .center_x = (float)s->x + 0.5f, .center_y = (float)s->y + 0.5f,
                            .here_x = s->x, .here_y = s->y, .facing = s->facing};

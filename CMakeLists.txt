@@ -90,6 +90,7 @@ set(MIL_SOURCES
     src/game/machine_cpu.c
     src/game/journal.c
     src/game/pictures.c
+    src/game/screen_art.c
     src/game/places.c
     src/game/outdoors.c
     src/game/sandbox_save.c
@@ -125,6 +126,7 @@ set(MIL_SOURCES
     src/remaster/original.c
     src/remaster/outdoors.c
     src/remaster/paint.c
+    src/remaster/scenery.c
     src/remaster/skin.c
     src/script/file.c
     src/script/message.c

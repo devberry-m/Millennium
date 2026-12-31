@@ -46,8 +46,8 @@ float MilUi_Place(MilFrame *f, float x, float y, float w) {
   MilPaint *p = &f->paint;
   char text[96];
   const char *name = Where(f, text, sizeof(text));
-  MilUi_Box(p, kMilBox_Glass, x, y, w, h, MilTheme_Edge());
-  MilIcon_Moon(p, x + 50, y + 48, 57, f->state.moon);
+  MilUi_Box(p, kMilBox_Plate, x, y, w, h, MilTheme_Edge());
+  MilUi_Moon(p, x + 50, y + 48, 57, f->state.moon, true);
   MilPaint_TextFit(p, kMilFace_Strong, 32, x + 98, y + 14, w - 118, kMilAlign_Left, MilTheme_Gold(), name ? name : text);
   float at = x + 98;
   if (name && *text) at += MilPaint_Text(p, kMilFace_Strong, 25, at, y + 53, kMilAlign_Left, MilTheme_Text(), text) + 16;
@@ -57,7 +57,7 @@ float MilUi_Place(MilFrame *f, float x, float y, float w) {
   const MilJournalEntry *goal = Goal(f);
   if (!goal) return h;
   const float inner = w - 62, tall = MilPaint_Paragraph(p, kMilFace_Text, 24, 0, 0, inner, 0, MilUi_WithSides(goal->goal), -1, false);
-  MilUi_Box(p, kMilBox_Glass, x, y + h + 10, w, tall + 22, MilTheme_Edge());
+  MilUi_Box(p, kMilBox_Plate, x, y + h + 10, w, tall + 22, MilTheme_Edge());
   MilIcon_Draw(p, kMilIcon_Quest, x + 25, y + h + 10 + 25, 22, MilTheme_Gold());
   MilPaint_Paragraph(p, kMilFace_Text, 24, x + 46, y + h + 20, inner, MilTheme_Text(), MilUi_WithSides(goal->goal), -1, true);
   return h + 32 + tall;
@@ -72,7 +72,7 @@ float MilUi_PlaceBand(MilFrame *f, float x, float y, float w) {
   const bool gauge = g_mil_config.alignment_hints && f->state.in_game;
   const float h = 78 + (goal ? 34 : 0) + (gauge ? 26 : 0);
   MilUi_Box(p, kMilBox_Inset, x, y, w, h, MilTheme_Edge());
-  MilIcon_Moon(p, x + 40, y + 39, 50, f->state.moon);
+  MilUi_Moon(p, x + 40, y + 39, 50, f->state.moon, true);
   MilUi_MoonText(f->state.moon, moon, sizeof(moon));
   float right = MilPaint_Text(p, kMilFace_Text, 25, x + w - kRight, y + 40, kMilAlign_Right, MilTheme_Dim(), moon);
   if (name && *text)
@@ -166,7 +166,7 @@ void MilUi_Strip(MilFrame *f) {
   if (g_mil_config.key_hints && f->state.exploring && !f->page->window && !f->page->buttons && !f->page->box) KeyHints(f, f->margin, y + 5, x);
 }
 
-enum { kButtonWidth = 250, kButtonHeight = 54, kButtonGap = 8 };
+enum { kButtonWidth = 206, kButtonHeight = 50, kButtonGap = 6 };
 
 /* Once a list is open, only the button it belongs to is left. */
 static bool OneButton(const MilFrame *f) { return f->page->window && f->page->chosen >= 0; }
@@ -180,19 +180,17 @@ float MilUi_ButtonsLeft(const MilFrame *f, float y) {
 float MilUi_Buttons(MilFrame *f) {
   MilPaint *p = &f->paint;
   const MilPage *page = f->page;
-  const float x = f->view_x + f->view_w - f->margin - kButtonWidth;
+  const float d = MilPaint_Dot(p, 1), w = floorf(kButtonWidth / d) * d, h = floorf(kButtonHeight / d) * d;
+  const float x = f->view_x + f->view_w - f->margin - w, lit = d * 1.1f; /* its edge is on the left */
   float y = f->margin;
   for (int i = 0; i < page->buttons; i++) {
     const bool chosen = i == page->chosen;
     if (OneButton(f) && !chosen) continue;
-    const float shift = chosen ? 14 : 0;
-    MilUi_Box(p, chosen ? kMilBox_Chosen : kMilBox_Button, x - shift, y, kButtonWidth + shift, kButtonHeight,
-              MilTheme_Edge());
-    MilPaint_Text(p, kMilFace_Strong, 32, x + (kButtonWidth - shift) / 2, y + 9, kMilAlign_Center, MilTheme_Text(),
-                  page->button[i]);
-    y += kButtonHeight + kButtonGap;
+    MilUi_Box(p, chosen ? kMilBox_ChosenCommand : kMilBox_Button, x, y, w, h, MilTheme_Edge());
+    MilPaint_TextFit(p, kMilFace_Strong, 31, x + w / 2 + lit, y + 9, w - 34, kMilAlign_Center, MilTheme_Text(), page->button[i]);
+    y += h + 2 * d;
   }
-  return y;
+  return y + 6;
 }
 
 /* The game counts the enemies with little figures at the top. */

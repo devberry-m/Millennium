@@ -129,6 +129,7 @@ static void DrawView(MilFrame *f) {
     /* Pictures that turn and grow are on one background, with nothing over them. */
     if (MilLayers_Scanlines()[kMilFieldHeight / 4].mode > 1) memcpy(view, f->field, sizeof(view));
     else MilLayers_ComposeView(f->layers, f->field, view);
+    MilUi_WidenFace(view);
     if (!IsEmpty(view) && f->layers->brightness == 15) memcpy(seen, view, sizeof(seen));
     MilSoften_Apply(kMilSoften_View, view + kOpenTop * kMilFieldWidth + kOpenLeft, kOpenWidth, kOpenHeight,
                     kMilFieldWidth);
@@ -187,6 +188,7 @@ bool MilRemaster_Present(const uint32_t *field, int drawable_width, int drawable
   if (drawable_width <= 0 || drawable_height <= 0) return false;
   f->layers = MilLayers_Get();
   if (!f->layers) return false; /* the first frame after switching on */
+  MilUi_SetTone(kMilTone_Walk);
   const int height = drawable_height < kLeast ? kLeast : drawable_height > kMost ? kMost : drawable_height;
   int width = (int)lroundf((float)drawable_width * (float)height / (float)drawable_height);
   if (width > kMostWide) width = kMostWide;
@@ -238,6 +240,7 @@ bool MilRemaster_Present(const uint32_t *field, int drawable_width, int drawable
   }
   Walk();
   MilUi_Notices(f);
+  MilUi_SetTone(kMilTone_Walk);
   MilLower_Update(f, f->state.in_game, MilGameState_Idle());
   f->paint.fade = 1;
   MilBook_Draw(f);

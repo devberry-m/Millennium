@@ -7,7 +7,11 @@
 
 /* The parts of the wide layout and of the settings. */
 
-/* skin.c: the look. Colours follow the high contrast setting. */
+/* skin.c: the look. Colors follow the high contrast setting. */
+/* The frame is of another color on the pages about a person and in the house of fusion, as in the original. Holds until the
+ * next call. */
+typedef enum MilTone { kMilTone_Walk, kMilTone_Person, kMilTone_Fusion } MilTone;
+void MilUi_SetTone(MilTone tone);
 uint32_t MilTheme_Edge(void);
 uint32_t MilTheme_Text(void);
 uint32_t MilTheme_Dim(void);
@@ -20,22 +24,47 @@ uint32_t MilTheme_Law(void);
 uint32_t MilTheme_Neutral(void);
 uint32_t MilTheme_Chaos(void);
 uint32_t MilTheme_Alignment(MilAlignment alignment);
+/* A skill's own color, by what it takes: MP or HP. */
+uint32_t MilTheme_Skill(bool in_hp);
 
-/* What a box is for, which decides how it looks: a window over the picture, glass that
- * the picture shows through, a part of a page, a button with or without the cursor, a small label. */
-typedef enum MilBox { kMilBox_Window, kMilBox_Glass, kMilBox_Inset, kMilBox_Button, kMilBox_Chosen,
-                         kMilBox_Tag } MilBox;
+/* What a box is for, which decides how it looks: a window that says something, one with a list, a plate over the picture, the
+ * card of somebody, a part of a page, a button without and with the cursor, a command of the game with it, a small label. */
+typedef enum MilBox { kMilBox_Window, kMilBox_List, kMilBox_Plate, kMilBox_Card, kMilBox_Inset, kMilBox_Button, kMilBox_Chosen,
+                         kMilBox_ChosenCommand, kMilBox_Tag } MilBox;
 /* An edge other than MilTheme_Edge marks the box; a label can go without one. */
 void MilUi_Box(MilPaint *p, MilBox kind, float x, float y, float w, float h, uint32_t edge);
-/* The bar under the cursor. */
+/* While it is on, what a page stands on can be seen through its parts. */
+void MilUi_SeeThrough(bool on);
+/* The ground of a small map: green toward the bottom. */
+void MilUi_MapScreen(MilPaint *p, float x, float y, float w, float h);
+/* What is under the cursor. */
 void MilUi_Cursor(MilPaint *p, float x, float y, float w, float h);
 /* `part` of it filled, on a dark track. */
 void MilUi_Gauge(MilPaint *p, float x, float y, float w, float h, float part, uint32_t from, uint32_t to);
+/* The same for one of the six abilities. */
+void MilUi_AbilityGauge(MilPaint *p, float x, float y, float w, float h, float part);
 void MilUi_AlignmentScale(MilPaint *p, float x, float y, float w, float h, float neutral, float chaos);
 void MilUi_Ground(MilPaint *p, float x, float y, float w, float h);
+/* The same for a page that takes up everything, with the bars at its edges. */
+void MilUi_Page(MilPaint *p);
 void MilUi_Header(MilPaint *p, float h);
 /* The line between the game's picture and what is beside or below it. */
 void MilUi_Sill(MilPaint *p, float x, float y, float w, float h);
+
+/* scenery.c: the original's own pictures. Sizes of a dot are rounded to whole pixels. */
+/* The time in the game's pictures, 60 a second. It stands still for those who want less flashing. */
+uint32_t MilUi_Time(void);
+/* Around its middle. 0 is the new moon, 8 the full one. */
+void MilUi_Moon(MilPaint *p, float x, float y, float size, int phase, bool turns);
+void MilUi_Imp(MilPaint *p, float x, float y, float dot); /* the small demon of the cards */
+/* The sign of a place for equipment. */
+void MilUi_GearIcon(MilPaint *p, int slot, float x, float middle, float dot);
+void MilUi_VirtualSpace(MilPaint *p, float x, float y, float w, float h, float dot); /* for a portrait */
+void MilUi_Face(MilPaint *p, float x, float y, float dot); /* faint, around its middle */
+void MilUi_Terminal(MilPaint *p); /* the room, as the ground of a page */
+/* Where the view has that face, its stone goes on to the edges, also while the scene opens like a door. For every
+ * picture; `view` is as large as the field. */
+void MilUi_WidenFace(uint32_t *view);
 
 /* ---- The wide layout ---- Each part draws one thing from what the game shows and holds in memory. */
 
@@ -123,9 +152,12 @@ bool MilUi_Status(MilFrame *f);   /* status.c: somebody's page. False if the gam
 /* What is chosen on such a page, in words, while there is something to choose. The page itself is left alone if there is
  * nothing shorter to say of it. */
 bool MilUi_StatusText(const MilLayers *l, char *page, size_t page_size, char *choice, size_t size);
-/* demon.c. Whether the player may be told about a demon by a setting that says Nothing, Known or All. */
+/* demon.c. The color of a skill's name. */
+uint32_t MilUi_SkillInk(int skill);
+/* Whether the player may be told about a demon by a setting that says Nothing, Known or All. */
 bool MilUi_MayTell(int setting, int number);
-/* A demon with its figures, skills, which are its own if there are none given, and with `takes` what hurts it. Returns its height. */
+/* A demon with its figures, skills, which are its own if there are none given, and with `takes` what hurts it. Those it
+ * takes over from others are marked in front of `x`. Returns its height. */
 float MilUi_DemonSheet(MilPaint *p, int number, const int *skills, bool takes, float x, float y, float w);
 /* What hurts it and what does not, in lines behind a column of labels, or right behind each if that is 0. `brief`
  * leaves out what is only resisted. */

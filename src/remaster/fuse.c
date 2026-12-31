@@ -179,7 +179,8 @@ bool MilUi_Fusion(MilFrame *f) {
   }
   if (now.listed) s_asked.shown = now, s_asked.any = true;
   MilPaint *p = &f->paint;
-  MilUi_Ground(p, 0, 0, p->width, p->height);
+  MilUi_SetTone(kMilTone_Fusion);
+  MilUi_Page(p);
   if (!s_asked.any) return true;
   const MilHouse *h = &s_asked.shown;
   int key[kMilHouseRows + 3] = {h->demons * 100 + h->swords * 10 + h->stage, h->stage ? h->picked[0] : 0,
@@ -190,7 +191,7 @@ bool MilUi_Fusion(MilFrame *f) {
     for (int i = 0; i < h->count; i++) made[i] = WithRow(h, i);
   }
   p->fade = 1; /* the game goes dark between its lists */
-  MilUi_Ground(p, 0, 0, p->width, p->height);
+  MilUi_Page(p);
   MilUi_Header(p, 104);
   static const char *const kWhich[] = {"first", "second", "third"};
   const float m = 40, top = 128, bottom = p->height - 36, left = (p->width - 2 * m) * 0.52f;

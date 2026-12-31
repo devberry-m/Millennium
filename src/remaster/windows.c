@@ -71,7 +71,7 @@ static void DrawAnswers(MilFrame *f, float bottom) {
   MilPaint *p = &f->paint;
   const float h = kAnswers * kRowHeight + 2 * kEdge - 4, y = fmaxf(bottom - kGap - h, 12);
   const float right = fminf((p->width + MessageWidth(f)) / 2, MilUi_ButtonsLeft(f, y) - 24), x = right - kWidth;
-  MilUi_Box(p, kMilBox_Window, x, y, kWidth, h, MilTheme_Edge());
+  MilUi_Box(p, kMilBox_List, x, y, kWidth, h, MilTheme_Edge());
   for (int i = 0; i < kAnswers; i++) {
     const float at = y + kEdge + (float)i * kRowHeight;
     if (i == f->page->answer) MilUi_Cursor(p, x + kEdge, at, kWidth - 2 * kEdge, kRowHeight - 4);
@@ -242,7 +242,8 @@ float MilUi_Details(MilPaint *p, MilThing thing, int number, float x, float y, f
   if (!*words && !*facts) return 0;
   const char *name = MilScript_Shown(thing, number);
   const float top = y;
-  if (paint) MilPaint_TextFit(p, kMilFace_Strong, 32, x, y, w, kMilAlign_Left, MilTheme_Gold(), name ? name : "");
+  const uint32_t ink = thing == kMilThing_Skill ? MilUi_SkillInk(number) : MilTheme_Gold();
+  if (paint) MilPaint_TextFit(p, kMilFace_Strong, 32, x, y, w, kMilAlign_Left, ink, name ? name : "");
   y += 44;
   if (*words) y += MilPaint_Paragraph(p, kMilFace_Text, 28, x, y, w, MilTheme_Text(), MilUi_WithSides(words), -1, paint) + 8;
   if (*facts) y += MilPaint_Paragraph(p, kMilFace_Text, 24, x, y, w, MilTheme_Dim(), MilUi_WithSides(facts), -1, paint);
@@ -270,7 +271,7 @@ static float Told(MilFrame *f, const MilWords *words, float x, float y, float w,
   const float h = told + odds + (odds > 0 ? 14 : 0) + 2 * kPad - 10;
   if (h < 2 * kPad) return 0;
   if (!paint) return h;
-  MilUi_Box(&f->paint, kMilBox_Window, x, y, w, h, MilTheme_Edge());
+  MilUi_Box(&f->paint, kMilBox_List, x, y, w, h, MilTheme_Edge());
   MilUi_Details(&f->paint, words->thing, words->number, x + kPad, y + kPad - 8, inner, true);
   if (odds <= 0) return h;
   MilPaint_Fill(&f->paint, x + kPad, y + kPad + told - 2, inner, 1.5f, MilTheme_Edge());
@@ -304,7 +305,7 @@ static float Replies(MilFrame *f, float x, float y, float w, bool paint) {
   const float h = (float)count * kRowHeight + 16;
   if (!any) return 0;
   if (!paint) return h;
-  MilUi_Box(&f->paint, kMilBox_Glass, x, y, w, h, MilTheme_Edge());
+  MilUi_Box(&f->paint, kMilBox_Plate, x, y, w, h, MilTheme_Edge());
   for (int i = 0; i < count; i++) {
     const float at = y + 8 + (float)i * kRowHeight, chip = MilUi_AnswerChip(&f->paint, i, x + w - 12, at + 4);
     MilPaint_TextFit(&f->paint, kMilFace_Text, kRowSize, x + 20, at + 3, w - 44 - chip, kMilAlign_Left, MilTheme_Text(),
@@ -330,7 +331,7 @@ static ListSize Measure(MilFrame *f, bool heading) {
 static void DrawRows(MilFrame *f, const ListSize *s, float x, float y) {
   MilPaint *p = &f->paint;
   const MilPage *page = f->page;
-  MilUi_Box(p, kMilBox_Window, x, y, s->w, s->h, MilTheme_Edge());
+  MilUi_Box(p, kMilBox_List, x, y, s->w, s->h, MilTheme_Edge());
   float at = y + kPad - 10;
   if (s->heading > 0) {
     if (page->known) MilPaint_Paragraph(p, kMilFace_Text, SizeFor(page->message, kHeadingSize), x + kPad, at, s->inner, MilTheme_Text(),

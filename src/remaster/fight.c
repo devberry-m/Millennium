@@ -194,12 +194,12 @@ void MilUi_FoesInfo(MilFrame *f, float y) {
     if (!group[g].left) continue;
     const bool several = groups > 1, brief = several || listed;
     const float h = DrawGroup(p, &group[g], g, brief, several && listed, odds, f->margin, y, kWide, false);
-    MilUi_Box(p, kMilBox_Glass, f->margin, y, kWide, h, MilTheme_Edge());
+    MilUi_Box(p, kMilBox_Plate, f->margin, y, kWide, h, MilTheme_Edge());
     y += DrawGroup(p, &group[g], g, brief, several && listed, odds, f->margin, y, kWide, true) + 10;
   }
   const float forces = c->enemy_info && !listed ? DrawForces(p, f->margin, y, kWide, false) : 0;
   if (forces <= 0 || y + forces > f->view_y + f->view_h) return;
-  MilUi_Box(p, kMilBox_Glass, f->margin, y, kWide, forces, MilTheme_Edge());
+  MilUi_Box(p, kMilBox_Plate, f->margin, y, kWide, forces, MilTheme_Edge());
   DrawForces(p, f->margin, y, kWide, true);
 }
 

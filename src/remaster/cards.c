@@ -121,10 +121,11 @@ static void Figure(MilPaint *p, float x, float y, float w, const char *label, in
 
 static void DrawCard(MilFrame *f, const Card *c, int place, float x, float y, float w, float h) {
   MilPaint *p = &f->paint;
+  enum { kFigureFrom = 176 /* so high has a card to be for it */ };
   const float pad = 16, inner = w - 2 * pad;
-  MilUi_Box(p, kMilBox_Inset, x, y, w, h, c->marked || c->commanded ? MilTheme_Gold() : MilTheme_Edge());
-  if (c->marked) MilUi_Cursor(p, x + 6, y + 6, w - 12, 38);
-  MilPaint_Fill(p, x, y + 24, 4, h - 24, MilTheme_Alignment(c->alignment));
+  MilUi_Box(p, kMilBox_Card, x, y, w, h, c->marked || c->commanded ? MilTheme_Gold() : MilTheme_Edge());
+  if (!c->marked && !c->commanded && c->alignment != kMilAlignment_Neutral)
+    MilPaint_Fill(p, x, y, MilPaint_Dot(p, 2), h, MilTheme_Alignment(c->alignment));
   char text[64];
   snprintf(text, sizeof(text), "%d", place + 1);
   MilPaint_Text(p, kMilFace_Strong, 20, x + w - 12, y + 6, kMilAlign_Right, MilTheme_Dim(), text);
@@ -152,6 +153,19 @@ static void DrawCard(MilFrame *f, const Card *c, int place, float x, float y, fl
   if (low) return;
   const float foot = y + h - 34;
   float ill = 0;
+  if (h >= kFigureFrom) { /* the figure of the original's cards, whose place the order takes in a fight */
+    if (c->condition)
+      MilPaint_TextFit(p, kMilFace_Strong, 22, x + w - pad, foot - 1, inner * 0.6f, kMilAlign_Right, MilTheme_Gold(), c->condition);
+    if (!*c->deed) {
+      MilUi_Imp(p, x + pad, y + h - 41, 2.3f);
+      return;
+    }
+    const float wide = fminf(MilPaint_TextWidth(p, kMilFace_Strong, 24, c->deed) + 22, inner);
+    MilUi_Box(p, kMilBox_Tag, x + pad, foot - 8, wide, 33, MilTheme_Edge());
+    MilPaint_TextFit(p, kMilFace_Strong, 24, x + pad + wide / 2 + 1, foot - 5, wide - 16, kMilAlign_Center, MilTheme_Text(),
+                     c->deed);
+    return;
+  }
   if (c->condition)
     ill = 12 + MilPaint_TextFit(p, kMilFace_Strong, 22, x + w - pad, foot, inner * 0.5f, kMilAlign_Right, MilTheme_Gold(), c->condition);
   if (*c->deed) MilPaint_TextFit(p, kMilFace_Strong, 24, x + pad, foot, inner - ill, kMilAlign_Left, MilTheme_Law(), c->deed);
@@ -177,7 +191,10 @@ void MilUi_Party(MilFrame *f) {
     Card c;
     const float x = f->margin + (float)(i % columns) * (w + kGap), y = top + (float)(i / columns) * (h + kGap);
     if (ReadCard(f->page, i, &c)) DrawCard(f, &c, i, x, y, w, h);
-    else MilUi_Box(p, kMilBox_Inset, x, y, w, h, MilTheme_Edge());
+    else {
+      MilUi_Box(p, kMilBox_Card, x, y, w, h, MilTheme_Edge());
+      MilPaint_Text(p, kMilFace_Strong, 30, x + w / 2, y + h / 2 - 20, kMilAlign_Center, 0xFF0C1212, "EMPTY");
+    }
   }
 }
 
@@ -227,14 +244,13 @@ void MilUi_Uppers(MilFrame *f) {
       c.marked = i == page->cursor_upper;
       if (here || u->cost) c.condition = NULL;
       DrawCard(f, &c, i, x, y, w, h);
-      if (here) MilPaint_Fill(p, x + 6, y + (c.marked ? 46 : 6), w - 12, h - (c.marked ? 52 : 12), 0x90000000);
+      if (here) MilPaint_Fill(p, x + 6, y + 6, w - 12, h - 12, 0x90000000);
       if (u->cost) snprintf(text, sizeof(text), "%d Macca", u->cost);
       if (here || u->cost)
         MilPaint_Text(p, kMilFace_Strong, 24, x + w - 16, y + 42, kMilAlign_Right, MilTheme_Gold(), here ? "In party" : text);
       continue;
     }
-    MilUi_Box(p, kMilBox_Inset, x, y, w, h, i == page->cursor_upper ? MilTheme_Gold() : MilTheme_Edge());
-    if (i == page->cursor_upper) MilUi_Cursor(p, x + 6, y + 6, w - 12, 38);
+    MilUi_Box(p, kMilBox_Card, x, y, w, h, i == page->cursor_upper ? MilTheme_Gold() : MilTheme_Edge());
     snprintf(text, sizeof(text), "%d", i + 1);
     MilPaint_Text(p, kMilFace_Strong, page->ordering ? 60 : 28, x + w / 2, y + h / 2 - (page->ordering ? 36 : 18),
                   kMilAlign_Center, MilTheme_Dim(), page->ordering ? text : "Empty");

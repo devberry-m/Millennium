@@ -70,7 +70,7 @@ static void Buttons(MilPaint *p, const MilMenuView *v, const float x[], const fl
 }
 
 static void Header(MilPaint *p, uint32_t color, const char *title, float *end) {
-  MilUi_Ground(p, 0, 0, p->width, p->height);
+  MilUi_Page(p);
   MilUi_Header(p, s_top + kHead);
   *end = s_left + 48 + MilPaint_Text(p, kMilFace_Strong, 50, s_left + 48, s_top + 24, kMilAlign_Left, color,
                                         title);

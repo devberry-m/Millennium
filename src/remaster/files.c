@@ -104,7 +104,7 @@ static void DrawFile(MilPaint *p, const Files *s, int index, const uint8_t *save
   }
   const int moon = saved[kMoon] >> 4;
   MilUi_MoonText(moon, text, sizeof(text));
-  MilIcon_Moon(p, right - 20, at + 20, 38, moon);
+  MilUi_Moon(p, right - 20, at + 20, 38, moon, false);
   MilPaint_Text(p, kMilFace_Text, 27, right - 54, at + 4, kMilAlign_Right, MilTheme_Dim(), text);
   at += 62;
   snprintf(text, sizeof(text), "%u Macca", (unsigned)Money(saved, kMoney));
@@ -143,8 +143,9 @@ bool MilUi_Files(MilFrame *f) {
   if (!Find(&s)) return false;
   MilPaint *p = &f->paint;
   const float side = fminf(90, p->width * 0.05f), w = (p->width - 2 * side - kGap) / 2, h = p->height - kTop - kBottom;
-  MilUi_Ground(p, 0, 0, p->width, p->height);
+  MilUi_Terminal(p);
   MilUi_Header(p, 104);
+  MilUi_SeeThrough(true);
   if (f->page->box)
     MilPaint_TextFit(p, kMilFace_Strong, 44, side, 26, p->width - 2 * side, kMilAlign_Left, MilTheme_Text(),
                      f->page->message);
@@ -158,6 +159,7 @@ bool MilUi_Files(MilFrame *f) {
     const uint8_t *saved = g_sram && g_sram_size >= (i + 1) * kFileSize ? g_sram + i * kFileSize : NULL;
     DrawFile(p, &s, i, saved, side + (float)i * (w + kGap), kTop, w, h);
   }
+  MilUi_SeeThrough(false);
   if (f->page->box && !f->page->known) MilUi_Message(f, p->height - 24);
   if (!f->page->asks) return true;
   const float x = side + (float)(s.file > 0) * (w + kGap) + (w - kAskWidth) / 2, y = kTop + (h - kAskHigh) / 2;

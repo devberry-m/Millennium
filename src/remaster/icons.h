@@ -1,7 +1,7 @@
 #pragma once
 #include "remaster/paint.h"
 
-/* Small pictures made of dots: the marks on the maps and in lists, and the moon. */
+/* Small pictures made of dots: the marks on the maps and in lists. */
 typedef enum MilIcon {
   kMilIcon_None,
   kMilIcon_Exit,
@@ -43,5 +43,3 @@ typedef enum MilIcon {
 void MilIcon_Draw(MilPaint *p, MilIcon icon, float x, float y, float size, uint32_t color);
 /* The same after so many quarter turns to the right. */
 void MilIcon_DrawTurned(MilPaint *p, MilIcon icon, float x, float y, float size, uint32_t color, int turns);
-/* `phase` as the game counts: 0 new, 8 full, 15 the last. */
-void MilIcon_Moon(MilPaint *p, float x, float y, float size, int phase);

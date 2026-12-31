@@ -285,7 +285,7 @@ void MilBook_Draw(MilFrame *f) {
   snprintf(help, sizeof(help), "%s: page    %s: close", MilControls_Turning(),
            MilControls_OnPage(kMilAction_Cancel));
   p->fade = 1;
-  MilUi_Ground(p, 0, 0, p->width, p->height);
+  MilUi_Page(p);
   /* The help beside the tabs is longer or shorter with the names of the keys. */
   int tabs = 0;
   for (int i = 0; i < kMilTabCount; i++) tabs += Offered((MilTab)i);

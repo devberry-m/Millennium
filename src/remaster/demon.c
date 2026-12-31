@@ -59,6 +59,29 @@ float MilUi_PersonTakes(MilPaint *p, int person, float size, float label, float 
   return Takes(p, all, false, size, label, x, y, w, paint);
 }
 
+uint32_t MilUi_SkillInk(int skill) {
+  bool in_hp = false;
+  return MilTheme_Skill(MilDescribe_Cost(skill, 100, &in_hp) && in_hp);
+}
+
+/* The mark of a skill that a demon takes over from those it is made of: a plus sign that ends before `x`. */
+static void Inherited(MilPaint *p, float x, float y) {
+  MilPaint_Text(p, kMilFace_Strong, 26, x - 6, y, kMilAlign_Right, MilTheme_Text(), "+");
+}
+
+static bool Owns(const MilDemon *d, int skill) {
+  for (int k = 0; k < kMilDemonSkills; k++)
+    if (d->skills[k].skill == skill) return true;
+  return false;
+}
+
+/* What the mark means, if one of the skills has it. */
+static void Legend(MilPaint *p, const MilDemon *d, const int *skills, float right, float y) {
+  bool any = false;
+  for (int i = 0; skills && i < kMilDemonSkills; i++) any |= skills[i] >= 0 && !Owns(d, skills[i]);
+  if (any) Inherited(p, right - MilPaint_Text(p, kMilFace_Text, 22, right, y, kMilAlign_Right, MilTheme_Text(), "Inherited"), y - 2);
+}
+
 float MilUi_DemonSheet(MilPaint *p, int number, const int *skills, bool takes, float x, float y, float w) {
   static const char *const kShort[] = {"Str", "Wis", "Mag", "Vit", "Spd", "Luk"};
   MilDemon d;
@@ -86,11 +109,12 @@ float MilUi_DemonSheet(MilPaint *p, int number, const int *skills, bool takes, f
     const float spare = fminf(22, column * 0.18f);
     MilPaint_TextFit(p, kMilFace_Strong, 25, at + column - spare, y, column - spare - label - 4, kMilAlign_Right,
                      MilTheme_Text(), text);
-    MilUi_Gauge(p, at, y + 33, column - 22, 6, (float)d.stats[i] / 40, 0xFF2E9E62, MilTheme_Good());
+    MilUi_AbilityGauge(p, at, y + 33, column - 22, 6, (float)d.stats[i] / 40);
   }
   y += 56;
   MilUi_AlignmentGauge(p, x, y + 6, w - 22, 7, d.alignment);
   y += 26;
+  Legend(p, &d, skills, x + w - fminf(22, column * 0.18f), y);
   if (number < kMilFirstBoss) {
     snprintf(text, sizeof(text), "Upkeep %d.%d MAG per step", d.upkeep / 10, d.upkeep % 10);
     MilPaint_Text(p, kMilFace_Text, 22, x, y, kMilAlign_Left, MilTheme_Dim(), text);
@@ -100,12 +124,12 @@ float MilUi_DemonSheet(MilPaint *p, int number, const int *skills, bool takes, f
   }
   for (int i = 0; i < kMilDemonSkills; i++) {
     const int skill = skills ? skills[i] : d.skills[i].skill;
-    bool own = false;
     if (skill < 0) continue;
-    for (int k = 0; k < kMilDemonSkills; k++) own |= d.skills[k].skill == skill;
+    const bool own = Owns(&d, skill);
     name = MilScript_Shown(kMilThing_Skill, skill);
-    const float label = MilPaint_TextFit(p, kMilFace_Strong, 26, x, y, w * 0.32f, kMilAlign_Left,
-                                         own ? MilTheme_Gold() : MilTheme_Good(), name ? name : "?");
+    const float label = MilPaint_TextFit(p, kMilFace_Strong, 26, x, y, w * 0.32f, kMilAlign_Left, MilUi_SkillInk(skill),
+                                         name ? name : "?");
+    if (!own) Inherited(p, x, y);
     /* What does not fit on the line is left out, a whole fact at a time. */
     const float room = w - label - 16;
     char facts[200], words[kMilMaxEnglish];

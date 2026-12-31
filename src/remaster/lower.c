@@ -183,7 +183,7 @@ static void Buttons(MilFrame *f, float x, float top, float bottom) {
   const float tall = fminf((bottom - top + kGap) / (float)page->buttons - kGap, kTallest);
   float y = bottom - (float)page->buttons * (tall + kGap) + kGap;
   for (int i = 0; i < page->buttons; i++, y += tall + kGap) {
-    MilUi_Box(p, i == page->chosen ? kMilBox_Chosen : kMilBox_Button, x, y, kSide, tall, MilTheme_Edge());
+    MilUi_Box(p, i == page->chosen ? kMilBox_ChosenCommand : kMilBox_Button, x, y, kSide, tall, MilTheme_Edge());
     MilPaint_TextFit(p, kMilFace_Strong, 38, x + kSide / 2, y + tall / 2 - 24, kSide - 30, kMilAlign_Center, MilTheme_Text(),
                      page->button[i] ? page->button[i] : "?");
     Add(x, y, kSide, tall, kMilTap_Button, i);

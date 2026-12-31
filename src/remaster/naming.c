@@ -50,7 +50,7 @@ bool MilUi_Naming(MilFrame *f) {
   MilPaint *p = &f->paint;
   const float side = fminf(90, p->width * 0.05f), gap = 24;
   char text[64];
-  MilUi_Ground(p, 0, 0, p->width, p->height);
+  MilUi_Page(p);
   MilUi_Header(p, kHead);
   if (f->page->known && *f->page->message)
     MilPaint_TextFit(p, kMilFace_Strong, 44, side, 26, p->width - 2 * side, kMilAlign_Left, MilTheme_Text(), f->page->message);

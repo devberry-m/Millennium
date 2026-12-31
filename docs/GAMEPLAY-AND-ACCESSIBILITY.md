@@ -94,8 +94,9 @@ These options work in the Modern and the Classic UI and are never changed by pre
   [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), designed by the
   Braille Institute for low-vision readers.
 - **High contrast**: white text on solid black.
-- **Less flashing**: softens full-screen flashes. It reduces eye strain, though it is not
-  a medical safeguard against photosensitive seizures.
+- **Less flashing**: softens full-screen flashes, and keeps the moon and the portraits
+  still. It reduces eye strain, though it is not a medical safeguard against
+  photosensitive seizures.
 - **Speech**: reads dialogue, menus, shops, equipment, status screens, save slots,
   settings and the database aloud in English. While exploring indoors, it announces your
   facing direction, walls, doors, open paths and location; on the overworld it names

@@ -63,10 +63,11 @@ recruited in the current area.
 In the original game, you only see the result after confirming. Here the Cathedral of
 Shadows uses the full window and lists the resulting demon beside every choice. While
 picking the first demon, the right pane previews every compatible partner. On the final
-pick, it shows the result's stats and inherited skills, plus warnings if your level is too
-low, you already own that demon or your alignment conflicts. When RNG determines the
-outcome, it lists each possible result and its odds. `On` hides weaknesses until you know
-the resulting demon; `Full details` shows them immediately.
+pick, it shows the result's stats and skills, with a plus sign beside the inherited
+ones, plus warnings if your level is too low, you already own that demon or your
+alignment conflicts. When RNG determines the outcome, it lists each possible result and
+its odds. `On` hides weaknesses until you know the resulting demon; `Full details` shows
+them immediately.
 
 ![The page with everything the stock can make](images/fusions.png)
 
