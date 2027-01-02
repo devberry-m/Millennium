@@ -55,6 +55,29 @@ class ScanTest(unittest.TestCase):
                           found('assets/content.zip!/src/gen/bank00_v2.c',
                                 scanned['assets/content.zip!/src/gen/bank00_v2.c']))
 
+    def test_opens_archives_that_git_knows(self):
+        import subprocess
+        import zipfile
+
+        def git(*args):
+            subprocess.run(['git', '-C', folder, '-c', 'user.name=t', '-c', 'user.email=t', '-c', 'commit.gpgsign=false', *args], check=True, capture_output=True)
+
+        with tempfile.TemporaryDirectory() as folder:
+            bundle = Path(folder) / 'bundle.zip'
+            with zipfile.ZipFile(bundle, 'w') as archive:
+                archive.writestr('saves/save.srm', b'x')
+            inside = 'bundle.zip!/saves/save.srm'
+            git('init', '-q')
+            self.assertEqual([n for n, _ in scan.contents(Path(folder), False)].count(inside), 1, 'not known to git')
+            git('add', 'bundle.zip')
+            self.assertEqual([n for n, _ in scan.contents(Path(folder), False)].count(inside), 1, 'staged')
+            git('commit', '-qm', 'x')
+            self.assertEqual([n for n, _ in scan.contents(Path(folder), False)].count(inside), 1, 'a clean checkout')
+            with zipfile.ZipFile(bundle, 'w') as archive:
+                archive.writestr('README.md', b'x')
+            names = [n for n, _ in scan.contents(Path(folder), False)]
+            self.assertEqual((names.count(inside), names.count('bundle.zip!/README.md')), (1, 1), 'staged and changed since')
+
     def test_keeps_the_addresses_in_license_texts(self):
         address = b'somebody' + b'@example.com'
         self.assertEqual(list(found('assets/content.zip!/licenses/SDL3.txt', address)), [])

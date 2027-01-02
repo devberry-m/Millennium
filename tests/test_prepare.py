@@ -68,6 +68,15 @@ class Prepare(unittest.TestCase):
         self.assertEqual(self.run_it()[0], 0)
         self.assertEqual(self.builds, 2)
 
+    def test_mends_the_kept_copy(self):
+        self.run_it(self.rom)
+        kept = self.build / prepare.ROM
+        for damage in (lambda: kept.write_bytes(b""), lambda: kept.write_bytes(GOOD[:-1]), lambda: kept.write_bytes(b"else" * 256), kept.unlink):
+            damage()
+            self.assertEqual(self.run_it(self.rom), (0, ["progress 0.01 Checking your ROM", "progress 1.00 Already built"]))
+            self.assertEqual(kept.read_bytes(), GOOD)
+        self.assertEqual(self.builds, 1)
+
     def test_builds_again_when_the_game_is_gone(self):
         self.run_it(self.rom)
         prepare.program(self.build).unlink()

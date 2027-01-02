@@ -37,6 +37,7 @@ typedef enum MilIcon {
   kMilIcon_Down,
   kMilIcon_Bead,
   kMilIcon_Needle,
+  kMilIcon_Trophy,
 } MilIcon;
 
 /* Around x, y and about `size` across, in whole pixels. */

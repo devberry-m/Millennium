@@ -39,6 +39,8 @@ int MilPlaces_Floor(int area);
 bool MilPlaces_Bounds(int area, int *left, int *top, int *right, int *bottom);
 /* Every floor the party has been on, place by place in the order of the names' table and from the top down. */
 int MilPlaces_Known(int *areas, int max);
+/* Whether the party has been on every square of a larger place, on all of its floors. Holes and warps don't count. */
+bool MilPlaces_WalkedAll(void);
 
 typedef enum MilPlaceKind {
   kMilPlace_None,

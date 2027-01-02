@@ -11,6 +11,8 @@
 
 #include "beam_frame_driver.h"
 #include "common_rtl.h"
+#include "cpu_state.h"
+#include "snes/interp_bridge.h"
 #include "game/foresight.h"
 #include "gfx/layers.h"
 #include "gfx/soften.h"
@@ -31,6 +33,7 @@
 #include "remaster/ui.h"
 #include "rom/release.h"
 #include "ui/box.h"
+#include "ui/achievements.h"
 #include "ui/narrate.h"
 
 /* The Terminal clears a file, copies it, sums it and marks the last file across several frames.
@@ -75,10 +78,21 @@ static bool SnapshotAllowed(void)
 
 /* Before the program ends: a save that the player has just confirmed would be missing from the file otherwise, and
  * Autosave could not keep a state either. */
-void GameFinishSaving(void)
+bool GameFinishSaving(void)
 {
     enum { kMost = 120 };
     for (int i = 0; i < kMost && !SnapshotAllowed(); i++) RtlRunFrame(0);
+    return SnapshotAllowed();
+}
+
+bool GameBeforeReset(void)
+{
+    if (!GameFinishSaving()) {
+        MilUi_Notify("The game is still saving. Reset again in a moment.", MilTheme_Bad());
+        return false;
+    }
+    MilRun_FlushStore();
+    return true;
 }
 
 /* Each rollback point needs its own copy of the interrupted write. A zero length would
@@ -148,6 +162,22 @@ void GameSessionReset(void)
     MilTasks_Reset();
     MilMessages_Forget();
     ForgetThePast(true);
+    MilAchievements_Restarted();
+}
+
+/* The console's reset line also sets registers of the processor, which the framework's reset leaves as they were. The
+ * game relies on data bank 0 from its first write on: with that of a task that was interrupted, it hangs at the first
+ * logo. */
+static void HardwareReset(void)
+{
+    g_cpu.D = 0;
+    g_cpu.DB = 0;
+    g_cpu.PB = 0;
+    g_cpu.P = CPU_P_M | CPU_P_X | CPU_P_I;
+    cpu_p_to_mirrors(&g_cpu);
+    g_cpu.emulation = 1;
+    interp_bridge_irq_poll_reset();
+    GameSessionReset();
 }
 
 /* The framework's part, then ours. */
@@ -206,6 +236,7 @@ static void OnStateLoaded(uint32_t version)
     MilTasks_Reset();
     ForgetThePast(false);
     MilRun_StateLoaded();
+    MilAchievements_StateLoaded(MilRun_IsResuming());
     MilRandomizer_Update();
 }
 
@@ -216,7 +247,7 @@ const RtlGameInfo kGameInfo = {
     .draw_ppu_frame = &GameDrawPpuFrame,
     .save_name_prefix = "save",
     .session_reset = &GameSessionReset,
-    .hardware_reset = &GameSessionReset,
+    .hardware_reset = &HardwareReset,
     .state_save_extra = &SaveState,
     .state_load_extra = &LoadState,
     .on_state_loaded = &OnStateLoaded,

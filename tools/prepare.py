@@ -70,8 +70,14 @@ def made_from(rom):
 
 def is_ready(build, wanted):
     try:
-        return wanted is not None and program(build).is_file() and (build / ROM).is_file() \
-            and (build / READY).read_text(encoding="utf-8") == wanted
+        return wanted is not None and program(build).is_file() and (build / READY).read_text(encoding="utf-8") == wanted
+    except OSError:
+        return False
+
+
+def is_copy(kept, rom):
+    try:
+        return kept.read_bytes() == rom
     except OSError:
         return False
 
@@ -178,6 +184,8 @@ def prepare(path, build):
     rom = read_rom(path or kept)
     wanted = made_from(rom)
     if is_ready(build, wanted):
+        if not is_copy(kept, rom):  # the game starts with this one
+            verify_rom.write_atomic(kept, rom)
         progress(1, "Already built")
         return
     check_place(build)

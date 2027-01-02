@@ -22,6 +22,7 @@
 #include "patches/run.h"
 #include "patches/tap.h"
 #include "rom/release.h"
+#include "ui/achievements.h"
 #include "ui/script.h"
 #include "snes/dma.h"
 #include "snes/ppu.h"
@@ -207,6 +208,7 @@ void MilGameplay_BeforeFrame(void) {
   MilMessages_Update();
   MilMemory_Update();
   MilWorldMemory_Update();
+  MilAchievements_Frame(); /* looks at what the last frame left, and at these records of it */
   MilRun_Store();
   if (!speculative) MilForesight_Update();
   if (c->sort_items && MilGameState_Idle()) SortItems();
@@ -231,4 +233,6 @@ void MilGameplay_BeforeFrame(void) {
   ARM(c->message_speed != 0, 0x03B21E, 0x03B227, 0x03B6FB, 0x00AD9B, 0x00ADB5, 0x3BE806);
   MilArm_Operand(c->message_speed != 0, 0x04A4A2, 0);
   MilArm_Operand(c->message_speed != 0, 0x03E0B2, (uint16)(kBattlePause >> c->message_speed));
+  MilArm_Operand(c->message_speed == 2, 0x03DA73, 0);
+  MilArm_Operand(c->message_speed == 2, 0x2AC574, 0);
 }

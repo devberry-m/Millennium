@@ -70,6 +70,7 @@ set(MIL_SOURCES
     src/patches/nuzlocke.c
     src/patches/randomizer.c
     src/patches/run.c
+    src/patches/save_file.c
     src/patches/state_tail.c
     src/patches/tap.c
     src/patches/tasks.c
@@ -119,6 +120,7 @@ set(MIL_SOURCES
     src/remaster/portrait.c
     src/remaster/remaster.c
     src/remaster/status.c
+    src/remaster/toast.c
     src/remaster/wear.c
     src/remaster/windows.c
     src/remaster/world_page.c
@@ -133,17 +135,22 @@ set(MIL_SOURCES
     src/script/pages.c
     src/script/patch_file.c
     src/script/patch_text.c
+    src/ui/achievements.c
     src/ui/canvas.c
     src/ui/capture.c
     src/ui/controls.c
+    src/ui/deeds.c
+    src/ui/discord.c
     src/ui/menufont.c
     src/ui/menu_pad.c
     src/ui/music.c
     src/ui/sounds.c
     src/ui/overlay.c
+    src/ui/presence.c
     src/ui/script.c
     src/ui/script_choice.c
     src/ui/settings_menu.c
+    src/ui/sign_in.c
     src/ui/narrate.c
     src/ui/sandbox.c
     src/ui/speech.c
@@ -208,6 +215,24 @@ target_include_directories(millennium PRIVATE
     ${CMAKE_SOURCE_DIR}/recomp
 )
 target_link_libraries(millennium PRIVATE ${SNESRECOMP_RUNNER_LIBRARIES})
+
+# Achievements of RecompLauncher and of RetroAchievements, see src/ui/achievements.c. Under a license of its own.
+set(RL_ACH_RETROACHIEVEMENTS ON CACHE BOOL "RetroAchievements, in casual mode" FORCE)
+add_subdirectory(libs/recomp-achievements/sdk EXCLUDE_FROM_ALL)
+target_link_libraries(millennium PRIVATE rl_achievements)
+
+# The number of Millennium's application at Discord, https://discord.com/developers/applications. It is no secret.
+# If it is empty there is no Discord status, see src/ui/discord.h. Not a cache entry: an old build folder would keep the old one.
+if(NOT DEFINED MILLENNIUM_DISCORD_APPLICATION)
+    if(DEFINED MIL_DISCORD_APPLICATION)
+        set(MILLENNIUM_DISCORD_APPLICATION "${MIL_DISCORD_APPLICATION}")
+    else()
+        set(MILLENNIUM_DISCORD_APPLICATION "1588754245987995680")
+    endif()
+endif()
+if(MILLENNIUM_DISCORD_APPLICATION)
+    target_compile_definitions(millennium PRIVATE MILLENNIUM_DISCORD_APPLICATION="${MILLENNIUM_DISCORD_APPLICATION}")
+endif()
 target_compile_definitions(millennium PRIVATE
     SNES_GAME_VERSION="${SNESRECOMP_BUILD_VERSION}"
     SNES_GAME_TITLE="Millennium"

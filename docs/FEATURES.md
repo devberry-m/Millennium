@@ -15,7 +15,8 @@ app with optional enhancements you can toggle at any time. The guide has six par
   limits and sliders
 - **[Language](TRANSLATIONS.md)**: how the English scripts work and their limitations
 - **[Bug fixes, quality of life and accessibility](GAMEPLAY-AND-ACCESSIBILITY.md)**:
-  original bugs fixed, pacing, capture, classic display options and screen-reader speech
+  original bugs fixed, pacing, achievements, capture, classic display options and
+  screen-reader speech
 
 For implementation details, see the [technical notes](TECHNICAL.md).
 
@@ -31,6 +32,9 @@ For implementation details, see the [technical notes](TECHNICAL.md).
   hardware. Windows had its setup and a short session on one Windows 10 computer, besides
   the automated checks in Wine. macOS and dual-screen Android handhelds still need
   real-hardware testing.
+- **Achievements and Discord status.** RetroAchievements, RecompLauncher and the Discord
+  status have been tested against stand-ins on Linux, Windows (Wine) and Android, not yet
+  with a real RetroAchievements account or the real Discord app.
 - **Challenge balance.** Hard, Merciless and the level cap were tuned using simulated
   battles and may still need tweaks from full playthroughs.
 - In the Modern UI, the title screen and the original *Config* screen still use the
@@ -92,6 +96,8 @@ for a preset again.
 | Fiends | `Fiends` | 0 Original, 1 Always appear | |
 | Magnetite use | `MagnetiteUse` | 0 to 200 | |
 | [Bug fixes](GAMEPLAY-AND-ACCESSIBILITY.md#bug-fixes) | `Bugfixes` | 0, 1 | |
+| **[Achievements](GAMEPLAY-AND-ACCESSIBILITY.md#achievements)** | | | |
+| Discord status | `DiscordStatus` | 0, 1 | Desktop only |
 | **Controls** | | | |
 | Controller layout | `PadLayout` | 0 A confirms, 1 Super Famicom | |
 | Keys and buttons | See below the table | | |

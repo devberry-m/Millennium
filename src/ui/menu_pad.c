@@ -243,7 +243,7 @@ static void Want(MilAction action, int button, uint32_t device) {
 /* The game does nothing with its X while the party walks. There it opens the menu, as A does. */
 static bool OpensMenu(MilAction action) {
   return action == kMilAction_X && !g_mil_config.pad_layout && MilGameState_Idle() &&
-         !MilMenu_IsOpen() && !MilBook_IsOpen();
+         !MilMenu_IsOpen() && !MilBook_IsOpen() && !snes_savestate_menu_is_open() && !snes_rewind_is_open();
 }
 
 /* The button that the host gets in place of this one, as numbered here. */

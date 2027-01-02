@@ -16,11 +16,13 @@
 #ifdef __ANDROID__
 #include "ui/android.h"
 #endif
+#include "ui/achievements.h"
 #include "ui/capture.h"
 #include "ui/menu_pad.h"
 #include "ui/overlay.h"
 #include "ui/second_window.h"
 #include "ui/settings_menu.h"
+#include "ui/sign_in.h"
 #include "ui/window_icon.h"
 #ifdef RECOMP_LAUNCHER
 #include "recomp_launcher.h"
@@ -63,6 +65,7 @@ static void Attach(SDL_Window *window)
     MilWindowIcon_Set(window);
     MilMenuPad_Attach(window);
     MilSecond_Attach(window);
+    MilSignIn_Attach(window);
 }
 
 #ifdef RECOMP_LAUNCHER
@@ -78,6 +81,7 @@ static void Shutdown(void)
     MilAndroid_Stop();
 #endif
     MilCapture_Quit();
+    MilAchievements_Quit();
 }
 
 static SnesDesktopHostGame s_host = {

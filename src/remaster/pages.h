@@ -47,6 +47,7 @@ const char *MilWorldPage_Draw(MilFrame *f, int world, float x, float y, float w,
 void MilGoalPage_Draw(MilFrame *f, float x, float y, float w, float h);
 
 /* demon_pages.c */
+void MilDemonPages_Open(void);
 void MilDemonPage_Draw(MilFrame *f, float x, float y, float w, float h);
 void MilDemonPage_NextOrder(void);
 void MilFusionPage_Draw(MilFrame *f, float x, float y, float w, float h);

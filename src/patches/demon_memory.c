@@ -10,6 +10,7 @@
 #include "patches/run.h"
 #include "patches/world_memory.h"
 #include "rom/release.h"
+#include "ui/achievements.h"
 
 /* A save file is 0x1000 bytes. The sum over it leaves out the first 0x100, of which the game uses a mark, whether it
  * was the last to be saved, and the sum itself. */
@@ -87,6 +88,7 @@ uint32 MilHook_Loaded(CpuState *cpu, uint32 pc24) {
   Take(file ? file + kFree : NULL);
   MilWorldMemory_Load(file);
   MilRun_Load(file);
+  MilAchievements_SaveLoaded();
   return 0;
 }
 

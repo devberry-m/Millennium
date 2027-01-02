@@ -39,6 +39,7 @@ typedef struct MilRuntimeConfig {
   int less_flashing;  /* limits how fast the whole picture changes brightness */
   int readable_font;  /* overlay text in larger letters that are hard to mistake for each other */
   int speech;         /* menus, places and messages read aloud */
+  int discord_status; /* place, level and moon for the Discord app on the same computer */
   int menu_sounds;    /* those of the game in our menus */
   int area_map;       /* kMilAreaMap_*: the squares already visited */
   int preset;        /* the MilPreset the values came from, never Custom */

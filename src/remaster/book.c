@@ -78,6 +78,7 @@ static void Open(MilTab tab) {
   s_book.row[kMilTab_Map] = -1; /* the floor the party is on */
   s_book.row[kMilTab_Log] = 0;
   MilMapPage_Open();
+  MilDemonPages_Open();
   MilSounds_Play(kMilSound_Confirm);
 }
 

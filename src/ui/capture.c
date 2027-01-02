@@ -586,11 +586,12 @@ bool MilCapture_Busy(void) {
          (uint64_t)SDL_GetTicks() < s_message.until;
 }
 
-static void DrawMessages(MilPaint *p) {
+static void DrawMessages(MilPaint *p, int taken) {
   if ((uint64_t)SDL_GetTicks() < s_message.until) {
     const float w = MilPaint_TextWidth(p, kMilFace_Strong, 32, s_message.text) + 60, x = (p->width - w) / 2;
-    MilUi_Box(p, kMilBox_Window, x, 40, w, 58, s_message.color);
-    MilPaint_Text(p, kMilFace_Strong, 32, p->width / 2, 49, kMilAlign_Center, MilTheme_Text(),
+    const float y = taken ? (float)taken + 12 : 40;
+    MilUi_Box(p, kMilBox_Window, x, y, w, 58, s_message.color);
+    MilPaint_Text(p, kMilFace_Strong, 32, p->width / 2, y + 9, kMilAlign_Center, MilTheme_Text(),
                      s_message.text);
   }
   if (!atomic_load(&s_recording)) return;
@@ -603,7 +604,8 @@ static void DrawMessages(MilPaint *p) {
   MilPaint_Text(p, kMilFace_Strong, 26, 42, y + 5, kMilAlign_Left, 0xFFFFFFFF, text);
 }
 
-void MilCapture_Picture(SnesDesktopPresentSurface *picture, bool whole, int window_width, int window_height) {
+void MilCapture_Picture(SnesDesktopPresentSurface *picture, bool whole, int taken, int window_width,
+                        int window_height) {
   static Picture shown;
   if (s_shot_wanted) TakeShot(picture, whole);
   if (s_video_wanted && window_width > 0 && window_height > 0) {
@@ -620,7 +622,7 @@ void MilCapture_Picture(SnesDesktopPresentSurface *picture, bool whole, int wind
   MilPaint paint;
   MilPaint_On(&paint, shown.pixels, shown.width, shown.height);
   MilPaint_UseReadable(g_mil_config.readable_font);
-  DrawMessages(&paint);
+  DrawMessages(&paint, taken);
   picture->pixels = shown.pixels;
   picture->pitch = (size_t)shown.width * sizeof(uint32_t);
 }

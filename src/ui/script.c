@@ -1,5 +1,6 @@
 #include "ui/script.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -392,6 +393,84 @@ static MilInsert InsertNamed(const char *name, size_t length) {
   return kMilInsert_None;
 }
 
+/* Commands $7C ($03:DA73, one second) and $68 in talks ($2A:C574) hold a message in the middle. Line those pauses up with
+ * the stops in the English, and never cut inside a word while faster messages are on. */
+static bool IsVisibleCode(int number, uint16_t code) {
+  return !(code & kMilCommand) ? (code & 0x3FF) != 0 : MilMessage_InsertFor(number, code) != kMilInsert_None;
+}
+
+static bool IsWordChar(char c) { return isalnum((unsigned char)c) || c == '\'' || c == '-'; }
+
+static int StopsInEnglish(const char *text, size_t length, size_t start, size_t *out, int max) {
+  int count = 0;
+  for (size_t i = start; i < length && count < max;) {
+    const char c = text[i];
+    if (c == '\n') {
+      out[count++] = ++i;
+    } else if (c && strchr(".!?,:;", c)) {
+      size_t j = i;
+      while (j < length && text[j] && strchr(".!?", text[j])) j++;
+      if (j == i) j++;
+      while (j < length && text[j] && strchr("\"')", text[j])) j++;
+      if (j < length && ((text[j] && strchr(" \n", text[j])) || (c == '.' && j - i >= 2))) out[count++] = j;
+      i = j;
+    } else {
+      i++;
+    }
+  }
+  return count;
+}
+
+static size_t TypedEnglish(const MilMessage *m, int piece_index, int shown, const char *text, size_t length) {
+  enum { kPauseCommand = kMilCommand | 0x7C, kColon = 0x96, kMaxPauses = 24 };
+  const MilPiece part = m->piece[piece_index];
+  const uint16_t *codes = m->code + part.first;
+  if (shown >= part.count) return length;
+  const bool talk = (m->number >> 12) == 4 || (m->number >> 12) == 5;
+  size_t jp[kMaxPauses], en[kMaxPauses], stops[3 * kMaxPauses];
+  int pauses = 0, colon = -1;
+  for (int i = 0; !talk && i < part.count && pauses < kMaxPauses; i++) {
+    if (codes[i] == kColon && colon < 0) colon = i;
+    if (codes[i] != kPauseCommand || (i + 1 < part.count && codes[i + 1] == kPauseCommand)) continue;
+    bool more = false;
+    for (int k = i + 1; k < part.count && !more; k++) more = IsVisibleCode(m->number, codes[k]);
+    if (more) jp[pauses++] = (size_t)i + 1;
+  }
+  size_t en_start = 0;
+  if (pauses && colon >= 0 && jp[0] > (size_t)colon + 3) {
+    const char *speaker = strstr(text, ": ");
+    if (speaker && (size_t)(speaker - text) < 32 && (size_t)(speaker + 2 - text) < length)
+      en_start = (size_t)(speaker + 2 - text);
+  }
+  bool aligned = pauses > 0;
+  const int stop_count = pauses ? StopsInEnglish(text, length, en_start, stops, 3 * kMaxPauses) : 0;
+  size_t prev = en_start;
+  for (int i = 0; aligned && i < pauses; i++) {
+    const size_t target = (length * jp[i] + (size_t)part.count / 2) / (size_t)part.count;
+    size_t best = 0, best_dist = SIZE_MAX;
+    for (int k = 0; k < stop_count; k++) {
+      if (stops[k] <= prev) continue;
+      const size_t dist = stops[k] > target ? stops[k] - target : target - stops[k];
+      if (dist < best_dist) best_dist = dist, best = stops[k];
+    }
+    if (!best) aligned = false;
+    else en[i] = prev = best;
+  }
+  size_t start = 0, begin = 0, end = (size_t)part.count, stop = length;
+  if (aligned)
+    for (int i = 0; i < pauses; i++) {
+      if ((size_t)shown < jp[i]) {
+        end = jp[i], stop = en[i];
+        break;
+      }
+      start = jp[i], begin = en[i];
+    }
+  size_t n = end > start ? begin + ((stop - begin) * ((size_t)shown - start) + (end - start) / 2) / (end - start) : begin;
+  if (g_mil_config.message_speed && n < length && n > begin && IsWordChar(text[n]) && IsWordChar(text[n - 1]))
+    while (n > begin && IsWordChar(text[n - 1])) n--;
+  return n;
+}
+
 bool MilScript_Say(const MilSaying *saying, char *out, size_t size, int *whole) {
   if (!MilScript_Load()) return false;
   const Piece *piece = FindPiece(saying->number, saying->piece);
@@ -414,7 +493,7 @@ bool MilScript_Say(const MilSaying *saying, char *out, size_t size, int *whole) 
   if (whole) *whole = (int)n;
   const int codes = m->piece[saying->piece].count;
   const size_t page = strcspn(out, "\f"); /* the first one is typed, the others are turned to */
-  if (saying->shown < codes) out[(page * saying->shown + (size_t)codes / 2) / (size_t)codes] = 0;
+  if (saying->shown < codes) out[TypedEnglish(m, saying->piece, saying->shown, out, page)] = 0;
   return true;
 }
 

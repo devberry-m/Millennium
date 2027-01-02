@@ -10,6 +10,7 @@
 #include "config/runtime_config.h"
 #include "desktop/sdl_compat.h"
 #include "game/battle.h"
+#include "game/difficulty.h"
 #include "game/places.h"
 #include "game_rtl.h"
 #include "gfx/world_picture.h"
@@ -33,7 +34,8 @@ typedef struct Run {
   uint8_t items_used;     /* in this fight */
 } Run;
 _Static_assert(kPlace + sizeof(Run) < kSum, "the record fits before the sum");
-enum { kFlag_Nuzlocke = 1, kFlag_Left = 4 };
+/* The last two are notes: that the whole playthrough so far was on Hard or Merciless, and with random items and demons. */
+enum { kFlag_Nuzlocke = 1, kFlag_Left = 4, kFlag_Hard = 8, kFlag_Random = 16, kNotes = kFlag_Hard | kFlag_Random };
 #define MARK {'M', 'I', 'R', 1}
 static const char kMark[4] = MARK;
 static Run s_run;
@@ -94,6 +96,8 @@ int MilRun_Take(void) {
 
 bool MilRun_IsNuzlocke(void) { return Is(Now()) && Now()->flags & kFlag_Nuzlocke; }
 bool MilRun_WasNuzlocke(void) { return Is(Now()) && Now()->flags & kFlag_Left; }
+bool MilRun_WasHard(void) { return Is(Now()) && Now()->flags & kFlag_Hard; }
+bool MilRun_WasRandom(void) { return Is(Now()) && Now()->flags & kFlag_Random; }
 bool MilRun_MayGoBack(void) {
   if (!MilRun_IsOn() || !MilRun_IsNuzlocke()) return true;
   MilUi_Notify("No rewinding or save states in a Nuzlocke run", MilTheme_Dim());
@@ -152,7 +156,7 @@ static void WriteThrough(void) {
     uint8_t *file = File(i);
     if (!file) continue;
     Run *saved = (Run *)(file + kPlace);
-    saved->flags = Now()->flags;
+    saved->flags = (uint8_t)((saved->flags & kNotes) | (Now()->flags & ~kNotes));
     saved->lost = Now()->lost;
     memcpy(saved->last, Now()->last, sizeof(saved->last));
   }
@@ -334,20 +338,35 @@ void MilRun_BeginNuzlocke(void) {
 
 /* The game that is on comes from a save file or a save state. Only a new one becomes a run by itself. */
 static bool s_went_on;
+static bool s_noted; /* whether this game has had its chance of a note */
 static bool s_resuming;
 
 void MilRun_Resuming(bool on) { s_resuming = on; }
+bool MilRun_IsResuming(void) { return s_resuming; }
+
+/* Notes can only be made at the one moment when a new game begins. Once its setting is turned down a note is gone for good. */
+static void TakeNotes(void) {
+  const MilRuntimeConfig *c = &g_mil_config;
+  const int notes = (c->difficulty > kMilDifficulty_Normal ? kFlag_Hard : 0) |
+                    (c->randomizer && c->random_demons ? kFlag_Random : 0);
+  if (!s_noted && MilRun_AtStart()) {
+    s_noted = true;
+    if (notes) MilRun_Take(), Now()->flags |= (uint8_t)notes;
+  }
+  if (Is(Now())) Now()->flags &= (uint8_t)(notes | ~kNotes);
+}
 
 void MilRun_Update(void) {
-  if (MilGameState_IsNone()) TakeOver(NULL), s_went_on = false;
+  if (MilGameState_IsNone()) TakeOver(NULL), s_went_on = s_noted = false;
   if (MilRun_IsOn() && !s_went_on && g_mil_config.nuzlocke) MilRun_BeginNuzlocke();
+  if (MilRun_IsOn()) TakeNotes();
 }
 
 /* ---- Loading ---- */
 
 void MilRun_Load(const uint8_t *file) {
   TakeOver(file ? file + kPlace : NULL);
-  s_went_on = file != NULL;
+  s_went_on = s_noted = file != NULL;
   if (MilRun_IsNuzlocke()) MilUi_Notify("Nuzlocke run", MilTheme_Gold());
 }
 
@@ -394,7 +413,7 @@ void MilRun_StateLoaded(void) {
   KeepFiles();
   const bool behind = IsBehindFiles();
   s_kept = false;
-  s_went_on = MilRun_IsOn();
+  s_went_on = s_noted = MilRun_IsOn();
   if (!MilRun_IsNuzlocke() || (s_resuming && !behind)) return;
   EndCopy(Now());
   MilUi_Notify("Loaded from a save state: now a standard game", MilTheme_Dim());

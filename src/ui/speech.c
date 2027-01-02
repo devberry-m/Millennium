@@ -61,6 +61,7 @@ static pthread_mutex_t s_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t s_changed = PTHREAD_COND_INITIALIZER;
 static char s_next[1280]; /* "" only stops what is being said */
 static bool s_pending;
+/* The thread does not look at the settings: turning speech off says "", which ends the tries as well. */
 static int s_tries;
 
 static void *SpeechThread(void *unused) {
@@ -71,7 +72,6 @@ static void *SpeechThread(void *unused) {
     char text[sizeof(s_next)];
     pthread_mutex_lock(&s_lock);
     while (!s_pending) pthread_cond_wait(&s_changed, &s_lock);
-    if (!g_mil_config.speech) *s_next = 0, s_tries = 0;
     if (!connection && *s_next && s_tries > 0) {
       /* Opening can block. Let new text and Stop replace the request while we wait. */
       s_tries--;
@@ -83,7 +83,7 @@ static void *SpeechThread(void *unused) {
       }
       pthread_mutex_lock(&s_lock);
       if (!connection) {
-        if (*s_next && g_mil_config.speech && s_tries > 0) {
+        if (*s_next && s_tries > 0) {
           struct timespec retry;
           clock_gettime(CLOCK_REALTIME, &retry);
           retry.tv_sec += 2;
@@ -104,7 +104,7 @@ static void *SpeechThread(void *unused) {
       if (s_close) s_close(connection);
       connection = NULL;
       pthread_mutex_lock(&s_lock);
-      if (!s_pending && *s_next && g_mil_config.speech) {
+      if (!s_pending && *s_next) {
         s_tries = 2;
         s_pending = true;
       }
@@ -154,9 +154,10 @@ void MilSpeech_Say(const char *utf8) {
   static const Backend *backend;
   static int state; /* 0 not started, 1 ready, -1 no speech here */
   static char last[1700];
+  static bool said; /* since speech was last stopped; `last` is empty after every "" */
   if (!g_mil_config.speech) {
-    if (state > 0 && *last) backend->stop();
-    *last = 0;
+    if (said) backend->stop();
+    said = *last = 0;
     return;
   }
   if (!state) {
@@ -171,4 +172,5 @@ void MilSpeech_Say(const char *utf8) {
   if (!strcmp(cut, last)) return;
   memcpy(last, cut, sizeof(last));
   backend->say(cut);
+  said = true;
 }

@@ -144,6 +144,10 @@ float MilUi_Wear(MilPaint *p, int item, float x, float y, float w, bool paint);
 bool MilUi_Fusion(MilFrame *f);
 void MilUi_Minimap(MilFrame *f);  /* map.c */
 void MilUi_Outdoors(MilFrame *f); /* outdoors.c: the whole screen while the party walks there */
+/* toast.c: news of an achievement at the top of the picture. `over` is the part of its time that has passed. */
+struct MilToast;
+void MilUi_Toast(MilPaint *p, const struct MilToast *toast, float over);
+int MilUi_ToastEnd(void);
 bool MilUi_Files(MilFrame *f);    /* files.c: the page of the saved games. False if it is not there */
 bool MilUi_Naming(MilFrame *f);   /* naming.c: giving somebody a name. False if the game does not ask for one */
 /* The name so far and the letter under the cursor, in words. */

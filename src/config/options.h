@@ -1,5 +1,6 @@
 #pragma once
 #include <stdbool.h>
+#include <stddef.h>
 
 /* What the settings menu offers: every option with its texts, and what each preset sets it to. A preset only fills
  * in values. Afterwards every option is the player's own again. */
@@ -10,6 +11,7 @@ typedef enum MilGroup {
   kMilGroup_Intel,     /* what the original kept hidden */
   kMilGroup_Challenge,
   kMilGroup_Rules,
+  kMilGroup_Achievements,
   kMilGroup_Controls,
   kMilGroup_Accessibility,
   kMilGroup_Language,
@@ -30,6 +32,11 @@ const char *MilOptions_GroupName(MilGroup group);
 /* The option in a row of a group, or NULL past the last one. */
 const MilOption *MilOptions_At(MilGroup group, int row);
 int MilOptions_Count(MilGroup group);
+/* The options of Challenge and Rules that are not as in 1994, by name, and how many. For a game that has begun, a
+ * Nuzlocke run is one of them, whatever the setting for the next one says. */
+int MilOptions_OtherRules(char *names, size_t size);
+/* Whether a setting makes the game easier than it was in 1994. */
+bool MilOptions_Easier(void);
 /* Whom a Nuzlocke run has cost so far, or NULL. */
 const char *MilOptions_Losses(void);
 

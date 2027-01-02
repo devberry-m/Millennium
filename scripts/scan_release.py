@@ -235,6 +235,13 @@ def _archive_contents(archive, prefix='', depth=0):
                 yield from _archive_contents(nested, full_name, depth + 1)
 
 
+def _with_archive(name, data):
+    yield name, data
+    if Path(name).suffix.lower() in NESTED_ARCHIVES and zipfile.is_zipfile(io.BytesIO(data)):
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            yield from _archive_contents(archive, name, 1)
+
+
 def contents(target, everything):
     if target.is_file():
         with zipfile.ZipFile(target) as archive:
@@ -244,7 +251,7 @@ def contents(target, everything):
     blobs = staged_blobs(target) if has_git else {}
     for name in sorted(blobs):
         for data in blobs[name]:
-            yield name, data
+            yield from _with_archive(name, data)
     if has_git and not everything:
         names = git(target, 'ls-files', '-z', '--cached', '--others', '--exclude-standard').split(b'\0')
         files = [target / os.fsdecode(n) for n in names if n]
@@ -260,10 +267,7 @@ def contents(target, everything):
             name = file.relative_to(target).as_posix()
             data = file.read_bytes()
             if data not in blobs.get(name, ()):
-                yield name, data
-                if file.suffix.lower() in NESTED_ARCHIVES and zipfile.is_zipfile(io.BytesIO(data)):
-                    with zipfile.ZipFile(io.BytesIO(data)) as nested:
-                        yield from _archive_contents(nested, name, 1)
+                yield from _with_archive(name, data)
 
 
 def main(argv=None):

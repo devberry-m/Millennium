@@ -16,6 +16,7 @@
 #include "gfx/soften.h"
 #include "keybinds.h"
 #include "patches/game_state.h"
+#include "patches/save_file.h"
 #include "remaster/options.h"
 #include "remaster/classic.h"
 #include "remaster/original.h"
@@ -26,12 +27,14 @@
 #include "remaster/ui.h"
 #include "sdl_compat.h"
 #include "snes/ppu.h"
+#include "ui/achievements.h"
 #include "ui/canvas.h"
 #include "ui/narrate.h"
 #include "ui/panels.h"
 #include "ui/script_choice.h"
 #include "ui/second_window.h"
 #include "ui/settings_menu.h"
+#include "ui/sign_in.h"
 #include "ui/speed.h"
 #include "ui/text.h"
 
@@ -244,10 +247,38 @@ static bool PresentMenu(const uint8_t *field, int field_width, int field_height,
   return true;
 }
 
+/* On a copy: the picture can be one that is kept and shown again. */
+static void AddToast(SnesDesktopPresentSurface *picture, const MilToast *toast, float over) {
+  static uint32_t *shown;
+  static size_t room;
+  const size_t width = (size_t)picture->width, size = width * (size_t)picture->height;
+  if (size > room) {
+    uint32_t *more = realloc(shown, size * sizeof(*more));
+    if (!more) return;
+    shown = more, room = size;
+  }
+  for (size_t y = 0; y < (size_t)picture->height; y++)
+    memcpy(shown + y * width, (const uint8_t *)picture->pixels + y * picture->pitch, width * sizeof(*shown));
+  picture->pixels = (void *)shown, picture->pitch = width * sizeof(*shown);
+  MilPaint paint;
+  MilPaint_On(&paint, shown, picture->width, picture->height);
+  MilPaint_UseReadable(g_mil_config.readable_font);
+  MilUi_Toast(&paint, toast, over);
+}
+
+/* For the first seconds, or the logos would be over before anybody has read it. */
+static void TellSaveTrouble(void) {
+  enum { kPictures = 900 };
+  static int told;
+  const char *trouble = MilSaveFile_Trouble();
+  if (trouble && told < kPictures) told++, MilUi_NotifyWhile(trouble, MilTheme_Bad());
+}
+
 int MilOverlay_Present(const uint8_t *field, int field_width, int field_height,
                           int drawable_width, int drawable_height,
                           SnesDesktopPresentSurface *out) {
   const bool menu = MilMenu_IsOpen();
+  TellSaveTrouble();
   MilScriptChoice_Apply();
   if (!menu && !MilBook_IsOpen()) MilNarrate_Update(); /* the book speaks for itself */
   /* The menu can switch to the wide layout while the game stands still. */
@@ -256,14 +287,18 @@ int MilOverlay_Present(const uint8_t *field, int field_width, int field_height,
     MilLayers_Want(wanted = !wanted);
   s_menu_fills = menu && PresentMenu(field, field_width, field_height, drawable_width, drawable_height, out);
   bool drawn = s_menu_fills || PresentGame(field, field_width, field_height, drawable_width, drawable_height, out);
-  if (!MilCapture_Busy()) return drawn;
+  float over = 0;
+  const MilToast *toast = menu || MilBook_IsOpen() ? NULL : MilAchievements_Toast(&over);
+  if (!MilCapture_Busy() && !toast) return drawn;
   if (!drawn) { /* the host would show the game's picture by itself */
     MilCanvas canvas;
     drawn = Compose((const uint32_t *)field, (const uint32_t *)field, field_width, field_height, false, &canvas);
     if (drawn) *out = (SnesDesktopPresentSurface){.pixels = s_pixels, .width = canvas.width, .height = canvas.height,
                                                   .pitch = (size_t)canvas.width * sizeof(uint32_t)};
   }
-  if (drawn) MilCapture_Picture(out, s_menu_fills || Fills(), drawable_width, drawable_height);
+  if (drawn && toast) AddToast(out, toast, over);
+  if (drawn && MilCapture_Busy())
+    MilCapture_Picture(out, s_menu_fills || Fills(), toast ? MilUi_ToastEnd() : 0, drawable_width, drawable_height);
   return drawn;
 }
 
@@ -335,7 +370,7 @@ static bool Answer(const union SDL_Event *event) {
 }
 
 int MilOverlay_HandleEvent(const union SDL_Event *event) {
-  if (Answer(event)) return 1;
+  if (Answer(event) || MilSignIn_HandleEvent(event)) return 1;
   if (MilSecond_HandleEvent(event)) return 1;
   const bool pages = MilMenu_IsOpen() || MilBook_IsOpen(), down = event->type == SDL_KEYDOWN;
   const MilAction action = down ? MilControls_ForKey(MilControls_KeyOf(event), pages) : kMilAction_None;

@@ -13,6 +13,7 @@ For what it does for the player, see the [player guide](FEATURES.md).
 - [The text](#the-text)
 - [Quests](#quests)
 - [The demo sandbox](#the-demo-sandbox)
+- [Achievements](#achievements)
 - [Settings and presets](#settings-and-presets)
 - [Layout](#layout)
 - [Android](#android)
@@ -76,6 +77,10 @@ checks below:
 - **Japanese in the Modern UI.** All 317 messages across the scripted routes were read back
   from the rendered box and matched the ROM text identically.
 - **Interpreter-only build** (used on Android) passes the same verification suite.
+- **Achievements, Discord status and save files.** RetroAchievements, RecompLauncher's 61
+  achievements (with a near miss beside every condition) and the local Discord status were
+  verified against stand-ins across Linux, Windows in Wine and Android in the emulator.
+  `src/patches/save_file.c` was tested with locked, cut-short and missing save files.
 - **Speech.** Verified across nine screen types by inspecting the generated speech output.
 
 Still needing direct testing: a complete start-to-finish playthrough, screen-reader speech
@@ -196,6 +201,11 @@ brings along the demons that the game itself has counted.
   last-file markers are complete. A rollback includes the partial bytes so run-ahead
   can replay those frames. Ordinary snapshots skip them. When the program closes after
   "Yes", the game runs on until the file is complete.
+- `src/patches/save_file.c` reads and writes `save.srm` instead of the framework, which took a
+  file that could not be read for an empty one, wrote over it when the program ended and made
+  the backup a copy of the save at every end. Now a file that is locked, cut short or missing is
+  never written over. Nothing is written as long as nothing was saved, and each file is replaced
+  in one step.
 - The records in a save file are read while the file screen is still up, some frames before
   the game goes on. `MilGameState_IsNone` tells that moment from the title, where they are
   cleared.
@@ -212,6 +222,12 @@ runs and types as it always does, and the English is drawn over the finished pic
 with the script in the ROM. [translations/README.md](../translations/README.md) explains
 how to change a line. `python3 tools/check_translation.py` reports missing lines and lines
 that do not fit their box.
+
+Story messages pause for a second on command `$7C` (`$03:DA73`), and demon talks pause
+for 16 frames after a dot on command `$68` (`$2A:C574`). `TypedEnglish` in
+`src/ui/script.c` lines those pauses up with punctuation stops in the English and avoids
+cutting inside a word while faster messages are on. On *Fastest*, `mod_operand` cuts both
+waits to one frame.
 
 ### Japanese in the Modern UI
 
@@ -264,6 +280,41 @@ Experimental preset with normal rules, and keeps the language, the controls and 
 accessibility settings. While it is on, no settings are written. The rewind history is
 cleared on the way in and out, so that it never leads from one save to the other.
 
+## Achievements
+
+`src/ui/achievements.c` is the only part that talks to the Recomp Achievements library in
+`libs/recomp-achievements`. The library reads the console's memory once a frame and looks
+after both kinds: RecompLauncher's, over the channel named in `RL_SESSION`, and those of
+RetroAchievements, in casual mode.
+
+- Addresses up to `$01FFFF` are the console's memory, those from `$020000` the battery save.
+  RetroAchievements knows the game by the hash of the ROM. It is made from the stock copy in
+  `src/script/patch_file.c`, which random items and demons do not touch. Each version of the
+  ROM has its own.
+- `Obstacle()` decides whether RetroAchievements count. It compares every option in the groups
+  Challenge and Rules with its value in the Original preset, so a new option there is covered
+  without another line.
+- A loaded state clears what the rules have counted so far. The library is told whether the
+  player loaded it, which makes RecompLauncher's unlocks Casual, or Millennium, to go on where
+  the player left off.
+- Most achievements in RecompLauncher's list are rules about the game's memory. `src/ui/deeds.c`
+  tells the launcher by name of those that no rule can express, such as a fusion, a place walked
+  in full or how many kinds of demons are in the Compendium. What a loaded save has already is
+  sent as earned earlier.
+- `src/patches/run.c` notes in the save whether a playthrough was on Hard or Merciless, or
+  random, from its start. The note is made before the story begins and is gone once the setting
+  is turned down.
+- `src/ui/presence.c` writes the line about where the player is. `src/ui/discord.c` can show
+  it as a status on Discord, through the socket or pipe that the Discord app opens on the
+  same computer. The number of Millennium's application at Discord is
+  `MILLENNIUM_DISCORD_APPLICATION` in `CMakeLists.txt`. If you leave it empty the setting is
+  not shown.
+- The library's own code sends the requests on Windows (WinHTTP) and Linux (libcurl, loaded
+  after signing in). On Android `GameActivity.ask` does.
+- On Linux and macOS the token is written with access for the user alone. On Android it lies
+  in the app's private folder, on Windows next to `millennium.ini` with the rights of that
+  folder.
+
 ## Settings and presets
 
 `src/config/options.c` is one table with every setting: its group, name and help, its value
@@ -286,6 +337,7 @@ the speech are all made from it. A new setting needs a line there and one in
 | `src/config/` | Settings and presets |
 | `translations/` | The English and the quests |
 | `mods/preloaded/` | The package that lets the launcher ask for the patch files |
+| `libs/recomp-achievements/` | The Recomp Achievements library, unchanged, under its own license |
 | `fonts/` | Atkinson Hyperlegible, under its own license |
 | `cmake/` | Corrections to framework files |
 | `android/` | The Android app around the game |

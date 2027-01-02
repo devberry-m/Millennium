@@ -84,14 +84,18 @@ static int ByReach(const void *a, const void *b) {
   return near ? near : x->levels - y->levels;
 }
 
+/* The party, its levels and what it has met only change while the book is closed. */
+static bool s_recipes_old, s_skills_old;
+void MilDemonPages_Open(void) { s_recipes_old = s_skills_old = true; }
+
 /* What makes it, first what the party has. */
 static void Recipes(MilPaint *p, int demon, float x, float y, float w, float bottom) {
   enum { kMost = 2048, kRow = 31 };
   static MilPair pair[kMost];
   static int made_of = -1, done, count;
   if (y + kRow > bottom) return;
-  if (made_of != demon || done < 100) {
-    made_of = demon, count = MilFusion_Recipes(demon, pair, kMost, &done);
+  if (s_recipes_old || made_of != demon || done < 100) {
+    s_recipes_old = false, made_of = demon, count = MilFusion_Recipes(demon, pair, kMost, &done);
     qsort(pair, (size_t)count, sizeof(*pair), ByReach);
   }
   char text[64];
@@ -211,9 +215,12 @@ void MilFusionPage_Draw(MilFrame *f, float x, float y, float w, float h) {
                      MilTheme_RowInk(i == chosen, MilTheme_Dim()), text);
   }
   const MilPlan *n = &plan[chosen];
-  static int shown = -1;
+  static int shown[3];
   static MilFusion made;
-  if (shown != n->result.demon) MilFusion_Make(n->demons[0], n->demons[1], n->demons[2], &made), shown = n->result.demon;
+  if (s_skills_old || memcmp(shown, n->demons, sizeof(shown))) {
+    MilFusion_Make(n->demons[0], n->demons[1], n->demons[2], &made);
+    memcpy(shown, n->demons, sizeof(shown)), s_skills_old = false;
+  }
   float at = y + 20 + MilUi_DemonPage(p, n->result.demon, made.skills, g_mil_config.fusion_results == kMilTell_All ||
                                                MilUi_MayTell(kMilTell_Known, n->result.demon), rx + kMilPagePad, y + 20, rw - 2 * kMilPagePad) + 16;
   const char *note = n->result.too_strong ? "Your level is too low." : n->result.twin

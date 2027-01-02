@@ -7,9 +7,11 @@
 #include "game/difficulty.h"
 #include "patches/run.h"
 #include "script/file.h"
+#include "ui/achievements.h"
 #include "ui/controls.h"
 #include "ui/script.h"
 #include "ui/script_choice.h"
+#include "ui/sign_in.h"
 
 /* What has to be so for an option to matter. */
 typedef enum Need { kNeed_Nothing, kNeed_Wide, kNeed_Original, kNeed_WideAndMap } Need;
@@ -31,7 +33,8 @@ struct MilOption {
 
 static const char kInterfaceKey[] = "Remaster", kScriptKey[] = "Script", kNuzlockeKey[] = "Nuzlocke", kDifficultyKey[] = "Difficulty",
                   kCapKey[] = "LevelCap", kItemsKey[] = "RandomItems", kDemonsKey[] = "RandomDemons",
-                  kLayoutKey[] = "PadLayout", kResetKey[] = "ResetControls";
+                  kLayoutKey[] = "PadLayout", kResetKey[] = "ResetControls",
+                  kAccountKey[] = "Account", kFairKey[] = "OriginalRules";
 
 static const MilOption kOptions[] = {
   {kMilGroup_Display, kInterfaceKey, "Interface", {0, 1, 1}, kNeed_Nothing,
@@ -50,7 +53,7 @@ static const MilOption kOptions[] = {
   {kMilGroup_Comfort, "MessageSpeed", "Message speed", {0, 1, 1}, kNeed_Nothing, {"Original", "Fast", "Fastest"},
    {"Text appears at the speed set in the game.",
     "Text appears instantly, menus open faster and battle messages advance sooner. Story scenes keep their timing.",
-    "Like Fast, but battle messages advance as soon as possible. Story scenes keep their timing."}},
+    "Like Fast, but battle messages advance as soon as possible, and there are no pauses in the middle of messages."}},
   {kMilGroup_Comfort, "FastSteps", "Faster walking", {0, 0, 1}, kNeed_Nothing, SWITCH,
    {"Walking and turning in dungeons take about a third less time."}},
   {kMilGroup_Comfort, "QuickHeal", "Quick healing", {0, 1, 1}, kNeed_Wide, SWITCH,
@@ -162,6 +165,20 @@ static const MilOption kOptions[] = {
     "Spells, items and armor do what they say, blows keep growing with Tarukaja, spells with a chance can miss, and Y "
     "no longer freezes a battle."}},
 
+  {kMilGroup_Achievements, kAccountKey, "RetroAchievements", ALONE, kNeed_Nothing, {NULL},
+   {"Sign in with your account to earn the achievements of retroachievements.org for the 1994 game, in casual mode. "
+    "Millennium sends your password there once and does not keep it.",
+    "The achievements of retroachievements.org for the 1994 game, in casual mode. Select this to sign out."}},
+  {kMilGroup_Achievements, kFairKey, "Original rules", ALONE, kNeed_Nothing, {NULL},
+   {"RetroAchievements only count while everything in Challenge and Rules is as it was in 1994. Screen, comfort, "
+    "translation and controls are up to you.",
+    "RetroAchievements only count while everything in Challenge and Rules is as it was in 1994. Select this to change "
+    "back: "}},
+#if defined(MILLENNIUM_DISCORD_APPLICATION) && !defined(__ANDROID__)
+  {kMilGroup_Achievements, "DiscordStatus", "Discord status", ALONE, kNeed_Nothing, SWITCH,
+   {"Shows your friends on Discord where you are, your level and the moon. Needs the Discord app on this computer."}},
+#endif
+
   {kMilGroup_Controls, kLayoutKey, "Controller layout", ALONE, kNeed_Nothing, {"A confirms", "Super Famicom"},
    {"A or Cross confirms. B or Circle cancels.",
     "Buttons are placed as on a Super Famicom controller: B or Circle confirms, A or Cross cancels."}},
@@ -182,7 +199,7 @@ enum { kOptionCount = sizeof(kOptions) / sizeof(*kOptions) };
 
 const char *MilOptions_GroupName(MilGroup group) {
   static const char *const kNames[kMilGroupCount] = {"Display", "Comfort", "Intel", "Challenge", "Rules",
-                                                        "Controls", "Accessibility", "Language"};
+                                                        "Achievements", "Controls", "Accessibility", "Language"};
   return kNames[group];
 }
 
@@ -201,9 +218,12 @@ int MilOptions_Count(MilGroup group) {
 /* ---- One option ---- */
 
 static bool IsScript(const MilOption *o) { return o->key == kScriptKey; }
-/* Not a setting, but something to do. */
+/* Not settings, but something to do. */
 static bool IsReset(const MilOption *o) { return o->key == kResetKey; }
-static bool IsPercent(const MilOption *o) { return !o->values[0] && !IsScript(o) && !IsReset(o); }
+static bool IsAccount(const MilOption *o) { return o->key == kAccountKey; }
+static bool IsFair(const MilOption *o) { return o->key == kFairKey; }
+static bool IsDeed(const MilOption *o) { return IsReset(o) || IsAccount(o) || IsFair(o); }
+static bool IsPercent(const MilOption *o) { return !o->values[0] && !IsScript(o) && !IsDeed(o); }
 
 static int Stored(const MilOption *o) {
   const int *value = MilConfig_Find(o->key);
@@ -223,6 +243,39 @@ static int Place(const MilOption *o, int value) {
   static const int kPlaces[] = {kMilScreenMode_Original, kMilScreenMode_ClassicScene, kMilScreenMode_ClassicFrame,
                                 kMilScreenMode_Wide};
   return o->key == kInterfaceKey ? kPlaces[value] : value;
+}
+
+/* What a rule was in 1994. */
+static int Original(const MilOption *o) {
+  const int rule = o->rule[kMilPreset_Original];
+  return rule != kFree ? rule : o->key == kDifficultyKey ? kMilDifficulty_Normal : 0;
+}
+
+static bool IsOtherRule(const MilOption *o) {
+  return (o->group == kMilGroup_Challenge || o->group == kMilGroup_Rules) && Now(o) != Original(o);
+}
+
+int MilOptions_OtherRules(char *names, size_t size) {
+  int count = 0;
+  size_t used = 0;
+  names[0] = 0;
+  for (int i = 0; i < kOptionCount; i++) {
+    if (!IsOtherRule(&kOptions[i])) continue;
+    if (used < size) used += (size_t)snprintf(names + used, size - used, "%s%s", count ? ", " : "", kOptions[i].label);
+    count++;
+  }
+  return count;
+}
+
+bool MilOptions_Easier(void) {
+  const MilRuntimeConfig *c = &g_mil_config;
+  return c->difficulty < kMilDifficulty_Normal || c->damage_taken < 100 || c->damage_dealt > 100 ||
+         c->experience > 100 || c->money > 100 || c->encounter_rate < 100 || c->magnetite_use < 100 || c->fiends;
+}
+
+static void RestoreRules(void) {
+  for (int i = 0; i < kOptionCount; i++)
+    if (IsOtherRule(&kOptions[i])) MilConfig_Set(kOptions[i].key, Original(&kOptions[i]));
 }
 
 /* The value after one step, held to what there is. */
@@ -247,6 +300,14 @@ const char *MilOption_Label(const MilOption *o) { return o->label; }
 
 const char *MilOption_Value(const MilOption *o) {
   static char percent[24];
+  if (IsAccount(o)) return MilAchievements_Account();
+  if (IsFair(o)) {
+    char names[8];
+    const int others = MilOptions_OtherRules(names, sizeof(names));
+    if (!others) return "In force";
+    snprintf(percent, sizeof(percent), "%d changed", others);
+    return percent;
+  }
   if (IsReset(o)) {
     if (!MilControls_Changes()) return "Nothing changed";
     snprintf(percent, sizeof(percent), "%d changed", MilControls_Changes());
@@ -292,6 +353,14 @@ static const char *HelpOf(const MilOption *o) {
     snprintf(text, sizeof(text), "%s Current cap: %d", o->help[0], MilDifficulty_LevelCap());
     return text;
   }
+  if (IsAccount(o)) return o->help[MilAchievements_IsSignedIn()];
+  if (IsFair(o)) {
+    static char text[512];
+    char names[256];
+    if (!MilOptions_OtherRules(names, sizeof(names))) return o->help[0];
+    snprintf(text, sizeof(text), "%s%s.", o->help[1], names);
+    return text;
+  }
   /* An option that is blocked still says what it would do. */
   const int now = Now(o), shown = MilOption_Blocked(o) && !now ? 1 : now;
   const char *help = o->help[1] ? o->help[shown] : o->help[0];
@@ -311,6 +380,7 @@ const char *MilOption_Blocked(const MilOption *o) {
     if (MilRun_WasNuzlocke()) return "This run has ended";
     if (!MilRun_AtStart()) return "New games only";
   }
+  if (IsFair(o) && MilRun_IsNuzlocke()) return "Nuzlocke run";
   switch (o->need) {
     case kNeed_Wide: return MilConfig_IsWide() ? NULL : kWide;
     case kNeed_Original: return MilConfig_IsWide() ? "Classic UI only" : NULL;
@@ -321,14 +391,18 @@ const char *MilOption_Blocked(const MilOption *o) {
 }
 
 bool MilOption_CanStep(const MilOption *o, int by) {
-  return !IsReset(o) && !MilOption_Blocked(o) && After(o, by, false) != Now(o);
+  return !IsDeed(o) && !MilOption_Blocked(o) && After(o, by, false) != Now(o);
 }
 
 bool MilOption_Step(const MilOption *o, int by, bool around) {
   if (MilOption_Blocked(o)) return false;
-  if (IsReset(o)) {
-    if (!around) return false;
-    MilControls_Reset();
+  if (IsDeed(o)) {
+    char names[8];
+    if (!around || (IsFair(o) && !MilOptions_OtherRules(names, sizeof(names)))) return false;
+    if (IsReset(o)) MilControls_Reset();
+    else if (IsFair(o)) RestoreRules();
+    else if (MilAchievements_IsSignedIn()) MilAchievements_SignOut();
+    else MilSignIn_Ask();
     return true;
   }
   const int now = Now(o), next = After(o, by, around);
@@ -343,11 +417,24 @@ bool MilOption_Step(const MilOption *o, int by, bool around) {
 
 const char *MilOption_Question(const MilOption *o) {
   if (IsReset(o)) return MilControls_Changes() ? "Restore the default keys, buttons and controller layout?" : NULL;
+  if (IsAccount(o)) return MilAchievements_IsSignedIn() ? "Sign out of RetroAchievements on this device?" : NULL;
+  if (IsFair(o)) {
+    static char text[320];
+    char names[256];
+    if (!MilOptions_OtherRules(names, sizeof(names))) return NULL;
+    snprintf(text, sizeof(text), "Set these back to the original rules? %s.", names);
+    return text;
+  }
   return IsRun(o) && MilRun_IsNuzlocke()
       ? "Turn this Nuzlocke run into a standard game? This also changes its saves, and you cannot undo it." : NULL;
 }
 
 bool MilOption_IsOff(const MilOption *o) {
+  if (IsAccount(o)) return !MilAchievements_IsSignedIn();
+  if (IsFair(o)) {
+    char names[8];
+    return MilOptions_OtherRules(names, sizeof(names)) != 0;
+  }
   if (o->key == kDifficultyKey) return Now(o) == kMilDifficulty_Normal;
   return !IsScript(o) && !IsPercent(o) && !Now(o);
 }

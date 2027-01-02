@@ -8,9 +8,10 @@ Millennium does not include any game files. The download is a setup pack that bu
 game on your computer from your own ROM.
 
 1. Unpack the zip into a writable folder. The [readme](../README.md#quick-start) lists the
-   available packages and requirements. On Windows, choose a path with only plain English
-   letters, such as `C:\Millennium`, because the build tools cannot read others. Your ROM
-   can be in any folder.
+   available packages and requirements (the current release has no Mac package; on macOS,
+   [build Millennium from source](../README.md#build-from-source)). On Windows, choose a
+   path with only plain English letters, such as `C:\Millennium`, because the build tools
+   cannot read others. Your ROM can be in any folder.
 2. Launch `millennium`. It asks for your ROM: the unpatched Japanese original
    of *Shin Megami Tensei II* (`.sfc` or `.smc`). The first release, Rev 1 and Rev 2 all
    [work](../README.md#supported-rom). If yours is zipped, unpack it first.
@@ -115,7 +116,8 @@ sits beside the menu so you can see changes immediately. Any setting that does n
 to the current interface is grayed out with a short explanation, and modified options are
 marked when they differ from your preset.
 
-`Q` and `E` (or the shoulder buttons) switch tabs. **Restart game** returns to the title
+`Q` and `E` (or the shoulder buttons) switch between the nine tabs: Display, Comfort, Intel,
+Challenge, Rules, Achievements, Controls, Accessibility and Language. **Restart game** returns to the title
 screen and asks for a second press so you don't lose unsaved progress by accident.
 
 ## Controls
@@ -196,6 +198,18 @@ Give **1.5x**, **2x** or **3x** speed a key or button in the settings, under **C
 *Hold* lasts as long as you hold it. *Toggle* switches it on and off, and another speed
 takes over directly. The screen shows the speed while it is on. Music and sounds keep their
 tempo and pitch, and the settings, the database and the map are not affected.
+
+### Your save file
+
+Your Terminal saves are written to `saves/save.srm` when you close the game. The file from before stays
+next to it as `save.srm.bak` and only changes when there is something new to save.
+
+If the save cannot be read when the game starts, Millennium tells you and goes on with the backup.
+Nothing is written until you save again, and then the file that could not be read is kept as
+`save.srm.unread`. If there is no save but a backup, Millennium tells you that too and leaves the backup alone.
+
+To go back to the backup, close the game, move `save.srm` somewhere else and rename `save.srm.bak` to
+`save.srm`.
 
 If you close the game right after confirming a save at a Terminal, Millennium finishes
 that save first. It makes no save state during those few frames and refuses older states

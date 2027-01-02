@@ -59,6 +59,7 @@ static const struct {
   {"LessFlashing", &g_mil_config.less_flashing, 1},
   {"ReadableFont", &g_mil_config.readable_font, 1},
   {"Speech", &g_mil_config.speech, 1},
+  {"DiscordStatus", &g_mil_config.discord_status, 1},
   {"MenuSounds", &g_mil_config.menu_sounds, 1},
   {"Ruleset", &g_mil_config.preset, kMilPreset_Custom - 1},
   {"OwnRules", &g_mil_config.own_rules, 1},

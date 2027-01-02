@@ -16,6 +16,7 @@
 #include "ui/music.h"
 #include "ui/sandbox.h"
 #include "ui/script_choice.h"
+#include "ui/sign_in.h"
 #include "ui/sounds.h"
 #include "ui/speech.h"
 
@@ -104,7 +105,12 @@ static const char *ButtonAbout(Button button) {
 }
 
 int MilMenu_Rows(MilGroup group) {
-  return MilOptions_Count(group) + (group == kMilGroup_Controls ? kMilAction_Shown : 0);
+  return MilOptions_Count(group) + (group == kMilGroup_Controls ? kMilAction_Shown
+                                       : group == kMilGroup_Achievements ? MilAchievements_Count() : 0);
+}
+
+const MilAchievement *MilMenu_AchievementAt(MilGroup group, int row) {
+  return group == kMilGroup_Achievements ? MilAchievements_At(row - MilOptions_Count(group)) : NULL;
 }
 
 MilAction MilMenu_ActionAt(MilGroup group, int row) {
@@ -118,7 +124,13 @@ static MilAction ActionHere(void) {
       : kMilAction_None;
 }
 
+static int Limit(int value, int least, int most) { return value < least ? least : value > most ? most : value; }
+
+/* The list of achievements gets shorter when RetroAchievements has to sign the player out. */
+static void StayInList(void) { s_menu.row = Limit(s_menu.row, 0, MilMenu_Rows(s_menu.group) - 1); }
+
 void MilMenu_View(MilMenuView *out) {
+  StayInList();
   Button buttons[kMilMenuButtons];
   *out = (MilMenuView){.presets = s_menu.presets, .begun = !s_menu.greeting,
                           .chosen = !s_menu.greeting || s_menu.chosen, .place = s_menu.place,
@@ -126,9 +138,9 @@ void MilMenu_View(MilMenuView *out) {
                        .device = s_menu.device, .card = s_menu.card, .button = s_menu.button,
                           .buttons = Buttons(buttons), .sandbox = MilSandbox_IsOn()};
   for (int i = 0; i < out->buttons; i++) out->names[i] = ButtonName(buttons[i]);
-  if (!s_menu.presets && s_menu.place == kMilMenuPlace_Rows && out->action == kMilAction_None && Asked() &&
-      s_menu.asked_for == kButton_Row)
-    out->question = MilOption_Question(MilOptions_At(s_menu.group, s_menu.row));
+  const MilOption *option = MilOptions_At(s_menu.group, s_menu.row);
+  if (!s_menu.presets && s_menu.place == kMilMenuPlace_Rows && option && Asked() && s_menu.asked_for == kButton_Row)
+    out->question = MilOption_Question(option);
   if (s_menu.place == kMilMenuPlace_Buttons && s_menu.button < out->buttons)
     out->about = ButtonAbout(buttons[s_menu.button]);
 }
@@ -162,6 +174,7 @@ bool MilMenu_Open(void) {
   s_menu.row = 0;
   MilControls_Read();
   s_menu.unsaved = false;
+  MilAchievements_Read();
   return true;
 }
 
@@ -177,6 +190,7 @@ static void Greet(void) {
 
 static void Leave(void) {
   MilControls_StopAsking();
+  MilSignIn_Stop();
   s_menu.open = s_menu.greeting = false;
   s_menu.leaving = true;
   MilConfig_Save();
@@ -221,7 +235,7 @@ static bool IsSure(const MilOption *option) {
 }
 
 static void Step(const MilOption *option, int by, bool around) {
-  if ((!around && !MilOption_CanStep(option, by)) || !IsSure(option)) return;
+  if (!option || (!around && !MilOption_CanStep(option, by)) || !IsSure(option)) return;
   if (MilOption_Step(option, by, around)) Keep();
 }
 
@@ -263,8 +277,6 @@ static void Run(Button button) {
 
 /* ---- Input ---- */
 
-static int Limit(int value, int least, int most) { return value < least ? least : value > most ? most : value; }
-
 static void Turn(int by) {
   do s_menu.group = (MilGroup)((s_menu.group + by + kMilGroupCount) % kMilGroupCount);
   while (!MilOptions_Count(s_menu.group));
@@ -280,6 +292,7 @@ static void PressInAction(MilAction action, MilPress press, int across) {
 }
 
 static void PressInSettings(MilPress press, int across, int down) {
+  StayInList();
   const int last = MilMenu_Rows(s_menu.group) - 1;
   const MilAction action = ActionHere();
   const MilOption *option = MilOptions_At(s_menu.group, s_menu.row);
@@ -336,6 +349,7 @@ typedef struct Moment {
   MilRuntimeConfig config;
   int value;
   bool asks;
+  MilSignInField field;
 } Moment;
 
 static void Look(Moment *out) {
@@ -345,6 +359,7 @@ static void Look(Moment *out) {
   memcpy(&out->config, &g_mil_config, sizeof(g_mil_config));
   out->value = action != kMilAction_None ? MilControls_Get(action, s_menu.device) : 0;
   out->asks = MilControls_Asks();
+  out->field = MilSignIn_Field();
 }
 
 /* As in the game's menus, where a choice that is not possible sounds like going back. */
@@ -355,6 +370,11 @@ static void Sound(const Moment *before, MilSound done, MilSound refused) {
 }
 
 static void DoPress(MilPress press) {
+  if (MilSignIn_Field()) { /* only controllers get here, see MilSignIn_HandleEvent */
+    if (press == kMilPress_Accept) MilSignIn_Enter();
+    else if (press == kMilPress_Back) MilSignIn_Stop();
+    return;
+  }
   const int across = press == kMilPress_Left ? -1 : press == kMilPress_Right;
   const int down = press == kMilPress_Up ? -1 : press == kMilPress_Down;
   if (press != kMilPress_Accept) s_menu.asked = false;
@@ -387,6 +407,7 @@ static void DoClick(const MilMenuTarget *t) {
                      t->index == (t->place == kMilMenuPlace_Rows ? s_menu.row : s_menu.button);
   Button buttons[kMilMenuButtons];
   if (!again) s_menu.asked = false;
+  MilSignIn_Stop();
   MilControls_StopAsking();
   MilControls_ForgetNote();
   s_menu.place = t->place;
@@ -435,6 +456,7 @@ static void Turned(float by) {
   Moment before;
   if (s_menu.presets || by == 0) return;
   Look(&before);
+  MilSignIn_Stop();
   MilControls_StopAsking();
   MilControls_ForgetNote();
   s_menu.asked = false;
@@ -507,8 +529,7 @@ static void Restart(void) {
     if (s_menu.newcomer) Greet();
     return;
   }
-  GameFinishSaving();
-  MilRun_FlushStore();
+  if (!GameBeforeReset()) return;
   RtlReset(1);
   snes_rewind_clear();
   SnesPresentationHistoryClear();
@@ -526,6 +547,8 @@ static int PollPause(int paused) {
   MilBook_Poll(); /* before a button opens the book, for it is still held */
   MilMenuPad_Poll();
   MilMusic_Update(paused);
+  if (paused) MilAchievements_Idle();
+  MilSignIn_Poll();
   spoken |= s_menu.open;
   if (s_menu.restart) Restart();
   if (s_menu.leaving && !MilBook_KeysHeld()) s_menu.leaving = false;
@@ -568,8 +591,14 @@ static void DescribeAction(const MilMenuView *v, char *out, size_t size) {
                 : MilControls_Help(v->action));
 }
 
+/* Not the letters of the password. */
+static void DescribeSignIn(char *out, size_t size) {
+  if (MilSignIn_Field() == kMilSignIn_Name) snprintf(out, size, "User name. %s", MilSignIn_Name());
+  else snprintf(out, size, "Password. %d letters", MilSignIn_PasswordLength());
+}
+
 void MilMenu_Speak(void) {
-  char text[512];
+  char text[768];
   MilMenuView v;
   MilMenu_View(&v);
   switch (v.place) {
@@ -583,12 +612,23 @@ void MilMenu_Speak(void) {
         DescribeAction(&v, text, sizeof(text));
         break;
       }
+      const MilAchievement *a = v.place == kMilMenuPlace_Rows ? MilMenu_AchievementAt(v.group, v.row) : NULL;
+      if (MilSignIn_Field()) {
+        DescribeSignIn(text, sizeof(text));
+        break;
+      }
+      if (a) {
+        snprintf(text, sizeof(text), "%s, %s, %d points. %s %s", a->title, a->unlocked ? "unlocked" : "locked",
+                 a->points, a->about, a->progress);
+        break;
+      }
       const MilOption *o = v.place == kMilMenuPlace_Language ? MilOptions_At(kMilGroup_Language, 0)
           : MilOptions_At(v.group, v.row);
       const char *blocked = MilOption_Blocked(o);
       if (v.question) snprintf(text, sizeof(text), "%s Select again to confirm.", v.question);
-      else snprintf(text, sizeof(text), "%s, %s. %s", MilOption_Label(o), blocked ? blocked : MilOption_Value(o),
-                    MilOption_Help(o));
+      else snprintf(text, sizeof(text), "%s, %s. %s %s", MilOption_Label(o),
+                    blocked ? blocked : MilOption_Value(o), MilOption_Help(o),
+                    v.group == kMilGroup_Achievements && !v.row ? MilAchievements_Status() : "");
       break;
     }
   }

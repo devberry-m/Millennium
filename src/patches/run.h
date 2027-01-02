@@ -7,7 +7,8 @@
  * empty, behind the records of demons and of the maps outdoors, and in save states. So it belongs to a save file, a save
  * state or a rewound moment as the party does. The number of items only matters until the fight is over. */
 
-/* Once a frame, first of all. A new game that begins while the setting for it is on becomes a Nuzlocke run here. */
+/* Once a frame, first of all. A new game that begins while the setting for it is on becomes a Nuzlocke run here. Also
+ * notes whether the playthrough was hard or random from its start. */
 void MilRun_Update(void);
 /* When the game writes or has read a save file. NULL if there is none. */
 void MilRun_Save(uint8_t *file);
@@ -18,6 +19,7 @@ void MilRun_Loaded(const void *data, size_t size);
 /* When a save state is about to be loaded, before it changes anything, and when it was. A Nuzlocke run cannot go back, so one that is in there goes
  * on as a standard game. Only automatic resume and a launcher restart continue the run. */
 void MilRun_Resuming(bool on);
+bool MilRun_IsResuming(void);
 void MilRun_StateComes(void);
 void MilRun_StateLoaded(void);
 
@@ -29,6 +31,10 @@ bool MilRun_AtStart(void);
 int MilRun_Number(void);
 /* Gives it one if need be: that of the settings, or else by chance. */
 int MilRun_Take(void);
+
+/* The whole playthrough so far was on Hard or Merciless, or with random items and demons. */
+bool MilRun_WasHard(void);
+bool MilRun_WasRandom(void);
 
 bool MilRun_IsNuzlocke(void);
 /* Only at the start, and not a second time. */

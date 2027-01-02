@@ -2,6 +2,7 @@
 #include <stdbool.h>
 
 #include "config/options.h"
+#include "ui/achievements.h"
 #include "ui/controls.h"
 
 union SDL_Event;
@@ -62,9 +63,11 @@ void MilMenu_Press(MilPress press);
 void MilMenu_TakeKey(int key);
 void MilMenu_TakeButton(int button);
 bool MilMenu_HandleEvent(const union SDL_Event *event);
-/* The options of a group and, below those of the controls, a row for everything that has a key or a button. */
+/* The options of a group and, below those of the controls, a row for everything that has a key or a button, or below
+ * those of the achievements the list. */
 int MilMenu_Rows(MilGroup group);
 MilAction MilMenu_ActionAt(MilGroup group, int row);
+const MilAchievement *MilMenu_AchievementAt(MilGroup group, int row); /* or NULL */
 /* Host hook: nonzero asks the host to switch between paused and running. */
 int MilMenu_PollPause(int paused);
 /* Reads out what the cursor is on. To be called for every picture that shows the menu. */

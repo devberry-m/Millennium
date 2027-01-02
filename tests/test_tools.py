@@ -192,6 +192,17 @@ class AndroidVersionCode(unittest.TestCase):
         codes = [build_android.version_code(v) for v in order]
         self.assertEqual(codes, sorted(set(codes)))
 
+    def test_every_stage_has_its_own(self):
+        stages = ["dev", *(f"{stage}{n}" for stage, most in (("alpha", 19), ("beta", 31), ("rc", 48)) for n in range(1, most + 1))]
+        codes = [build_android.version_code(v) for v in ("0.0.9", *(f"0.1.0-{s}" for s in stages), "0.1.0", "0.1.1-dev")]
+        self.assertEqual(codes, sorted(set(codes)))
+        self.assertEqual(build_android.version_code("0.1.6"), 100699)
+
+    def test_refuses_what_it_cannot_order(self):
+        for version in ("0.1.0-beta", "0.1.0-beta32", "0.1.0-rc0", "0.1.0-rc49", "0.1.0-dev2", "0.1.0-test", "0.1", "0.1000.0"):
+            with self.assertRaises(SystemExit, msg=version):
+                build_android.version_code(version)
+
 
 class CheckTranslationFont(unittest.TestCase):
     def test_measures_the_letters_of_the_message_box(self):

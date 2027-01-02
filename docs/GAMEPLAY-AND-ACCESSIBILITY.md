@@ -43,7 +43,9 @@ The sliders for encounters, Magnetite, damage, EXP and Macca are covered under
 ## Comfort
 
 - **Message speed**: `Fast` displays text instantly, speeds up menus and keeps combat
-  snappy. `Fastest` also trims pauses between battle messages.
+  snappy. `Fastest` also trims pauses between battle messages and leaves out the pauses in
+  the middle of story and negotiation lines. All other timing in story scenes stays as it
+  was.
 - **Faster walking**: indoor movement and turning take about a third less time.
 - **Quick healing**: press `D` or click the left stick to heal the party using your own
   healing spells (costs normal MP, uses no items and does not revive fallen allies).
@@ -67,6 +69,65 @@ The sliders for encounters, Magnetite, damage, EXP and Macca are covered under
   framework's fast-forward (`Tab`) is different: it runs as fast as your computer can,
   without sound.
 - **Controller layout**: choose whether A or B confirms.
+
+## Achievements
+
+Millennium knows two kinds of achievements. They are separate, and you can have both at once.
+
+### RetroAchievements
+
+Sign in with your [RetroAchievements](https://retroachievements.org) account in the settings,
+under **Achievements**, to earn the site's achievements for the 1994 game. The page then lists
+all of them with their points and your progress. A box at the top of the screen tells you when
+you unlock one.
+
+- **Casual mode only.** Hardcore is not offered, so save states and rewind are allowed.
+- **Original rules only.** The set was made for the game as it was in 1994. Achievements count
+  while everything under **Challenge** and **Rules** is as in the original. They pause in a
+  Nuzlocke run, in the demo sandbox and with mods that change the game.
+- **The Enhanced and Experimental presets turn on *Bug fixes*,** so achievements pause there
+  until you turn that off. **Original rules** on the same page does it in one step, after asking.
+- **Everything else is up to you:** interface, maps, comfort, intel, accessibility, controls
+  and language.
+- **Your password** is sent to RetroAchievements once and is not kept. Millennium keeps the
+  token it gets back in `retroachievements.json`, next to `millennium.ini` (on Android in
+  the app's private folder). Do not share that file. Signing out deletes it.
+- Without signing in, Millennium never contacts RetroAchievements.
+
+If an achievement misbehaves, please report it to
+[Millennium](https://github.com/devberry-m/Millennium/issues) and not to RetroAchievements.
+
+### RecompLauncher
+
+If you start Millennium from [RecompLauncher](https://recomplauncher.com), its own
+achievements for Millennium work with any preset and need no account in the game.
+RecompLauncher shows them itself.
+
+An unlock there is *Ranked* or *Casual*. It is Casual for the rest of the session after you
+load a save state or rewind, with mods that change the game, or while a setting makes the game
+easier than in 1994: Difficulty on Easy, less damage taken, more damage dealt, more experience
+or Macca, fewer encounters, a lower use of Magnetite or fiends that always appear. Harder
+settings, the bug fixes and the randomizer stay Ranked.
+
+Three of the achievements ask for a whole playthrough: on Hard or Merciless, as a Nuzlocke
+run, or with Random items and Random demons. Turn the setting on before you begin a new game
+and leave it on until the ending. If you turn it down on the way, that playthrough no longer
+counts for the achievement. You may switch between Hard and Merciless.
+
+RecompLauncher also gets a short line about where you are, such as "TOKYO Millennium, level
+20, full moon". It never says which side you are on.
+
+### Discord status
+
+**`Esc` › Achievements › Discord status** shows your friends on Discord that you are playing,
+with the same kind of line: where you are, your level and the moon. It is off until you turn
+it on (`DiscordStatus` in `millennium.ini`).
+
+- It needs the Discord app on the same computer. Discord in a browser cannot show it, and
+  the Android app does not have it.
+- Millennium only talks to the Discord app on your computer and never signs in to your
+  account.
+- The status goes away when you turn the setting off or close the game.
 
 ## Screenshots and videos
 

@@ -130,6 +130,22 @@ int MilPlaces_Known(int *areas, int max) {
   return count;
 }
 
+bool MilPlaces_WalkedAll(void) {
+  enum { kNameNumbers = 256, kLeast = 60 };
+  int squares[kNameNumbers] = {0};
+  bool missing[kNameNumbers] = {false};
+  for (int y = 0; y < kMilMapHeight; y++)
+    for (int x = 0; x < kMilMapWidth; x++) {
+      const int kind = Kind(x, y), name = MilPlaces_NameNumber(MilPlaces_Area(x, y));
+      if (!MilPlaces_Used(x, y) || kind == kHole || kind == kWarp || name < 0) continue;
+      squares[name]++;
+      if (!MilPlaces_Visited(x, y)) missing[name] = true;
+    }
+  for (int i = 0; i < kNameNumbers; i++)
+    if (squares[i] >= kLeast && !missing[i]) return true;
+  return false;
+}
+
 /* ---- What is there ---- */
 
 MilPlaceKind MilPlaces_Sign(int x, int y, int direction) {

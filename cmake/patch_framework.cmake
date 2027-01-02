@@ -314,13 +314,19 @@ static void RequestScreenshot(void) {
     MilRun_Resuming(is_own_resume);
     bool resumed = RtlLoadSnapshot(args.resume_state);
     MilRun_Resuming(false);"
+"  host_report_breadcrumb(\"console reset\");
+"
+"  extern bool GameBeforeReset(void);
+  if (!GameBeforeReset()) return;
+  host_report_breadcrumb(\"console reset\");
+"
 "static int HostRomRevisionSupported(const SnesRomRevision *r) {"
 "static int HostRomRevisionSupported(const SnesRomRevision *r) {
   extern bool MilAccept_Digest(const char *sha256);
   if (MilAccept_Digest(r->sha256_hex)) return 1;"
 "  if (g_config.autosave && !g_netplay_session)
     HandleCommand(kKeys_Save + 0, true);"
-"  extern void GameFinishSaving(void);
+"  extern bool GameFinishSaving(void);
   GameFinishSaving();
   if (g_config.autosave && !g_netplay_session)
     HandleCommand(kKeys_Save + 0, true);"
@@ -366,6 +372,9 @@ static bool KeyIsPadControl(int key) {"
     # run-ahead has to put back is kept here and not in RtlRollbackResidue, which
     # is a part of the saved states.
     # In the settings the game's sound waits, and the mixer goes on for theirs.
+    # The battery save is read and written by src/patches/save_file.c. Here one
+    # that could not be opened counted as empty and was written over at the end,
+    # and every end of the program made the backup a copy of the save.
     mil_correct_source(${target} ${SNESRECOMP_ROOT}/runner/src/common_rtl.c
 "  rtl_audio_deliver(g_snes->apu->dsp, audio_buffer, samples);"
 "  extern bool MilMusic_IsHeld(void);
@@ -375,6 +384,23 @@ static bool KeyIsPadControl(int key) {"
 "#define RTL_AUDIO_TARGET_MS (3204.0 *"
 "  size_t base=(1u << 20)+sizeof(uint32)+sizeof(RtlRollbackResidue);"
 "  size_t base=(2u << 20)+sizeof(uint32)+sizeof(RtlRollbackResidue);"
+"  FILE *f = fopen(path, \"rb\");
+  if (f) {
+    if (fread(g_sram, 1, g_sram_size, f) != g_sram_size)
+      fprintf(stderr, \"Error reading %s\\n\", path);
+    fclose(f);
+  }
+}
+
+int RtlWriteSramImage("
+"  extern void MilSaveFile_Read(const char *path, uint8 *bytes, size_t size);
+  MilSaveFile_Read(path, g_sram, (size_t)g_sram_size);
+}
+
+int RtlWriteSramImage("
+"  return RtlWriteSramImage(path, g_sram, (size_t)g_sram_size);"
+"  extern int MilSaveFile_Write(const char *path, const uint8 *bytes, size_t size);
+  return MilSaveFile_Write(path, g_sram, (size_t)g_sram_size);"
 "bool RtlLoadSnapshot(const char *filename) {
 "
 "bool RtlLoadSnapshot(const char *filename) {

@@ -58,6 +58,10 @@ class RecompLauncher(unittest.TestCase):
                     self.assertEqual([choice["set"] for choice in setting["choices"]],
                                      [{key: str(i)} for i in range(len(values))])
 
+    def test_it_names_retroachievements_only_with_the_code_for_it(self):
+        build = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+        self.assertIs(FILE["retroachievements"], bool(re.search(r"set\(RL_ACH_RETROACHIEVEMENTS ON\b", build)))
+
     def test_every_setting_has_a_group_and_a_name_of_its_own(self):
         names = [setting["id"] for setting in FILE["settings"]]
         self.assertEqual(len(names), len(set(names)))
@@ -108,6 +112,49 @@ class RecompLauncher(unittest.TestCase):
         game, = FILE["inputs"]
         self.assertEqual([dump["crc32"] for dump in game["dumps"]], [f"{release.crc32:08x}" for release in RELEASES])
         self.assertEqual({dump["size"] for dump in game["dumps"]}, {prepare.verify_rom.ROM_SIZE})
+
+
+class AchievementList(unittest.TestCase):
+    """The launcher drops the whole list for one mistake, and an event without an entry unlocks nothing."""
+
+    def test_entries_keep_the_rules(self):
+        entries = FILE["achievements"]
+        self.assertTrue(1 <= len(entries) <= 300)
+        for field in ("id", "title"):
+            values = [a[field] for a in entries]
+            self.assertEqual(len(values), len(set(values)), f"{field} used twice")
+        allowed = {"id", "title", "description", "points", "type", "bonus", "icon", "trigger", "event"}
+        for a in entries:
+            self.assertTrue(set(a) <= allowed, f"unexpected fields in {a}")
+            self.assertEqual(("trigger" in a) + ("event" in a), 1, f"need trigger or event in {a}")
+            self.assertGreater(a["id"], 0)
+            self.assertTrue(1 <= len(a["title"]) <= 80)
+            self.assertTrue(1 <= len(a["description"]) <= 240)
+            self.assertIn(a["points"], (5, 10, 25, 50))
+            self.assertIn(a.get("type"), (None, "progression", "win", "missable"))
+            if "bonus" in a:
+                self.assertIs(a["bonus"], True)
+                self.assertNotIn("type", a)
+            self.assertRegex(a["icon"], r"^[a-z_]+:[a-z]+$")
+        self.assertTrue(any(a.get("type") == "win" for a in entries))
+
+    def test_every_event_in_the_code_has_one_entry(self):
+        deeds = (ROOT / "src/ui/deeds.c").read_text(encoding="utf-8")
+        in_code = re.findall(r'\{"(\w+)",\s*\w+,\s*false\}', deeds) + re.findall(r'\? "(\w+)" : parts > 2 \? "(\w+)" : "(\w+)"', deeds)[0:1]
+        flat = [name for item in in_code for name in (item if isinstance(item, tuple) else (item,))]
+        in_list = [a["event"] for a in FILE["achievements"] if "event" in a]
+        self.assertEqual(len(in_list), len(set(in_list)))
+        self.assertEqual(sorted(flat), sorted(in_list))
+
+    def test_matches_the_source_list(self):
+        source = ROOT / "lab/achieve/list.py"
+        if not source.is_file():
+            self.skipTest("only on the private side")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("achieve_list", source)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertEqual(FILE["achievements"], mod.build_list()["achievements"])
 
 
 if __name__ == "__main__":

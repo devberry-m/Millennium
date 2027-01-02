@@ -79,7 +79,8 @@ rm -rf "$CLEAN_BUILD"
 mkdir -p "$CLEAN_BUILD"
 SLIM_TOOLCHAIN="dist/.toolchain-$$"
 STAGER="dist/.stage-$$.sh"
-trap 'rm -rf "$CLEAN_BUILD" "$SLIM_TOOLCHAIN" "$STAGER"' EXIT
+BUNDLER="dist/.bundle-$$.sh"
+trap 'rm -rf "$CLEAN_BUILD" "$SLIM_TOOLCHAIN" "$STAGER" "$BUNDLER"' EXIT
 
 "$PYTHON" - "$BUILD_DIR" "$CLEAN_BUILD" <<'PY'
 import os, shutil, subprocess, sys
@@ -173,21 +174,41 @@ fi
 #   has folders with a git of their own, see tools/fetch_framework.py.
 # - Its README.txt names one amount of disk space for every game and system.
 #   Name what the unpacked pack takes with the finished game in it.
-"$PYTHON" - "$IMPL" "$STAGER" "$PLATFORM" <<'PY'
+# - Its list of the DLLs that are part of Windows lacks WinHTTP, which the
+#   achievements use, so the packager looks for a copy.
+"$PYTHON" - "$IMPL" "$STAGER" "$PLATFORM" "$BUNDLER" <<'PY'
 import sys
+from pathlib import Path
 
-source, target, platform = sys.argv[1:]
-with open(source, encoding="utf-8") as f:  # git on Windows may have written CRLF, which this reads as LF
-    text = f.read()
+source, target, platform, bundler = sys.argv[1:]
+
+
+def correct(source, target, changes):
+    with open(source, encoding="utf-8") as f:  # git on Windows may have written CRLF, which this reads as LF
+        text = f.read()
+    for old, new, times in changes:
+        if text.count(old) != times:
+            sys.exit(f"package_release.sh: {source} has changed, look at this correction again: {old}")
+        text = text.replace(old, new)
+    with open(target, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 changes = [(
     'SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
     'SCRIPT_DIR="${PWD}/snesrecomp/tools/ci"',
+    1,
+), (
+    '"${SCRIPT_DIR}/bundle_runtime_libs.sh"',
+    f'"${{PWD}}/{bundler}"',
+    2,
 ), (
     'git -C "${ROOT}" ls-files -z --recurse-submodules \\\n',
     '{ git -C "${ROOT}" ls-files -z; for part in snesrecomp recomp-ui; do\n'
     '  git -C "${ROOT}/${part}" ls-files -z --recurse-submodules \\\n'
     '    | while IFS= read -r -d "" f; do printf "%s/%s\\0" "${part}" "${f}"; done\n'
     'done; } \\\n',
+    1,
 ), (
     '  git -C "${ROOT}" submodule status --recursive | sed \'s/^[ +-]//; s/ (.*//\' \\\n'
     '    | awk \'{print $2"="$1}\'\n',
@@ -196,23 +217,22 @@ changes = [(
     '    git -C "${ROOT}/${part}" submodule status --recursive | sed \'s/^[ +-]//; s/ (.*//\' \\\n'
     '      | awk -v part="${part}" \'{print part"/"$2"="$1}\'\n'
     '  done\n',
+    1,
 )]
 changes.append((
     "Requirements: about 2 GB of disk during the build.",
     "Requirements: about 2 GB of disk, with the build tools and the finished game.",
+    1,
 ))
 if platform.startswith("linux-"):
     changes.append((
         'linux-*) echo "Linux: glibc 2.35 or newer (Ubuntu 22.04+, SteamOS 3.x)." ;;',
         'linux-*) echo "Linux: glibc 2.35 or newer (Ubuntu 22.04+, SteamOS 3.x)."; '
         'echo "Unpack on a normal Linux drive (not exFAT or FAT): toolchain/ uses links." ;;',
+        1,
     ))
-for old, new in changes:
-    if text.count(old) != 1:
-        sys.exit(f"package_release.sh: {source} has changed, look at this correction again: {old}")
-    text = text.replace(old, new)
-with open(target, "w", encoding="utf-8", newline="\n") as f:
-    f.write(text)
+correct(source, target, changes)
+correct(Path(source).with_name("bundle_runtime_libs.sh"), bundler, [("|WINMM|", "|WINMM|WINHTTP|", 1)])
 PY
 
 bash "$STAGER" \

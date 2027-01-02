@@ -22,7 +22,8 @@ CORES = 'snesrecomp/external/shared-cores/*'
 NOTICES = ('snesrecomp/THIRD_PARTY_ATTRIBUTION.md', 'snesrecomp/LICENSE', 'snesrecomp/PERMISSIONS.md',
            f'{CORES}/LICENSE', f'{CORES}/LICENSE-*', f'{CORES}/LICENSES/*', f'{CORES}/licenses/*',
            'snesrecomp/third_party/psxrecomp_color_lut/*', 'snesrecomp/tools/release/licenses/static/*.txt',
-           'recomp-ui/src/third_party/imgui/LICENSE.txt')
+           'recomp-ui/src/third_party/imgui/LICENSE.txt', 'libs/recomp-achievements/LICENSE',
+           'libs/recomp-achievements/sdk/third_party/*/LICENSE')
 
 
 def newest(folder):
@@ -37,11 +38,17 @@ def run(*command, **options):
 
 
 def version_code(version):
-    """The number by which Android tells which app is newer: betas (1 to 49), release candidates (51 to 98), release (99)."""
-    major, minor, patch = (int(n) for n in re.match(r'(\d+)\.(\d+)\.(\d+)', version).groups())
-    pre = re.search(r'-(alpha|beta|rc)\.?(\d+)', version)
-    last = 99 if not pre else 50 + min(int(pre[2]), 48) if pre[1] == 'rc' else min(int(pre[2]), 49)
-    return (major * 1_000_000 + minor * 1_000 + patch) * 100 + last
+    """The number by which Android tells which app is newer. Within a version: dev (0), alphas, betas, release candidates, release (99)."""
+    found = re.fullmatch(r'(\d+)\.(\d{1,3})\.(\d{1,3})(?:-(dev|alpha|beta|rc)(?:\.?(\d+))?)?', version)
+    if not found:
+        sys.exit(f'build_android.py: no version code for {version}')
+    major, minor, patch = (int(n) for n in found.groups()[:3])
+    stage, number = found[4], int(found[5] or 0)
+    first, most = {None: (99, 0), 'dev': (0, 0), 'alpha': (0, 19), 'beta': (19, 31), 'rc': (50, 48)}[stage]
+    if number > most or (most and not number):
+        sys.exit(f'build_android.py: {version}: the number after {stage} has to be 1 to {most}' if most else
+                 f'build_android.py: no number can follow dev in {version}')
+    return (major * 1_000_000 + minor * 1_000 + patch) * 100 + first + number
 
 
 def tracked(folder, repo=ROOT):

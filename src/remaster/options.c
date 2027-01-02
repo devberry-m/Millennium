@@ -5,10 +5,12 @@
 #include <string.h>
 
 #include "config/runtime_config.h"
+#include "remaster/icons.h"
 #include "remaster/ui.h"
 #include "ui/controls.h"
 #include "ui/menu_pad.h"
 #include "ui/second_window.h"
+#include "ui/sign_in.h"
 
 /* The pages are laid out on 1920 by 1080 units, which go to the middle of windows of another shape. */
 enum { kWidth = 1920, kHeight = 1080, kHead = 112, kText = 30, kRow = 56 };
@@ -120,6 +122,9 @@ static void GroupNotes(MilPaint *p, MilGroup group, float x, float y, float w) {
         "Presets do not change these. You can change them at any time, except Nuzlocke run.",
     [kMilGroup_Rules] =
         "Enhanced and Experimental turn Bug fixes on. Every preset starts with the percentages at 100%.",
+    [kMilGroup_Achievements] =
+        "RecompLauncher's own achievements for Millennium need no account here. If you start the game from there, it shows "
+        "them itself.",
     [kMilGroup_Accessibility] = "Presets do not change these.",
     [kMilGroup_Language] = "Presets do not change this."};
   if (!kNotes[group] && group != kMilGroup_Intel) return;
@@ -160,13 +165,14 @@ static void Rows(MilPaint *p, const MilMenuView *v, float x, float y, float w, f
   GroupNotes(p, v->group, x + 26, line + 20, w - 52);
 }
 
-/* ---- The list of what has a key and a button ---- */
+/* ---- Longer lists: what has a key and a button, and the achievements ---- */
 
-enum { kCell = 236, kKeysAt = 440, kButtonsAt = 684, kLines = 12, kMostLines = 80 };
+enum { kCell = 236, kKeysAt = 440, kButtonsAt = 684, kLines = 12, kMostLines = 512 };
 
-static void HeadingRow(MilPaint *p, const char *text, float x, float line, float w) {
+static void HeadingRow(MilPaint *p, MilGroup group, const char *text, float x, float line, float w) {
   MilPaint_Fill(p, x + 26, line + kRow - 4, w - 66, MilPaint_Dot(p, 1), MilTheme_Edge());
   MilPaint_Text(p, kMilFace_Strong, 28, x + 26, line + 12, kMilAlign_Left, MilTheme_Gold(), text);
+  if (group != kMilGroup_Controls) return;
   MilPaint_Text(p, kMilFace_Text, 24, x + kKeysAt + kCell / 2.0f, line + 16, kMilAlign_Center,
                    MilTheme_Dim(), "Keyboard");
   MilPaint_Text(p, kMilFace_Text, 24, x + kButtonsAt + kCell / 2.0f, line + 16, kMilAlign_Center,
@@ -195,17 +201,40 @@ static void ActionRow(MilPaint *p, const MilMenuView *v, int i, float x, float l
   }
 }
 
-/* Longer than the page. The heading of the first row that is shown stays at the top. */
-static void Actions(MilPaint *p, const MilMenuView *v, float x, float y, float w, float h) {
+static void AchievementRow(MilPaint *p, const MilMenuView *v, int i, float x, float line, float w) {
+  const MilAchievement *a = MilMenu_AchievementAt(v->group, i);
+  const bool here = v->place == kMilMenuPlace_Rows && i == v->row;
+  const uint32_t ink = here ? MilTheme_Text() : MilTheme_Dim();
+  char points[16];
+  if (here) MilUi_Cursor(p, x + 12, line, w - 40, kRow);
+  Spot(x + 12, line, w - 40, kRow, (MilMenuTarget){kMilMenuPlace_Rows, i, 0, false});
+  MilIcon_Draw(p, kMilIcon_Trophy, x + 42, line + kRow / 2, 36, a->unlocked ? MilTheme_Gold() : (MilTheme_Dim() & 0xFFFFFF) | 0x70000000);
+  MilPaint_TextFit(p, kMilFace_Text, kText, x + 76, line + 9, w - 330, kMilAlign_Left,
+                      a->unlocked || here ? MilTheme_Text() : MilTheme_Dim(), a->title);
+  snprintf(points, sizeof(points), "%d", a->points);
+  MilPaint_Text(p, kMilFace_Strong, kText, x + w - 48, line + 9, kMilAlign_Right,
+                   a->unlocked ? MilTheme_Gold() : ink, points);
+  if (*a->progress) MilPaint_Text(p, kMilFace_Text, 26, x + w - 130, line + 12, kMilAlign_Right, ink,
+                                     a->progress);
+}
+
+/* What the row belongs to, or NULL for an option. */
+static const char *HeadingOf(MilGroup group, int row) {
+  const MilAchievement *a = MilMenu_AchievementAt(group, row);
+  const MilAction action = MilMenu_ActionAt(group, row);
+  return a ? a->group : action == kMilAction_None ? NULL : MilControls_Heading(action);
+}
+
+/* The heading of the first row that is shown stays at the top. */
+static void LongList(MilPaint *p, const MilMenuView *v, float x, float y, float w, float h) {
   static int first;
   struct { int row; const char *heading; } lines[kMostLines];
   const char *heading = NULL;
   int count = 0, cursor = 0;
   MilUi_Box(p, kMilBox_Inset, x, y, w, h, MilTheme_Edge());
   for (int i = 0; i < MilMenu_Rows(v->group) && count + 1 < kMostLines; i++) {
-    const MilAction action = MilMenu_ActionAt(v->group, i);
-    const char *next = action == kMilAction_None ? NULL : MilControls_Heading(action);
-    if (next) heading = next, lines[count].row = -1, lines[count++].heading = heading;
+    const char *next = HeadingOf(v->group, i);
+    if (next && (!heading || strcmp(next, heading))) heading = next, lines[count].row = -1, lines[count++].heading = heading;
     if (i == v->row) cursor = count;
     lines[count].row = i, lines[count++].heading = heading;
   }
@@ -215,9 +244,10 @@ static void Actions(MilPaint *p, const MilMenuView *v, float x, float y, float w
   if (first < 0) first = 0;
   for (int i = first; i < first + kLines && i < count; i++) {
     const float line = y + 12 + (float)(i - first) * kRow;
-    const bool action = lines[i].row >= 0 && MilMenu_ActionAt(v->group, lines[i].row) != kMilAction_None;
-    if (lines[i].row < 0 || (i == first && action)) HeadingRow(p, lines[i].heading, x, line, w);
-    else if (action) ActionRow(p, v, lines[i].row, x, line, w);
+    const bool option = lines[i].row >= 0 && MilOptions_At(v->group, lines[i].row);
+    if (lines[i].row < 0 || (i == first && !option)) HeadingRow(p, v->group, lines[i].heading, x, line, w);
+    else if (!option && v->group == kMilGroup_Achievements) AchievementRow(p, v, lines[i].row, x, line, w);
+    else if (!option) ActionRow(p, v, lines[i].row, x, line, w);
     else OptionRow(p, v, lines[i].row, x, line, w - 16, kRow);
   }
   /* The bar at the right; a click on it goes there. */
@@ -265,29 +295,81 @@ static void AboutButton(MilPaint *p, const MilMenuView *v, float x, float y, flo
   MilPaint_Paragraph(p, kMilFace_Text, 28, x + 26, y + 64, w - 52, MilTheme_Text(), v->about, -1, true);
 }
 
+/* ---- Achievements ---- */
+
+static float Field(MilPaint *p, const char *label, const char *text, bool here, float x, float y, float w) {
+  MilPaint_Text(p, kMilFace_Text, 26, x, y, kMilAlign_Left, MilTheme_Dim(), label);
+  MilUi_Box(p, here ? kMilBox_Chosen : kMilBox_Button, x, y + 36, w, 56, MilTheme_Edge());
+  const float end = MilPaint_TextFit(p, kMilFace_Text, kText, x + 18, y + 46, w - 48, kMilAlign_Left,
+                                        MilTheme_Text(), text);
+  if (here) MilPaint_Fill(p, x + 22 + end, y + 46, 3, 36, MilTheme_Text());
+  return 108;
+}
+
+static void SignIn(MilPaint *p, float x, float y, float w) {
+  enum { kMostDots = 40 };
+  const bool password = MilSignIn_Field() == kMilSignIn_Password;
+  const int length = MilSignIn_PasswordLength();
+  char dots[kMostDots + 1] = "";
+  for (int i = 0; i < length && i < kMostDots; i++) dots[i] = '*', dots[i + 1] = 0;
+  y += Field(p, "RetroAchievements user name", MilSignIn_Name(), !password, x, y, w);
+  y += Field(p, "Password", dots, password, x, y, w);
+  MilPaint_Paragraph(p, kMilFace_Text, 26, x, y + 4, w, MilTheme_Dim(), password
+                        ? "Enter: Sign in    Esc: Cancel" : "Enter: Next    Esc: Cancel", -1, true);
+}
+
+static void AboutAchievement(MilPaint *p, const MilAchievement *a, float x, float y, float w) {
+  char text[96];
+  y += MilPaint_Paragraph(p, kMilFace_Strong, 32, x, y, w, MilTheme_Gold(), a->title, -1, true) + 6;
+  y += MilPaint_Paragraph(p, kMilFace_Text, 28, x, y, w, MilTheme_Text(), a->about, -1, true) + 12;
+  snprintf(text, sizeof(text), "%d points    %s%s%s", a->points, a->unlocked ? "Unlocked" : "Locked",
+           *a->progress ? "    " : "", a->progress);
+  MilPaint_Text(p, kMilFace_Text, 28, x, y, kMilAlign_Left, a->unlocked ? MilTheme_Good()
+                   : MilTheme_Dim(), text);
+}
+
+static void Credit(MilPaint *p, float x, float bottom, float w) {
+  MilPaint_TextFit(p, kMilFace_Text, 24, x, bottom - 44, w, kMilAlign_Left, MilTheme_Dim(),
+                      "RetroAchievements support powered by RetroAchievements (retroachievements.org)");
+}
+
 static void Details(MilPaint *p, const MilMenuView *v, const MilPreview *preview, float x, float y, float w,
                     float h) {
   /* From the tabs or the buttons nothing in the list is chosen yet, or it is the row that was left. */
   const MilAction action = MilMenu_ActionAt(v->group, v->row);
   const MilOption *o = action == kMilAction_None ? MilOptions_At(v->group, v->row) : NULL;
+  const MilAchievement *achievement = MilMenu_AchievementAt(v->group, v->row);
   const char *blocked = o ? MilOption_Blocked(o) : NULL;
+  const float top = y;
   MilUi_Box(p, kMilBox_Inset, x, y, w, h, MilTheme_Edge());
-  if (preview->pixels) {
+  if (preview->pixels && v->group != kMilGroup_Achievements) { /* nothing there changes the picture */
     const float pw = (float)preview->width / p->scale, ph = (float)preview->height / p->scale;
     MilPaint_Sprite(p, preview->pixels, preview->width, preview->width, preview->height, x + (w - pw) / 2,
                        y + 12 + (kMilPreviewHeight - ph) / 2, pw, ph, 1);
     y += kMilPreviewHeight + 12;
   }
   y += 16;
+  if (v->group == kMilGroup_Achievements) Credit(p, x + 26, top + h, w - 52);
+  if (achievement) {
+    AboutAchievement(p, achievement, x + 26, y, w - 52);
+    return;
+  }
   MilPaint_Text(p, kMilFace_Strong, 32, x + 26, y, kMilAlign_Left, MilTheme_Gold(),
-                o ? MilOption_Label(o) : MilControls_Label(action));
+                   o ? MilOption_Label(o) : MilControls_Label(action));
   if (blocked) MilPaint_Text(p, kMilFace_Text, 28, x + w - 26, y + 3, kMilAlign_Right, MilTheme_Bad(),
                                 blocked);
   y += 48;
+  if (MilSignIn_Field()) {
+    SignIn(p, x + 26, y, w - 52);
+    return;
+  }
   if (!MilControls_Asks()) /* what to press now takes its place */
     y += MilPaint_Paragraph(p, kMilFace_Text, 28, x + 26, y, w - 52, MilTheme_Text(), v->question ? v->question
                                : o ? MilOption_Help(o) : MilControls_Help(action), -1, true) + 12;
   if (v->action != kMilAction_None) AboutAction(p, v, x + 26, y, w - 52);
+  if (v->group == kMilGroup_Achievements && !v->question)
+    MilPaint_Paragraph(p, kMilFace_Text, 28, x + 26, y, w - 52, MilTheme_Gold(), MilAchievements_Status(),
+                          -1, true);
 }
 
 static void Settings(MilPaint *p, const MilMenuView *v, const MilPreview *preview) {
@@ -308,14 +390,15 @@ static void Settings(MilPaint *p, const MilMenuView *v, const MilPreview *previe
                             now == kMilPreset_Custom ? MilTheme_Gold() : MilTheme_Text(),
                             MilPreset_Name(now)) + 12;
   MilPaint_Text(p, kMilFace_Text, kText, right, s_top + 38, kMilAlign_Right, MilTheme_Dim(), "Preset:");
+  enum { kTab = (kWidth - 72) / kMilGroupCount };
   for (int i = 0; i < kMilGroupCount; i++) {
-    const float x = s_left + 40 + (float)i * 231;
+    const float x = s_left + 40 + (float)i * kTab;
     const bool here = i == (int)v->group;
-    Button(p, x, s_top + 142, 223, here, here && v->place == kMilMenuPlace_Groups,
+    Button(p, x, s_top + 142, kTab - 8, here, here && v->place == kMilMenuPlace_Groups,
            MilOptions_GroupName((MilGroup)i));
-    Spot(x, s_top + 142, 223, 60, (MilMenuTarget){kMilMenuPlace_Groups, i, 0, false});
+    Spot(x, s_top + 142, kTab - 8, 60, (MilMenuTarget){kMilMenuPlace_Groups, i, 0, false});
   }
-  if (v->group == kMilGroup_Controls) Actions(p, v, s_left + 40, s_top + 232, 960, 706);
+  if (MilMenu_Rows(v->group) > MilOptions_Count(v->group)) LongList(p, v, s_left + 40, s_top + 232, 960, 706);
   else Rows(p, v, s_left + 40, s_top + 232, 960, 706);
   if (v->about) AboutButton(p, v, s_left + 1036, s_top + 232, 844, 706);
   else Details(p, v, preview, s_left + 1036, s_top + 232, 844, 706);

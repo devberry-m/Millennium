@@ -9,8 +9,10 @@ struct SnesDesktopPresentSurface;
 /* Whether a finished picture has to pass through MilCapture_Picture. */
 bool MilCapture_Busy(void);
 /* Saves what was asked for, then puts messages over the picture: they are not in what is saved. `whole`: the picture
- * fills the window; if not it is the game's own, with pixels that are not square. */
-void MilCapture_Picture(struct SnesDesktopPresentSurface *picture, bool whole, int window_width, int window_height);
+ * fills the window; if not it is the game's own, with pixels that are not square. `taken`: lines from the top that
+ * already hold a box. */
+void MilCapture_Picture(struct SnesDesktopPresentSurface *picture, bool whole, int taken, int window_width,
+                        int window_height);
 /* A picture, or the start or end of a video, with the next picture that is shown. */
 void MilCapture_Shot(void);
 void MilCapture_Video(void);

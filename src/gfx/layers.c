@@ -1,5 +1,6 @@
 #include "gfx/layers.h"
 
+#include <limits.h>
 #include <string.h>
 
 #include "beam_frame_driver.h"
@@ -197,19 +198,21 @@ static void NoteTone(Tones *t, uint32_t from, uint32_t to) {
 
 enum { kSteadyPixels = kMilFieldWidth * kMilFieldHeight, kSteadyKept = 4 };
 static uint32_t s_steady_kept[kSteadyKept][kSteadyPixels];
-static int s_steady_last = -1;
+static int s_steady_frame[kSteadyKept] = {INT_MIN, INT_MIN, INT_MIN, INT_MIN}; /* which frame each is of */
 
 void MilLayers_Forget(void) {
-  memset(s_steady_kept, 0, sizeof(s_steady_kept));
-  s_steady_last = -1;
+  for (int i = 0; i < kSteadyKept; i++) s_steady_frame[i] = INT_MIN;
 }
 
 /* Ghostly demons are drawn in every other frame, which a television of the time showed as half transparent. Where a
- * place goes to and fro between two colours, it gets the one between them. */
+ * place goes to and fro between two colours, it gets the one between them. That takes four frames in a row: at twice
+ * the speed every other one has no picture, and on a busy computer some are left out. */
 static void Steady(uint32_t *view) {
   const int now = snes_frame_counter;
-  if (now != s_steady_last) memcpy(s_steady_kept[now & 3], view, sizeof(s_steady_kept[0]));
-  s_steady_last = now;
+  if (s_steady_frame[now & 3] != now) memcpy(s_steady_kept[now & 3], view, sizeof(s_steady_kept[0]));
+  s_steady_frame[now & 3] = now;
+  for (int i = 1; i < kSteadyKept; i++)
+    if (s_steady_frame[(now - i) & 3] != now - i) return;
   const uint32_t *here = s_steady_kept[now & 3], *before = s_steady_kept[(now + 3) & 3],
                  *third = s_steady_kept[(now + 2) & 3], *fourth = s_steady_kept[(now + 1) & 3];
   for (int i = 0; i < kSteadyPixels; i++)

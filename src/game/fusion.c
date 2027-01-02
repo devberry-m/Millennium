@@ -24,6 +24,7 @@ static int LevelOf(int demon) { return *MilRom(0x19D552 + (uint32_t)(demon * 32)
 static int Ask(int a, int b, int c, int *how, bool *luck) {
   uint8_t before[kLuckSize];
   bool refused = true;
+  *how = 0, *luck = false;
   memcpy(before, MilAsk_Memory() + kLuck, kLuckSize);
   MilAsk_SetWord(kFirst, a), MilAsk_SetWord(kSecond, b), MilAsk_SetWord(kThird, c < 0 ? 0xFFFF : c);
   if (!MilAsk_Call(c < 0 ? kTwo : kThree, 0, 0, &refused)) return -1;

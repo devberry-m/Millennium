@@ -53,6 +53,8 @@ Code generated from the ROM is never distributed, so Millennium ships as a **set
    | **Linux** (x86_64) | `millennium-<version>-linux-x64.zip` | glibc 2.35 or later (Ubuntu 22.04, SteamOS 3), X11 or Wayland, OpenGL, ALSA or PulseAudio |
    | **Android** 9 or later (arm64) | `millennium-<version>-android.apk` | Nothing to generate: [install it, choose your ROM and play](docs/GETTING-STARTED.md#on-android) |
 
+   **macOS:** the current release has no Mac package. You can [build Millennium from source](#build-from-source) instead.
+
 2. **Launch `millennium`** and select your ROM: the [Japanese original](#supported-rom) in any of its three versions, unpatched, as `.sfc` or `.smc`.
 3. **Click `Generate & rebuild…`.** This only runs once and takes about 4 minutes on a fast computer, 10 to 15 on an older one. The folder then takes about 2 GB, with the build tools and the finished game. The launcher comes back when it is done.
 4. **Click `PLAY`** and pick a preset. Next time, launch `build/millennium` (`build\millennium.exe` on Windows), or run the top-level `millennium` launcher again.
@@ -174,6 +176,7 @@ Press **`N`** to open a map of every floor you have explored, plus all three ove
 |---|---|
 | **Bug fixes** | Sukukaja, Dekaja and other broken spells work properly, armor resistances actually apply and Tarukaja no longer overflows strong attacks. [Full bug fix list](docs/GAMEPLAY-AND-ACCESSIBILITY.md#bug-fixes) |
 | **Quality of life** | 1.5x, 2x and 3x speed, keys and buttons you can all change, the game's own menu sounds in the settings, faster text and combat, one-button quick heal, auto-sorted inventory and returning to the title screen after saving |
+| **Achievements** | [RetroAchievements](https://retroachievements.org) in casual mode with the original rules and any interface or language, RecompLauncher's own achievements when you start Millennium from there and an optional Discord status. [How they work](docs/GAMEPLAY-AND-ACCESSIBILITY.md#achievements) |
 | **Accessibility** | Readable font, high contrast mode, reduced flashing and screen-reader speech for menus, dialogue and navigation |
 | **Capture** | Screenshots (`I`) and video recording (`O`, requires [FFmpeg](https://ffmpeg.org/)) |
 | **Framework features** | Save states, rewind, fast-forward, fullscreen and shaders |
@@ -258,7 +261,7 @@ Millennium is playable on Linux, Windows and Android, backed by an automated tes
 
 ### Made with AI
 
-Most of the code, the built-in English script, the quest log and this documentation were written with **Claude Opus 5.6**, directed by **devberry-m**. Much of it builds on [Pascal](https://github.com/devberry-m/pascal). The built-in English was translated solely from the Japanese text in the ROM, not from any existing fan translation. If you have the fan translation patches, Millennium can [load those instead](docs/TRANSLATIONS.md#the-fan-translations).
+Most of the code, the built-in English script, the quest log and this documentation were written with **Claude Opus 5.6**, **Gemini Carbon** and **GPT-6**, directed by **devberry-m**. The app icon was drawn with AI tools and chosen by **devberry-m**. Much of Millennium builds on [Pascal](https://github.com/devberry-m/pascal). The built-in English was translated solely from the Japanese text in the ROM, not from any existing fan translation. If you have the fan translation patches, Millennium can [load those instead](docs/TRANSLATIONS.md#the-fan-translations).
 
 ---
 
@@ -307,6 +310,6 @@ To improve the English, see [translations/README.md](translations/README.md).
 
 **The other English scripts.** [Aeon Genesis](http://agtp.romhack.net/), whose fan translation of 2004 can be read from its patch, and A Friendly Irin, who [improved it](https://www.romhacking.net/translations/6712/). No text of theirs is in here.
 
-**Libraries and fonts.** [SDL3](https://libsdl.org/), [Dear ImGui](https://github.com/ocornut/imgui), [stb](https://github.com/nothings/stb), [tinyfiledialogs](https://sourceforge.net/projects/tinyfiledialogs/), [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) by the Braille Institute ([SIL Open Font License](fonts/AtkinsonHyperlegible-OFL.txt)), and Lato, Noto Sans Symbols 2 and OpenMoji in the launcher. Speech uses [speech-dispatcher](https://freebsoft.org/speechd) on Linux and SAPI on Windows. Videos use [FFmpeg](https://ffmpeg.org/).
+**Libraries and fonts.** [SDL3](https://libsdl.org/), [Dear ImGui](https://github.com/ocornut/imgui), [stb](https://github.com/nothings/stb), [tinyfiledialogs](https://sourceforge.net/projects/tinyfiledialogs/), [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) by the Braille Institute ([SIL Open Font License](fonts/AtkinsonHyperlegible-OFL.txt)), and Lato, Noto Sans Symbols 2 and OpenMoji in the launcher. Speech uses [speech-dispatcher](https://freebsoft.org/speechd) on Linux and SAPI on Windows. Videos use [FFmpeg](https://ffmpeg.org/). Achievements use the [Recomp Achievements](https://github.com/elripalda/RecompAchievements) library by Ripalda ([its license](libs/recomp-achievements/LICENSE)) with [rcheevos](https://github.com/RetroAchievements/rcheevos) and [cJSON](https://github.com/DaveGamble/cJSON). RetroAchievements support powered by [RetroAchievements](https://retroachievements.org).
 
 **License.** Copyright 2026 devberry-m. Millennium's source is under the [PolyForm Noncommercial License 1.0.0](LICENSE). Submodules and libraries keep their own licenses. None of this covers the game: all rights to *Shin Megami Tensei II*, its characters, story, music and pictures belong to Atlus and their owners. Millennium is a non-commercial fan project, not connected with Atlus or SEGA.
